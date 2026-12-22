@@ -36,3 +36,24 @@ The render outputs separate `voice.wav`, `music.wav`, `sfx.wav`, `ambience.wav` 
 - `voice-references/study/` holds the first eight seconds of each supplied story as separate narration and background estimates. Compare these for rhythm, texture and mix balance. Separation can leave some of each layer in the other.
 - `output/audio_design_demo/final.mp4` is The Smallest Egg with Music Box Theme, original hook and reveal cues, and the existing 3D scenes. Its folder also contains the separate tracks and the music credit.
 - `music/library/` contains the full Music Box Theme and 60-second excerpts of Perspectives, Sneaky Snitch and Long Note One, each with a short fade.
+
+## Rights and posting checks
+
+Use the references to study pacing, captions, shot composition, narration rhythm, the balance of music and dialogue, and how effects mark a reveal. Write a fresh story and design original characters, sets, props, captions, cover art and audio cues. Avoid public-facing Roblox logos, official avatars, third-party character art, watermarked clips and names or artwork that imply affiliation. The supplied creator clips and isolated study WAVs are for listening and comparison. Use original procedural audio and stock Kokoro voices by default. Audition a different stock voice for a new story when the point of view calls for it. Keep the voice consistent for a recurring character. [Roblox name and logo guidelines](https://en.help.roblox.com/hc/en-gb/articles/115001708126-Roblox-Name-and-Logo-Guidelines)
+
+The mixer checks that imported music, narration and sound files match a registered file. The four bundled Kevin MacLeod recordings are registered under CC BY 4.0. The renderer adds their credit, source, license and edit notice to `publish.txt`. Copy that credit into the actual post description. If the intended platform restricts the track or flags it, use the built-in score and rerender. [CC BY 4.0 terms](https://creativecommons.org/licenses/by/4.0/)
+
+For your own recording or licensed production audio, record the permission for the exact file in `asset-permissions.json` at the project root. Use a project-relative key with forward slashes or the exact absolute path with forward slashes for a file outside the project. Keep any receipts or permission records with your project. The permission must cover the platforms, edits and monetization you intend. For a voice, it must also cover the speaker's participation or consent. Paste the SHA-256 shown by PowerShell's `Get-FileHash -Algorithm SHA256 -LiteralPath my_voice.wav`. Use the required public attribution for `credit`, or omit it if there is none.
+
+```json
+{
+  "my_voice.wav": {
+    "sha256": "paste the file hash here",
+    "permission": "I recorded this original voice for my own published and monetized videos."
+  }
+}
+```
+
+Review the final cut with sound and on mute. Check that the hook is readable, the voice stays clear, captions match, flashes are brief and spaced out, branding is yours, and any other people's likeness or voice is authorized. For ads or sponsorships, follow the platform's disclosure rules. Use platform-licensed tracks within the platform and usage scope that grants the license. Check AI disclosure settings for realistic generated media and voice changes. [YouTube AI disclosure](https://support.google.com/youtube/answer/14328491) · [TikTok AI disclosure](https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content) · [TikTok business music](https://support.tiktok.com/en/using-tiktok/growing-your-audience/switching-to-a-creator-or-business-account) · [Instagram music licensing](https://srt.facebook.com/help/instagram/402084904469945)
+
+For YouTube, use Studio's Checks before publishing. A local asset review and platform check cannot guarantee that a later claim will never occur. [YouTube upload checks](https://support.google.com/youtubecreatorstudio/answer/57407)

@@ -1,0 +1,74 @@
+{
+  "music/library/wonder-music-box.mp3": {
+    "sha256": "14fdb1a9ae53799cd45d9a3575e0d8f359182d44ab896d0004d2e0f00567ba04",
+    "permission": "CC BY 4.0",
+    "title": "Music Box Theme",
+    "track_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100417"
+  },
+  "music/library/mystery-perspectives.mp3": {
+    "sha256": "7fc7e3cee011dda193d3654c0806606a46706f8245b1e465845118c137defd87",
+    "permission": "CC BY 4.0",
+    "title": "Perspectives",
+    "track_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300027"
+  },
+  "music/library/comedy-sneaky-snitch.mp3": {
+    "sha256": "1214e008d577de6b793ab4edfb6ceb162f2514fdc122a67063c1c507313a9a25",
+    "permission": "CC BY 4.0",
+    "title": "Sneaky Snitch",
+    "track_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100772"
+  },
+  "music/library/tension-long-note.mp3": {
+    "sha256": "141b6b2f3c336417e477fa80c13c2c57b8376df16fa307ed2b236b74edb86e91",
+    "permission": "CC BY 4.0",
+    "title": "Long Note One",
+    "track_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100418"
+  },
+  "sounds/caption-alert.wav": {
+    "sha256": "ac220fa73513f7c076e4f1f405e214a3a81f8ef657d1c67e209cf0aaa545aef3",
+    "permission": "Original project-generated sound cue"
+  },
+  "sounds/caption-pop.wav": {
+    "sha256": "0bf8957c7247ea301c515bd8b9ec660952fb7ca1d9717fc184996615e26162e6",
+    "permission": "Original project-generated sound cue"
+  },
+  "sounds/caption-tick.wav": {
+    "sha256": "42fd73e720d42f815b720c844f693790e1f280d673c82b09525ea3d5bd2a5b44",
+    "permission": "Original project-generated sound cue"
+  },
+  "sounds/cliffhanger-hit.wav": {
+    "sha256": "6e2c1151e6143843962e7920609c787f71b9e060ee201a22ea24f1e25b584805",
+    "permission": "Original project-generated sound cue"
+  },
+  "sounds/cliffhanger-rise.wav": {
+    "sha256": "dc2b95b21bb499b220229502f03e05212b7da579e24e2feb014baefd8536c07f",
+    "permission": "Original project-generated sound cue"
+  },
+  "sounds/hook-comic.wav": {
+    "sha256": "476a09d11834f21da49c6c4bc06b1585f3dae0a37c879da79014d9b820481dc1",
+    "permission": "Original project-generated sound cue"
+  },
+  "sounds/hook-dread.wav": {
+    "sha256": "ca2038964225ec69def78baea38c842ae146d62d6cf11ae14391f7871a86a648",
+    "permission": "Original project-generated sound cue"
+  },
+  "sounds/hook-magic.wav": {
+    "sha256": "68d962bac3d21e44bac94b6937cfe4d457cf77a452f466f495dcd73702459278",
+    "permission": "Original project-generated sound cue"
+  },
+  "sounds/reveal-distortion.wav": {
+    "sha256": "ecb87b264d821a9ef96136f4d5922dc2edf2e93e543a62c635b33f1429562bbe",
+    "permission": "Original project-generated sound cue"
+  },
+  "sounds/reveal-impact.wav": {
+    "sha256": "058ace95d55d5c96340cae22c44dbf58f501ca12166aa019f32ac32ea8569164",
+    "permission": "Original project-generated sound cue"
+  },
+  "sounds/reveal-sparkle.wav": {
+    "sha256": "4fa3910a77ada1ee856d47ce0e6be3e69fd45d8746ea83a63f235a25a167114f",
+    "permission": "Original project-generated sound cue"
+  },
+  "sounds/transition-air.wav": {
+    "sha256": "ac155bccfa633c3b1ce270138cb52b598de3254c53759ccffb64527bb555606e",
+    "permission": "Original project-generated sound cue"
+  }
+}

@@ -11,3 +11,5 @@ You turn a script into a finished vertical "In this town..." blocky 3D story vid
 Commands: `python studio.py make|plan|stills|render <script>`, `python studio.py ideas|voices|catalog`
 
 For each video, follow AUDIO_DIRECTION.md to select the narrator, music, ambience and cues for the script. Audition voices in voice-library, use sound cues from sounds, and include any required music credits.
+
+Follow the rights and posting checks in AUDIO_DIRECTION.md. For publication, use reference media to study technique only. Favor original scripts, assets, stock narration, procedural effects and music. Verify custom asset permissions and preserve generated credits. Review the finished video for readability, flashing, intelligibility, branding and current platform disclosure requirements before calling it ready to post.

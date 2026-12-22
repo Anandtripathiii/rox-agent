@@ -1,4 +1,4 @@
-"""Music and sound effects made from maths: no downloads, no copyright claims.
+"""Mix original synthesized music and sound effects with optional production audio.
 Put your own files in sounds/<name>.wav (roar.wav, boom.wav ...) to replace any effect, and use '# music file: music/mysong.mp3' for your own music."""
 import wave
 import numpy as np
@@ -128,10 +128,18 @@ def events(plan, beasts):
         if s.get('sound'): [ev(a + float(q.get('t') or 0), q['name'], q.get('volume', .5), 0) for q in ([s['sound']] if isinstance(s['sound'], dict) else s['sound'])]
     return E
 def readwav(p, ch=1): x = np.frombuffer(run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ar', SR, '-ac', ch, '-']), np.float32).astype(float); return x.reshape(-1, ch) if ch > 1 else x
-def make(plan, meta, out, beasts):
+def effect_file(name):
+    if "/" in name or "\\" in name or name in ("", ".", ".."):
+        raise SystemExit(f"Invalid sound cue name: {name!r}")
+    folder = ROOT / "sounds"
+    if folder.is_dir():
+        return next((path for path in sorted(folder.iterdir()) if path.is_file() and path.stem == name), None)
+    return None
+
+def make(plan, meta, out, beasts, effect_files=None):
     n = int((plan['duration']) * SR); V = readwav(out / 'voice.wav')[:n]; V = np.pad(V, (0, n - len(V))); fx = np.zeros(n + SR * 5); E = events(plan, beasts); lib = {}
     for t, name, g in E:
-        if name not in lib: own = next(iter(sorted((ROOT / 'sounds').glob(name + '.*'))), None) if (ROOT / 'sounds').exists() else None; lib[name] = nz(readwav(own)) if own else SFX[name]() if name in SFX else np.zeros(10)
+        if name not in lib: own = effect_file(name) if effect_files is None else effect_files.get(name); lib[name] = nz(readwav(own)) if own else SFX[name]() if name in SFX else np.zeros(10)
         i = max(0, int(t * SR)); x = lib[name][:len(fx) - i]; fx[i:i + len(x)] += x * g
     bed, k0 = np.zeros(n + SR * 5), None
     for s in plan['shots']:

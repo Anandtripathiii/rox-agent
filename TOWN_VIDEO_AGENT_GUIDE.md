@@ -1,5 +1,7 @@
 # TOWN VIDEO AGENT: the complete guide
 
+For the installed project, follow [Audio Direction](AUDIO_DIRECTION.md) for choosing voices and music by story, registering production audio, carrying credits into your post, and reviewing video and platform requirements.
+
 **You give a script. The agent makes the whole "In this town…" Roblox-style video.**
 Voice, 3D pictures, characters, camera, hook, transitions, effects, captions, music, sounds, ending, quality check, title and hashtags.
 
