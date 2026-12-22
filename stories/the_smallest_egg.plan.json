@@ -1,0 +1,1439 @@
+{
+ "title": "The Smallest Egg",
+ "cast": {
+  "leo": {
+   "role": "hero"
+  },
+  "mia": {
+   "role": "girl"
+  },
+  "student": {
+   "role": "student"
+  },
+  "nolan": {
+   "role": "rival"
+  },
+  "kael": {
+   "role": "professor"
+  },
+  "lion": {
+   "role": "lion",
+   "mane": "#7fd8ff",
+   "body": "#5a78b8",
+   "eye": "#9ff4ff"
+  },
+  "bear": {
+   "role": "bear"
+  },
+  "giant": {
+   "role": "golem",
+   "size": 3
+  },
+  "dragon": {
+   "role": "dragon"
+  }
+ },
+ "music": "auto",
+ "end": {
+  "lines": [
+   "FOLLOW",
+   "FOR",
+   "PART 2"
+  ],
+  "question": "Which beast would hatch for you?"
+ },
+ "shots": [
+  {
+   "say": "In this town, every kid gets a beast egg",
+   "place": "castle",
+   "mood": null,
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.6
+     ],
+     "action": "hold",
+     "face_to": "camera",
+     "expression": "happy"
+    },
+    {
+     "id": "mia",
+     "at": [
+      -5,
+      -1.5
+     ],
+     "action": "cheer",
+     "face_to": "camera"
+    },
+    {
+     "id": "student",
+     "at": [
+      5,
+      -1.5
+     ],
+     "action": "cheer",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "player",
+    "move": "dive",
+    "angle": 0,
+    "on": "leo"
+   },
+   "fx": [
+    {
+     "type": "runes",
+     "at": "center",
+     "t": 0,
+     "color": "#ffe14a",
+     "size": 7
+    },
+    {
+     "type": "egg",
+     "at": "left",
+     "t": 0,
+     "color": "#c22638",
+     "size": 1.5
+    },
+    {
+     "type": "egg",
+     "at": "right",
+     "t": 0,
+     "color": "#2d6cdf",
+     "size": 1.5
+    },
+    {
+     "type": "sparkle",
+     "at": "leo",
+     "t": 0,
+     "color": "#ffe07a",
+     "size": 3
+    }
+   ],
+   "why": "hook: face big by 1 s, eggs show the rule",
+   "crowd": "cheer",
+   "highlight": [
+    "egg"
+   ]
+  },
+  {
+   "say": "on their tenth birthday.",
+   "place": "castle",
+   "mood": null,
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.6
+     ],
+     "action": "cheer",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "medium",
+    "move": "push",
+    "angle": -14
+   },
+   "fx": [
+    {
+     "type": "confetti",
+     "at": "center",
+     "t": 0
+    }
+   ],
+   "why": "game panel explains the rule with sound off",
+   "hud": {
+    "title": "Tenth birthday",
+    "lines": [
+     "Beast egg received"
+    ],
+    "color": "cyan"
+   },
+   "crowd": "cheer",
+   "transition": "flash"
+  },
+  {
+   "say": "The bigger the egg,",
+   "place": "castle",
+   "mood": null,
+   "actors": [
+    {
+     "id": "mia",
+     "at": "left",
+     "action": "shock",
+     "face_to": "right"
+    },
+    {
+     "id": "student",
+     "at": [
+      -5.4,
+      -1
+     ],
+     "action": "shock",
+     "face_to": "right"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "move": "glide",
+    "angle": 12,
+    "on": [
+     "mia",
+     "right"
+    ]
+   },
+   "fx": [
+    {
+     "type": "egg",
+     "at": "right",
+     "t": 0,
+     "color": "#7a3bff",
+     "size": 3
+    }
+   ],
+   "why": "literal: a huge egg",
+   "crowd": "shock"
+  },
+  {
+   "say": "the stronger the beast.",
+   "place": "castle",
+   "mood": null,
+   "actors": [
+    {
+     "id": "bear",
+     "at": "back",
+     "action": "roar",
+     "face_to": "camera"
+    },
+    {
+     "id": "mia",
+     "at": [
+      -5,
+      3
+     ],
+     "action": "scared",
+     "face_to": "bear"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "move": "push",
+    "angle": -10,
+    "on": "bear"
+   },
+   "fx": [
+    {
+     "type": "cracks",
+     "at": "back",
+     "t": 0,
+     "color": "#ffb03a"
+    }
+   ],
+   "why": "pay off the rule at once",
+   "crowd": "scared",
+   "hud": {
+    "title": "Beast level",
+    "lines": [
+     "{1>900}"
+    ],
+    "color": "gold"
+   },
+   "sticker": {
+    "text": "lines",
+    "dur": 0.5
+   }
+  },
+  {
+   "say": "Nolan's egg was taller than a door.",
+   "place": "hall",
+   "mood": null,
+   "actors": [
+    {
+     "id": "nolan",
+     "at": [
+      2.6,
+      3
+     ],
+     "action": "cross",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "move": "crane",
+    "angle": 0,
+    "on": [
+     "nolan",
+     "center"
+    ]
+   },
+   "fx": [
+    {
+     "type": "egg",
+     "at": [
+      -1.5,
+      -3
+     ],
+     "t": 0,
+     "color": "#3f6bff",
+     "size": 3.6
+    },
+    {
+     "type": "runes",
+     "at": "center",
+     "t": 0,
+     "color": "#3fe8ff",
+     "size": 12
+    }
+   ],
+   "why": "new place in a wide; scale gag",
+   "crowd": "shock",
+   "transition": "whip"
+  },
+  {
+   "say": "A storm lion jumped out,",
+   "place": "hall",
+   "mood": null,
+   "actors": [
+    {
+     "id": "lion",
+     "at": "back",
+     "action": "roar",
+     "face_to": "camera"
+    },
+    {
+     "id": "nolan",
+     "at": [
+      6,
+      -3
+     ],
+     "action": "raise",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "low",
+    "move": "push",
+    "angle": 14,
+    "on": "lion"
+   },
+   "fx": [
+    {
+     "type": "explosion",
+     "at": "back",
+     "t": 0,
+     "color": "#59c8ff",
+     "size": 1.3
+    },
+    {
+     "type": "lightning",
+     "at": "back",
+     "t": 0.35,
+     "color": "#9fe8ff"
+    }
+   ],
+   "why": "reveal on the word",
+   "crowd": "shock",
+   "transition": "flash"
+  },
+  {
+   "say": "and the whole hall cheered.",
+   "place": "hall",
+   "mood": null,
+   "actors": [
+    {
+     "id": "nolan",
+     "at": [
+      0,
+      2
+     ],
+     "action": "cheer",
+     "face_to": "camera",
+     "expression": "smug"
+    },
+    {
+     "id": "lion",
+     "at": [
+      -6,
+      -5
+     ],
+     "action": "idle",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "player",
+    "move": "orbit",
+    "angle": -18,
+    "on": "nolan"
+   },
+   "fx": [
+    {
+     "type": "confetti",
+     "at": "center",
+     "t": 0
+    }
+   ],
+   "why": "crowd reaction",
+   "crowd": "cheer"
+  },
+  {
+   "say": "Then it was my turn.",
+   "place": "hall",
+   "mood": null,
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      8
+     ],
+     "action": "walk",
+     "face_to": "away",
+     "to": [
+      0,
+      3.5
+     ]
+    },
+    {
+     "id": "kael",
+     "at": [
+      4,
+      -1
+     ],
+     "action": "idle",
+     "face_to": "leo"
+    }
+   ],
+   "camera": {
+    "shot": "player",
+    "move": "push",
+    "angle": 0,
+    "on": "leo",
+    "follow": true
+   },
+   "fx": [
+    {
+     "type": "runes",
+     "at": "center",
+     "t": 0,
+     "color": "#3fe8ff",
+     "size": 12
+    }
+   ],
+   "why": "breath before the joke",
+   "crowd": "idle"
+  },
+  {
+   "say": "My egg was the size of a grape.",
+   "place": "hall",
+   "mood": null,
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1
+     ],
+     "action": "hold",
+     "face_to": "camera",
+     "expression": "sad",
+     "item": null
+    }
+   ],
+   "camera": {
+    "shot": "close",
+    "move": "crash",
+    "angle": 10
+   },
+   "fx": [
+    {
+     "type": "sparkle",
+     "at": "leo",
+     "t": 0,
+     "color": "#8dff9a",
+     "size": 1.4
+    }
+   ],
+   "why": "deadpan close-up",
+   "hud": {
+    "title": "Leo",
+    "lines": [
+     {
+      "t": "Egg size: grape",
+      "c": "green"
+     },
+     {
+      "t": "Beast level: 0",
+      "c": "red"
+     }
+    ],
+    "color": "red",
+    "t": "@egg"
+   },
+   "crowd": "shock",
+   "highlight": [
+    "grape"
+   ]
+  },
+  {
+   "say": "Everyone laughed.",
+   "place": "hall",
+   "mood": null,
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      2
+     ],
+     "action": "sad",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "move": "pull",
+    "angle": 0
+   },
+   "fx": [],
+   "why": "tiny hero against a laughing room",
+   "crowd": "laugh",
+   "crowd_look": [
+    0,
+    2
+   ]
+  },
+  {
+   "say": "Even the lion.",
+   "place": "hall",
+   "mood": null,
+   "actors": [
+    {
+     "id": "lion",
+     "at": "center",
+     "action": "cheer",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "medium",
+    "move": "crash",
+    "angle": 12,
+    "on": "lion"
+   },
+   "fx": [],
+   "why": "third beat absurd",
+   "crowd": "laugh",
+   "sticker": {
+    "text": "HA HA!",
+    "dur": 1.1,
+    "y": 0.16
+   }
+  },
+  {
+   "say": "\"Maybe it's a chicken!\"",
+   "place": "hall",
+   "mood": null,
+   "actors": [
+    {
+     "id": "nolan",
+     "at": [
+      1.4,
+      2
+     ],
+     "action": "point",
+     "face_to": "camera",
+     "expression": "laugh"
+    },
+    {
+     "id": "lion",
+     "at": [
+      -5,
+      -5
+     ],
+     "action": "idle",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "medium",
+    "move": "push",
+    "angle": -12,
+    "on": "nolan"
+   },
+   "fx": [],
+   "why": "rival line",
+   "crowd": "laugh",
+   "sticker": {
+    "text": "???",
+    "dur": 0.7,
+    "y": 0.15,
+    "t": "@chicken"
+   }
+  },
+  {
+   "say": "I took it home and kept it warm",
+   "place": "bedroom",
+   "mood": null,
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1
+     ],
+     "action": "hold",
+     "face_to": "camera",
+     "expression": "tired"
+    }
+   ],
+   "camera": {
+    "shot": "player",
+    "move": "push",
+    "angle": -18
+   },
+   "fx": [],
+   "why": "quiet contrast",
+   "transition": "zoom"
+  },
+  {
+   "say": "every single night.",
+   "place": "bedroom",
+   "mood": "night",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1
+     ],
+     "action": "sit",
+     "face_to": "camera",
+     "y": 0.4,
+     "expression": "smile"
+    }
+   ],
+   "camera": {
+    "shot": "medium",
+    "move": "orbit",
+    "angle": 16
+   },
+   "fx": [
+    {
+     "type": "hearts",
+     "at": "leo",
+     "t": 0,
+     "color": "#ff4b7a"
+    }
+   ],
+   "why": "warm beat: we root for him"
+  },
+  {
+   "say": "Three hundred nights. Nothing happened.",
+   "place": "bedroom",
+   "mood": "night",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1
+     ],
+     "action": "think",
+     "face_to": "camera",
+     "then": "sad",
+     "then_at": "@nothing"
+    }
+   ],
+   "camera": {
+    "shot": "full",
+    "move": "glide",
+    "angle": -10
+   },
+   "fx": [],
+   "why": "counter shows time",
+   "hud": {
+    "title": "Nights passed",
+    "lines": [
+     "{1>300}"
+    ],
+    "color": "purple"
+   },
+   "sticker": {
+    "text": "ZZZ",
+    "t": "@nothing",
+    "dur": 1,
+    "x": 0.72,
+    "y": 0.27,
+    "color": "cyan"
+   }
+  },
+  {
+   "say": "Then, on the day of the tournament,",
+   "place": "arena",
+   "mood": null,
+   "actors": [
+    {
+     "id": "nolan",
+     "at": [
+      -3,
+      0
+     ],
+     "action": "raise",
+     "face_to": "camera"
+    },
+    {
+     "id": "leo",
+     "at": [
+      3.4,
+      2
+     ],
+     "action": "idle",
+     "face_to": "camera"
+    },
+    {
+     "id": "lion",
+     "at": [
+      -7,
+      -7
+     ],
+     "action": "idle",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "move": "dive",
+    "angle": 0,
+    "on": [
+     "nolan",
+     "leo"
+    ]
+   },
+   "fx": [],
+   "why": "big new place",
+   "crowd": "cheer",
+   "transition": "whip"
+  },
+  {
+   "say": "the sky turned red.",
+   "place": "arena",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      3
+     ],
+     "action": "shock",
+     "face_to": "away"
+    }
+   ],
+   "camera": {
+    "shot": "hero",
+    "move": "rise",
+    "angle": 0,
+    "on": "leo"
+   },
+   "fx": [
+    {
+     "type": "portal",
+     "at": "far",
+     "t": "@turned",
+     "color": "#1fe0b8",
+     "y": 27,
+     "size": 8
+    },
+    {
+     "type": "alert",
+     "at": "center",
+     "t": "@red"
+    }
+   ],
+   "why": "mood flips on the word",
+   "crowd": "scared",
+   "transition": "glitch",
+   "highlight": [
+    "red"
+   ]
+  },
+  {
+   "say": "A stone giant dropped from a portal",
+   "place": "arena",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "giant",
+     "at": "back",
+     "action": "descend",
+     "face_to": "camera"
+    },
+    {
+     "id": "leo",
+     "at": [
+      1,
+      9
+     ],
+     "action": "scared",
+     "face_to": "giant"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "move": "push",
+    "angle": 0,
+    "on": "giant"
+   },
+   "fx": [
+    {
+     "type": "portal",
+     "at": "sky",
+     "t": 0,
+     "color": "#1fe0b8",
+     "y": 30,
+     "size": 9
+    },
+    {
+     "type": "shake",
+     "at": "center",
+     "t": "@portal",
+     "power": 1.4
+    }
+   ],
+   "why": "descend from portal",
+   "crowd": "scared",
+   "hud": {
+    "title": "Warning",
+    "lines": [
+     "Unknown giant"
+    ],
+    "color": "red",
+    "t": "@dropped"
+   }
+  },
+  {
+   "say": "and smashed the arena.",
+   "place": "arena",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "giant",
+     "at": "back",
+     "action": "attack",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "low",
+    "move": "push",
+    "angle": -14,
+    "on": "giant"
+   },
+   "fx": [
+    {
+     "type": "explosion",
+     "at": "center",
+     "t": "@smashed",
+     "color": "#ff7a1e",
+     "size": 1.4
+    },
+    {
+     "type": "cracks",
+     "at": "center",
+     "t": "@smashed",
+     "color": "#ff4a1e"
+    }
+   ],
+   "why": "impact on smashed",
+   "crowd": "run"
+  },
+  {
+   "say": "Nolan's lion attacked first.",
+   "place": "arena",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "lion",
+     "at": [
+      -7,
+      3
+     ],
+     "action": "run",
+     "face_to": "giant",
+     "to": [
+      -1,
+      -3
+     ]
+    },
+    {
+     "id": "giant",
+     "at": "back",
+     "action": "roar",
+     "face_to": "camera"
+    },
+    {
+     "id": "nolan",
+     "at": [
+      4,
+      8
+     ],
+     "action": "point",
+     "face_to": "giant"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "move": "glide",
+    "angle": 10,
+    "on": "giant"
+   },
+   "fx": [
+    {
+     "type": "lightning",
+     "at": "lion",
+     "t": 0,
+     "color": "#9fe8ff"
+    }
+   ],
+   "why": "size contrast",
+   "crowd": "scared"
+  },
+  {
+   "say": "It lasted two seconds.",
+   "place": "arena",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "lion",
+     "at": [
+      -1,
+      0
+     ],
+     "action": "fall",
+     "face_to": "camera"
+    },
+    {
+     "id": "nolan",
+     "at": [
+      3,
+      3
+     ],
+     "action": "shock",
+     "face_to": "lion"
+    }
+   ],
+   "camera": {
+    "shot": "player",
+    "move": "push",
+    "angle": -10,
+    "on": [
+     "lion",
+     "nolan"
+    ]
+   },
+   "fx": [
+    {
+     "type": "smoke",
+     "at": "lion",
+     "t": 0,
+     "color": "#8a8690"
+    }
+   ],
+   "why": "comic deflation",
+   "sticker": {
+    "text": "2 SECONDS",
+    "t": "@two",
+    "dur": 1.2,
+    "y": 0.17,
+    "color": "red"
+   },
+   "crowd": "shock"
+  },
+  {
+   "say": "The giant raised its sword over the crowd.",
+   "place": "arena",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "giant",
+     "at": "back",
+     "action": "attack",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "low",
+    "move": "orbit",
+    "angle": 0,
+    "on": "giant"
+   },
+   "fx": [
+    {
+     "type": "lightning",
+     "at": "sky",
+     "t": 0,
+     "color": "#1fe0b8"
+    }
+   ],
+   "why": "threat",
+   "crowd": "scared",
+   "transition": "cut"
+  },
+  {
+   "say": "And in my pocket, something cracked.",
+   "place": "arena",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      2
+     ],
+     "action": "hold",
+     "face_to": "camera",
+     "expression": "shock"
+    }
+   ],
+   "camera": {
+    "shot": "close",
+    "move": "push",
+    "angle": -10
+   },
+   "fx": [
+    {
+     "type": "aura",
+     "at": "leo",
+     "t": "@cracked",
+     "color": "#5dffa0"
+    },
+    {
+     "type": "flash",
+     "at": "center",
+     "t": "@cracked",
+     "color": "#5dffa0",
+     "power": 0.8
+    }
+   ],
+   "why": "stillness then the crack",
+   "crowd": "off",
+   "highlight": [
+    "cracked"
+   ]
+  },
+  {
+   "say": "The ground began to shake.",
+   "place": "castle",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "mia",
+     "at": [
+      -3,
+      2
+     ],
+     "action": "scared",
+     "face_to": "camera"
+    },
+    {
+     "id": "student",
+     "at": [
+      3,
+      1
+     ],
+     "action": "shock",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "player",
+    "move": "push",
+    "angle": 12,
+    "on": [
+     "mia",
+     "student"
+    ]
+   },
+   "fx": [
+    {
+     "type": "cracks",
+     "at": "center",
+     "t": 0,
+     "color": "#5dffa0"
+    },
+    {
+     "type": "shake",
+     "at": "center",
+     "t": 0,
+     "power": 1,
+     "hold": true
+    }
+   ],
+   "why": "back to the first place, changed",
+   "crowd": "scared",
+   "transition": "whip"
+  },
+  {
+   "say": "The whole town started to rise.",
+   "place": "castle",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      6
+     ],
+     "action": "shock",
+     "face_to": "away"
+    }
+   ],
+   "camera": {
+    "shot": "drone",
+    "move": "rise",
+    "angle": 0,
+    "on": "center"
+   },
+   "fx": [
+    {
+     "type": "shake",
+     "at": "center",
+     "t": 0,
+     "power": 0.7,
+     "hold": true
+    },
+    {
+     "type": "smoke",
+     "at": "back",
+     "t": 0,
+     "color": "#a89a90",
+     "size": 3
+    }
+   ],
+   "why": "scale",
+   "crowd": "run"
+  },
+  {
+   "say": "Professor Kael went pale.",
+   "place": "castle",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "kael",
+     "at": [
+      0,
+      2
+     ],
+     "action": "shock",
+     "face_to": "camera",
+     "expression": "scared"
+    }
+   ],
+   "camera": {
+    "shot": "medium",
+    "move": "crash",
+    "angle": -14
+   },
+   "fx": [],
+   "why": "reaction first, thing later",
+   "crowd": "run",
+   "sticker": {
+    "text": "!",
+    "dur": 0.8,
+    "x": 0.74,
+    "y": 0.2,
+    "color": "red"
+   }
+  },
+  {
+   "say": "\"Leo. That was never an egg.",
+   "place": "castle",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "kael",
+     "at": [
+      1.6,
+      0
+     ],
+     "action": "talk",
+     "face_to": "leo",
+     "expression": "scared"
+    },
+    {
+     "id": "leo",
+     "at": [
+      -1.8,
+      2.6
+     ],
+     "action": "hold",
+     "face_to": "kael"
+    }
+   ],
+   "camera": {
+    "over": "leo",
+    "on": "kael",
+    "side": "left"
+   },
+   "fx": [],
+   "why": "over the shoulder",
+   "crowd": "off"
+  },
+  {
+   "say": "It was a key.\"",
+   "place": "castle",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      2
+     ],
+     "action": "raise",
+     "face_to": "camera",
+     "expression": "shock"
+    }
+   ],
+   "camera": {
+    "shot": "hero",
+    "move": "push",
+    "angle": 12
+   },
+   "fx": [
+    {
+     "type": "pillar",
+     "at": "leo",
+     "t": "@key",
+     "color": "#5dffa0"
+    },
+    {
+     "type": "runes",
+     "at": "leo",
+     "t": 0,
+     "color": "#5dffa0",
+     "size": 8
+    }
+   ],
+   "why": "the twist, part one",
+   "crowd": "off",
+   "hud": {
+    "title": "Item identified",
+    "lines": [
+     "The key"
+    ],
+    "color": "green",
+    "t": "@key"
+   },
+   "transition": "cut",
+   "highlight": [
+    "key"
+   ]
+  },
+  {
+   "say": "Two red eyes opened behind the castle.",
+   "place": "castle",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "dragon",
+     "at": [
+      0,
+      -84
+     ],
+     "action": "rise",
+     "face_to": "camera",
+     "scale": 4.1
+    },
+    {
+     "id": "leo",
+     "at": [
+      0,
+      30
+     ],
+     "action": "shock",
+     "face_to": "away"
+    }
+   ],
+   "camera": {
+    "pos": [
+     2,
+     5.5,
+     50
+    ],
+    "pos_to": [
+     1,
+     5.5,
+     46
+    ],
+    "look": [
+     0,
+     24,
+     -46
+    ],
+    "look_to": [
+     0,
+     34,
+     -46
+    ],
+    "fov": 62
+   },
+   "fx": [
+    {
+     "type": "shake",
+     "at": "center",
+     "t": 0,
+     "power": 0.8,
+     "hold": true
+    }
+   ],
+   "why": "enormous thing behind a known place",
+   "crowd": "scared"
+  },
+  {
+   "say": "This town was never built on a hill.",
+   "place": "world",
+   "mood": null,
+   "actors": [],
+   "camera": {
+    "shot": "wide",
+    "move": "push",
+    "angle": 0,
+    "on": [
+     0,
+     5,
+     -14
+    ]
+   },
+   "fx": [],
+   "why": "pull out: question the whole map",
+   "transition": "zoom"
+  },
+  {
+   "say": "It was built on her back.",
+   "place": "castle",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "dragon",
+     "at": [
+      0,
+      -13
+     ],
+     "action": "roar",
+     "face_to": "camera",
+     "scale": 1.8
+    },
+    {
+     "id": "leo",
+     "at": [
+      0,
+      9
+     ],
+     "action": "idle",
+     "face_to": "away"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "move": "push",
+    "angle": -8,
+    "on": "dragon"
+   },
+   "fx": [
+    {
+     "type": "fire",
+     "at": [
+      -9,
+      -4
+     ],
+     "t": 0,
+     "color": "#ff7a1e",
+     "size": 3
+    },
+    {
+     "type": "fire",
+     "at": [
+      9,
+      -4
+     ],
+     "t": 0,
+     "color": "#ff7a1e",
+     "size": 3
+    }
+   ],
+   "why": "the full reveal",
+   "crowd": "bow",
+   "transition": "flash",
+   "sound": {
+    "name": "roar",
+    "t": 0.2,
+    "volume": 0.7
+   },
+   "highlight": [
+    "back"
+   ]
+  },
+  {
+   "say": "And she only listens to me.",
+   "place": "castle",
+   "mood": "sunset",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      1.5,
+      5
+     ],
+     "action": "cross",
+     "face_to": "camera",
+     "expression": "determined"
+    },
+    {
+     "id": "dragon",
+     "at": [
+      -5,
+      -20
+     ],
+     "action": "bow",
+     "face_to": 10,
+     "scale": 1.0
+    }
+   ],
+   "camera": {
+    "shot": "full",
+    "move": "push",
+    "angle": 6,
+    "on": "leo"
+   },
+   "fx": [
+    {
+     "type": "aura",
+     "at": "leo",
+     "t": 0,
+     "color": "#5dffa0"
+    }
+   ],
+   "why": "hero pose, number flips the joke",
+   "crowd": "bow",
+   "hud": {
+    "title": "Leo",
+    "lines": [
+     {
+      "t": "Beast level: {0>99999}",
+      "c": "green"
+     }
+    ],
+    "color": "green",
+    "t": 0.2
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "town-video-agent",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Script in, finished blocky 'In this town' story short out.",
+  "dependencies": {
+    "@fontsource/fredoka": "5.1.0",
+    "@fontsource/rajdhani": "5.1.0",
+    "playwright-core": "1.49.1",
+    "three": "0.169.0"
+  }
+}

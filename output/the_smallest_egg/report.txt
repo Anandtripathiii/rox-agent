@@ -1,0 +1,16 @@
+QUALITY REPORT - The Smallest Egg
+[OK] Size 1080x1920: 1080x1920
+[OK] Picture and sound same length: 54.9 s
+[OK] Loudness -16 to -13 LUFS: -14.0
+[OK] No clipping (peak below -0.5): -2.1 dB
+[OK] Shot length median 1.2-2.6 s: 1.57 s, 32 shots
+[OK] Longest shot under 5 s: 2.6 s
+[OK] Speech 2.6-4.7 words/s: 3.32
+[OK] No pause over 1.6 s: 0.81 s
+[OK] Few places, revisited (max 8): arena, bedroom, castle, hall, world
+[OK] A character is readable in shot 1: head = 13% of the height
+[OK] Subject in frame in every shot: yes
+[OK] Nothing blocks the camera: yes
+[OK] No accidental black frames: yes
+
+Numbers never replace looking. Open contact_sheet.jpg and hook_strip.jpg, then watch final.mp4 once with sound and once without.

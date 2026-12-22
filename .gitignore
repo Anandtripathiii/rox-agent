@@ -1,0 +1,15 @@
+/.npm-cache/
+/.pip-cache/
+/.temp/
+/.venv/
+/.voice-separation/
+/.browsers/
+/node_modules/
+/models/
+/output/.cache/
+/output/*/frames/
+/output/*/stills/
+__pycache__/
+*.py[cod]
+.env
+.env.*

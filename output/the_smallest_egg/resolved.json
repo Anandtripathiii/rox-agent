@@ -1,0 +1,2506 @@
+{
+ "title": "The Smallest Egg",
+ "fps": 30,
+ "duration": 54.8667,
+ "cast": {
+  "leo": {
+   "role": "hero"
+  },
+  "mia": {
+   "role": "girl"
+  },
+  "student": {
+   "role": "student"
+  },
+  "nolan": {
+   "role": "rival"
+  },
+  "kael": {
+   "role": "professor"
+  },
+  "lion": {
+   "role": "lion",
+   "mane": "#7fd8ff",
+   "body": "#5a78b8",
+   "eye": "#9ff4ff"
+  },
+  "bear": {
+   "role": "bear"
+  },
+  "giant": {
+   "role": "golem",
+   "size": 3
+  },
+  "dragon": {
+   "role": "dragon"
+  }
+ },
+ "caption": {
+  "size": 92,
+  "y": 0.6,
+  "highlight": "#ffd23b",
+  "upper": false
+ },
+ "music": "auto",
+ "shots": [
+  {
+   "place": "castle",
+   "mood": null,
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.6
+     ],
+     "action": "hold",
+     "face_to": "camera",
+     "expression": "happy"
+    },
+    {
+     "id": "mia",
+     "at": [
+      -5,
+      -1.5
+     ],
+     "action": "cheer",
+     "face_to": "camera"
+    },
+    {
+     "id": "student",
+     "at": [
+      5,
+      -1.5
+     ],
+     "action": "cheer",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "player",
+    "move": "dive",
+    "angle": 0,
+    "on": "leo"
+   },
+   "fx": [
+    {
+     "type": "runes",
+     "at": "center",
+     "t": 0,
+     "color": "#ffe14a",
+     "size": 7
+    },
+    {
+     "type": "egg",
+     "at": "left",
+     "t": 0,
+     "color": "#c22638",
+     "size": 1.5
+    },
+    {
+     "type": "egg",
+     "at": "right",
+     "t": 0,
+     "color": "#2d6cdf",
+     "size": 1.5
+    },
+    {
+     "type": "sparkle",
+     "at": "leo",
+     "t": 0,
+     "color": "#ffe07a",
+     "size": 3
+    }
+   ],
+   "crowd": "cheer",
+   "start": 0.0,
+   "end": 2.2333,
+   "text": "In this town, every kid gets a beast egg"
+  },
+  {
+   "place": "castle",
+   "mood": null,
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.6
+     ],
+     "action": "cheer",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "medium",
+    "move": "push",
+    "angle": -14
+   },
+   "fx": [
+    {
+     "type": "confetti",
+     "at": "center",
+     "t": 0
+    }
+   ],
+   "hud": {
+    "title": "Tenth birthday",
+    "lines": [
+     "Beast egg received"
+    ],
+    "color": "cyan"
+   },
+   "crowd": "cheer",
+   "transition": "flash",
+   "start": 2.2333,
+   "end": 3.3,
+   "text": "on their tenth birthday."
+  },
+  {
+   "place": "castle",
+   "mood": null,
+   "actors": [
+    {
+     "id": "mia",
+     "at": "left",
+     "action": "shock",
+     "face_to": "right"
+    },
+    {
+     "id": "student",
+     "at": [
+      -5.4,
+      -1
+     ],
+     "action": "shock",
+     "face_to": "right"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "move": "glide",
+    "angle": 12,
+    "on": [
+     "mia",
+     "right"
+    ]
+   },
+   "fx": [
+    {
+     "type": "egg",
+     "at": "right",
+     "t": 0,
+     "color": "#7a3bff",
+     "size": 3
+    }
+   ],
+   "crowd": "shock",
+   "start": 3.3,
+   "end": 4.1667,
+   "text": "The bigger the egg,"
+  },
+  {
+   "place": "castle",
+   "mood": null,
+   "actors": [
+    {
+     "id": "bear",
+     "at": "back",
+     "action": "roar",
+     "face_to": "camera"
+    },
+    {
+     "id": "mia",
+     "at": [
+      -5,
+      3
+     ],
+     "action": "scared",
+     "face_to": "bear"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "move": "push",
+    "angle": -10,
+    "on": "bear"
+   },
+   "fx": [
+    {
+     "type": "cracks",
+     "at": "back",
+     "t": 0,
+     "color": "#ffb03a"
+    }
+   ],
+   "crowd": "scared",
+   "hud": {
+    "title": "Beast level",
+    "lines": [
+     "{1>900}"
+    ],
+    "color": "gold"
+   },
+   "sticker": {
+    "text": "lines",
+    "dur": 0.5
+   },
+   "start": 4.1667,
+   "end": 5.3667,
+   "text": "the stronger the beast."
+  },
+  {
+   "place": "hall",
+   "mood": null,
+   "actors": [
+    {
+     "id": "nolan",
+     "at": [
+      2.6,
+      3
+     ],
+     "action": "cross",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "move": "crane",
+    "angle": 0,
+    "on": [
+     "nolan",
+     "center"
+    ]
+   },
+   "fx": [
+    {
+     "type": "egg",
+     "at": [
+      -1.5,
+      -3
+     ],
+     "t": 0,
+     "color": "#3f6bff",
+     "size": 3.6
+    },
+    {
+     "type": "runes",
+     "at": "center",
+     "t": 0,
+     "color": "#3fe8ff",
+     "size": 12
+    }
+   ],
+   "crowd": "shock",
+   "transition": "whip",
+   "start": 5.3667,
+   "end": 7.4,
+   "text": "Nolan's egg was taller than a door."
+  },
+  {
+   "place": "hall",
+   "mood": null,
+   "actors": [
+    {
+     "id": "lion",
+     "at": "back",
+     "action": "roar",
+     "face_to": "camera"
+    },
+    {
+     "id": "nolan",
+     "at": [
+      6,
+      -3
+     ],
+     "action": "raise",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "low",
+    "move": "push",
+    "angle": 14,
+    "on": "lion"
+   },
+   "fx": [
+    {
+     "type": "explosion",
+     "at": "back",
+     "t": 0,
+     "color": "#59c8ff",
+     "size": 1.3
+    },
+    {
+     "type": "lightning",
+     "at": "back",
+     "t": 0.35,
+     "color": "#9fe8ff"
+    }
+   ],
+   "crowd": "shock",
+   "transition": "flash",
+   "start": 7.4,
+   "end": 8.6667,
+   "text": "A storm lion jumped out,"
+  },
+  {
+   "place": "hall",
+   "mood": null,
+   "actors": [
+    {
+     "id": "nolan",
+     "at": [
+      0,
+      2
+     ],
+     "action": "cheer",
+     "face_to": "camera",
+     "expression": "smug"
+    },
+    {
+     "id": "lion",
+     "at": [
+      -6,
+      -5
+     ],
+     "action": "idle",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "player",
+    "move": "orbit",
+    "angle": -18,
+    "on": "nolan"
+   },
+   "fx": [
+    {
+     "type": "confetti",
+     "at": "center",
+     "t": 0
+    }
+   ],
+   "crowd": "cheer",
+   "start": 8.6667,
+   "end": 10.0,
+   "text": "and the whole hall cheered."
+  },
+  {
+   "place": "hall",
+   "mood": null,
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      8
+     ],
+     "action": "walk",
+     "face_to": "away",
+     "to": [
+      0,
+      3.5
+     ]
+    },
+    {
+     "id": "kael",
+     "at": [
+      4,
+      -1
+     ],
+     "action": "idle",
+     "face_to": "leo"
+    }
+   ],
+   "camera": {
+    "shot": "player",
+    "move": "push",
+    "angle": 0,
+    "on": "leo",
+    "follow": true
+   },
+   "fx": [
+    {
+     "type": "runes",
+     "at": "center",
+     "t": 0,
+     "color": "#3fe8ff",
+     "size": 12
+    }
+   ],
+   "crowd": "idle",
+   "start": 10.0,
+   "end": 11.3667,
+   "text": "Then it was my turn."
+  },
+  {
+   "place": "hall",
+   "mood": null,
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1
+     ],
+     "action": "hold",
+     "face_to": "camera",
+     "expression": "sad",
+     "item": null
+    }
+   ],
+   "camera": {
+    "shot": "close",
+    "move": "crash",
+    "angle": 10
+   },
+   "fx": [
+    {
+     "type": "sparkle",
+     "at": "leo",
+     "t": 0,
+     "color": "#8dff9a",
+     "size": 1.4
+    }
+   ],
+   "hud": {
+    "title": "Leo",
+    "lines": [
+     {
+      "t": "Egg size: grape",
+      "c": "green"
+     },
+     {
+      "t": "Beast level: 0",
+      "c": "red"
+     }
+    ],
+    "color": "red",
+    "t": 0.274
+   },
+   "crowd": "shock",
+   "start": 11.3667,
+   "end": 13.2667,
+   "text": "My egg was the size of a grape."
+  },
+  {
+   "place": "hall",
+   "mood": null,
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      2
+     ],
+     "action": "sad",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "move": "pull",
+    "angle": 0
+   },
+   "fx": [],
+   "crowd": "laugh",
+   "crowd_look": [
+    0,
+    2
+   ],
+   "start": 13.2667,
+   "end": 14.4,
+   "text": "Everyone laughed."
+  },
+  {
+   "place": "hall",
+   "mood": null,
+   "actors": [
+    {
+     "id": "lion",
+     "at": "center",
+     "action": "cheer",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "medium",
+    "move": "crash",
+    "angle": 12,
+    "on": "lion"
+   },
+   "fx": [],
+   "crowd": "laugh",
+   "sticker": {
+    "text": "HA HA!",
+    "dur": 1.1,
+    "y": 0.16
+   },
+   "start": 14.4,
+   "end": 15.5333,
+   "text": "Even the lion."
+  },
+  {
+   "place": "hall",
+   "mood": null,
+   "actors": [
+    {
+     "id": "nolan",
+     "at": [
+      1.4,
+      2
+     ],
+     "action": "point",
+     "face_to": "camera",
+     "expression": "laugh"
+    },
+    {
+     "id": "lion",
+     "at": [
+      -5,
+      -5
+     ],
+     "action": "idle",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "medium",
+    "move": "push",
+    "angle": -12,
+    "on": "nolan"
+   },
+   "fx": [],
+   "crowd": "laugh",
+   "sticker": {
+    "text": "???",
+    "dur": 0.7,
+    "y": 0.15,
+    "t": 0.764
+   },
+   "start": 15.5333,
+   "end": 17.0333,
+   "text": "\"Maybe it's a chicken!\""
+  },
+  {
+   "place": "bedroom",
+   "mood": null,
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1
+     ],
+     "action": "hold",
+     "face_to": "camera",
+     "expression": "tired"
+    }
+   ],
+   "camera": {
+    "shot": "player",
+    "move": "push",
+    "angle": -18
+   },
+   "fx": [],
+   "transition": "zoom",
+   "start": 17.0333,
+   "end": 18.7333,
+   "text": "I took it home and kept it warm"
+  },
+  {
+   "place": "bedroom",
+   "mood": "night",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1
+     ],
+     "action": "sit",
+     "face_to": "camera",
+     "y": 0.4,
+     "expression": "smile"
+    }
+   ],
+   "camera": {
+    "shot": "medium",
+    "move": "orbit",
+    "angle": 16
+   },
+   "fx": [
+    {
+     "type": "hearts",
+     "at": "leo",
+     "t": 0,
+     "color": "#ff4b7a"
+    }
+   ],
+   "start": 18.7333,
+   "end": 19.8667,
+   "text": "every single night."
+  },
+  {
+   "place": "bedroom",
+   "mood": "night",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1
+     ],
+     "action": "think",
+     "face_to": "camera",
+     "then": "sad",
+     "then_at": 1.403
+    }
+   ],
+   "camera": {
+    "shot": "full",
+    "move": "glide",
+    "angle": -10
+   },
+   "fx": [],
+   "hud": {
+    "title": "Nights passed",
+    "lines": [
+     "{1>300}"
+    ],
+    "color": "purple"
+   },
+   "sticker": {
+    "text": "ZZZ",
+    "t": 1.403,
+    "dur": 1,
+    "x": 0.72,
+    "y": 0.27,
+    "color": "cyan"
+   },
+   "start": 19.8667,
+   "end": 22.5,
+   "text": "Three hundred nights. Nothing happened."
+  },
+  {
+   "place": "arena",
+   "mood": null,
+   "actors": [
+    {
+     "id": "nolan",
+     "at": [
+      -3,
+      0
+     ],
+     "action": "raise",
+     "face_to": "camera"
+    },
+    {
+     "id": "leo",
+     "at": [
+      3.4,
+      2
+     ],
+     "action": "idle",
+     "face_to": "camera"
+    },
+    {
+     "id": "lion",
+     "at": [
+      -7,
+      -7
+     ],
+     "action": "idle",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "move": "dive",
+    "angle": 0,
+    "on": [
+     "nolan",
+     "leo"
+    ]
+   },
+   "fx": [],
+   "crowd": "cheer",
+   "transition": "whip",
+   "start": 22.5,
+   "end": 23.8667,
+   "text": "Then, on the day of the tournament,"
+  },
+  {
+   "place": "arena",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      3
+     ],
+     "action": "shock",
+     "face_to": "away"
+    }
+   ],
+   "camera": {
+    "shot": "hero",
+    "move": "rise",
+    "angle": 0,
+    "on": "leo"
+   },
+   "fx": [
+    {
+     "type": "portal",
+     "at": "far",
+     "t": 0.437,
+     "color": "#1fe0b8",
+     "y": 27,
+     "size": 8
+    },
+    {
+     "type": "alert",
+     "at": "center",
+     "t": 0.677
+    }
+   ],
+   "crowd": "scared",
+   "transition": "glitch",
+   "start": 23.8667,
+   "end": 25.0667,
+   "text": "the sky turned red."
+  },
+  {
+   "place": "arena",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "giant",
+     "at": "back",
+     "action": "descend",
+     "face_to": "camera"
+    },
+    {
+     "id": "leo",
+     "at": [
+      1,
+      9
+     ],
+     "action": "scared",
+     "face_to": "giant"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "move": "push",
+    "angle": 0,
+    "on": "giant"
+   },
+   "fx": [
+    {
+     "type": "portal",
+     "at": "sky",
+     "t": 0,
+     "color": "#1fe0b8",
+     "y": 30,
+     "size": 9
+    },
+    {
+     "type": "shake",
+     "at": "center",
+     "t": 1.398,
+     "power": 1.4
+    }
+   ],
+   "crowd": "scared",
+   "hud": {
+    "title": "Warning",
+    "lines": [
+     "Unknown giant"
+    ],
+    "color": "red",
+    "t": 0.838
+   },
+   "start": 25.0667,
+   "end": 26.7333,
+   "text": "A stone giant dropped from a portal"
+  },
+  {
+   "place": "arena",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "giant",
+     "at": "back",
+     "action": "attack",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "low",
+    "move": "push",
+    "angle": -14,
+    "on": "giant"
+   },
+   "fx": [
+    {
+     "type": "explosion",
+     "at": "center",
+     "t": 0.212,
+     "color": "#ff7a1e",
+     "size": 1.4
+    },
+    {
+     "type": "cracks",
+     "at": "center",
+     "t": 0.212,
+     "color": "#ff4a1e"
+    }
+   ],
+   "crowd": "run",
+   "start": 26.7333,
+   "end": 28.0667,
+   "text": "and smashed the arena."
+  },
+  {
+   "place": "arena",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "lion",
+     "at": [
+      -7,
+      3
+     ],
+     "action": "run",
+     "face_to": "giant",
+     "to": [
+      -1,
+      -3
+     ]
+    },
+    {
+     "id": "giant",
+     "at": "back",
+     "action": "roar",
+     "face_to": "camera"
+    },
+    {
+     "id": "nolan",
+     "at": [
+      4,
+      8
+     ],
+     "action": "point",
+     "face_to": "giant"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "move": "glide",
+    "angle": 10,
+    "on": "giant"
+   },
+   "fx": [
+    {
+     "type": "lightning",
+     "at": "lion",
+     "t": 0,
+     "color": "#9fe8ff"
+    }
+   ],
+   "crowd": "scared",
+   "start": 28.0667,
+   "end": 29.9333,
+   "text": "Nolan's lion attacked first."
+  },
+  {
+   "place": "arena",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "lion",
+     "at": [
+      -1,
+      0
+     ],
+     "action": "fall",
+     "face_to": "camera"
+    },
+    {
+     "id": "nolan",
+     "at": [
+      3,
+      3
+     ],
+     "action": "shock",
+     "face_to": "lion"
+    }
+   ],
+   "camera": {
+    "shot": "player",
+    "move": "push",
+    "angle": -10,
+    "on": [
+     "lion",
+     "nolan"
+    ]
+   },
+   "fx": [
+    {
+     "type": "smoke",
+     "at": "lion",
+     "t": 0,
+     "color": "#8a8690"
+    }
+   ],
+   "sticker": {
+    "text": "2 SECONDS",
+    "t": 0.621,
+    "dur": 1.2,
+    "y": 0.17,
+    "color": "red"
+   },
+   "crowd": "shock",
+   "start": 29.9333,
+   "end": 31.5,
+   "text": "It lasted two seconds."
+  },
+  {
+   "place": "arena",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "giant",
+     "at": "back",
+     "action": "attack",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "low",
+    "move": "orbit",
+    "angle": 0,
+    "on": "giant"
+   },
+   "fx": [
+    {
+     "type": "lightning",
+     "at": "sky",
+     "t": 0,
+     "color": "#1fe0b8"
+    }
+   ],
+   "crowd": "scared",
+   "transition": "cut",
+   "start": 31.5,
+   "end": 33.8667,
+   "text": "The giant raised its sword over the crowd."
+  },
+  {
+   "place": "arena",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      2
+     ],
+     "action": "hold",
+     "face_to": "camera",
+     "expression": "shock"
+    }
+   ],
+   "camera": {
+    "shot": "close",
+    "move": "push",
+    "angle": -10
+   },
+   "fx": [
+    {
+     "type": "aura",
+     "at": "leo",
+     "t": 1.167,
+     "color": "#5dffa0"
+    },
+    {
+     "type": "flash",
+     "at": "center",
+     "t": 1.167,
+     "color": "#5dffa0",
+     "power": 0.8
+    }
+   ],
+   "crowd": "off",
+   "start": 33.8667,
+   "end": 35.7333,
+   "text": "And in my pocket, something cracked."
+  },
+  {
+   "place": "castle",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "mia",
+     "at": [
+      -3,
+      2
+     ],
+     "action": "scared",
+     "face_to": "camera"
+    },
+    {
+     "id": "student",
+     "at": [
+      3,
+      1
+     ],
+     "action": "shock",
+     "face_to": "camera"
+    }
+   ],
+   "camera": {
+    "shot": "player",
+    "move": "push",
+    "angle": 12,
+    "on": [
+     "mia",
+     "student"
+    ]
+   },
+   "fx": [
+    {
+     "type": "cracks",
+     "at": "center",
+     "t": 0,
+     "color": "#5dffa0"
+    },
+    {
+     "type": "shake",
+     "at": "center",
+     "t": 0,
+     "power": 1,
+     "hold": true
+    }
+   ],
+   "crowd": "scared",
+   "transition": "whip",
+   "start": 35.7333,
+   "end": 37.2667,
+   "text": "The ground began to shake."
+  },
+  {
+   "place": "castle",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      6
+     ],
+     "action": "shock",
+     "face_to": "away"
+    }
+   ],
+   "camera": {
+    "shot": "drone",
+    "move": "rise",
+    "angle": 0,
+    "on": "center"
+   },
+   "fx": [
+    {
+     "type": "shake",
+     "at": "center",
+     "t": 0,
+     "power": 0.7,
+     "hold": true
+    },
+    {
+     "type": "smoke",
+     "at": "back",
+     "t": 0,
+     "color": "#a89a90",
+     "size": 3
+    }
+   ],
+   "crowd": "run",
+   "start": 37.2667,
+   "end": 39.2333,
+   "text": "The whole town started to rise."
+  },
+  {
+   "place": "castle",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "kael",
+     "at": [
+      0,
+      2
+     ],
+     "action": "shock",
+     "face_to": "camera",
+     "expression": "scared"
+    }
+   ],
+   "camera": {
+    "shot": "medium",
+    "move": "crash",
+    "angle": -14
+   },
+   "fx": [],
+   "crowd": "run",
+   "sticker": {
+    "text": "!",
+    "dur": 0.8,
+    "x": 0.74,
+    "y": 0.2,
+    "color": "red"
+   },
+   "start": 39.2333,
+   "end": 40.9667,
+   "text": "Professor Kael went pale."
+  },
+  {
+   "place": "castle",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "kael",
+     "at": [
+      1.6,
+      0
+     ],
+     "action": "talk",
+     "face_to": "leo",
+     "expression": "scared"
+    },
+    {
+     "id": "leo",
+     "at": [
+      -1.8,
+      2.6
+     ],
+     "action": "hold",
+     "face_to": "kael"
+    }
+   ],
+   "camera": {
+    "over": "leo",
+    "on": "kael",
+    "side": "left"
+   },
+   "fx": [],
+   "crowd": "off",
+   "start": 40.9667,
+   "end": 43.4333,
+   "text": "\"Leo. That was never an egg."
+  },
+  {
+   "place": "castle",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      2
+     ],
+     "action": "raise",
+     "face_to": "camera",
+     "expression": "shock"
+    }
+   ],
+   "camera": {
+    "shot": "hero",
+    "move": "push",
+    "angle": 12
+   },
+   "fx": [
+    {
+     "type": "pillar",
+     "at": "leo",
+     "t": 0.544,
+     "color": "#5dffa0"
+    },
+    {
+     "type": "runes",
+     "at": "leo",
+     "t": 0,
+     "color": "#5dffa0",
+     "size": 8
+    }
+   ],
+   "crowd": "off",
+   "hud": {
+    "title": "Item identified",
+    "lines": [
+     "The key"
+    ],
+    "color": "green",
+    "t": 0.544
+   },
+   "transition": "cut",
+   "start": 43.4333,
+   "end": 44.7333,
+   "text": "It was a key.\""
+  },
+  {
+   "place": "castle",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "dragon",
+     "at": [
+      0,
+      -84
+     ],
+     "action": "rise",
+     "face_to": "camera",
+     "scale": 4.1
+    },
+    {
+     "id": "leo",
+     "at": [
+      0,
+      30
+     ],
+     "action": "shock",
+     "face_to": "away"
+    }
+   ],
+   "camera": {
+    "pos": [
+     2,
+     5.5,
+     50
+    ],
+    "pos_to": [
+     1,
+     5.5,
+     46
+    ],
+    "look": [
+     0,
+     24,
+     -46
+    ],
+    "look_to": [
+     0,
+     34,
+     -46
+    ],
+    "fov": 62
+   },
+   "fx": [
+    {
+     "type": "shake",
+     "at": "center",
+     "t": 0,
+     "power": 0.8,
+     "hold": true
+    }
+   ],
+   "crowd": "scared",
+   "start": 44.7333,
+   "end": 47.0333,
+   "text": "Two red eyes opened behind the castle."
+  },
+  {
+   "place": "world",
+   "mood": null,
+   "actors": [],
+   "camera": {
+    "shot": "wide",
+    "move": "push",
+    "angle": 0,
+    "on": [
+     0,
+     5,
+     -14
+    ]
+   },
+   "fx": [],
+   "transition": "zoom",
+   "start": 47.0333,
+   "end": 49.0333,
+   "text": "This town was never built on a hill."
+  },
+  {
+   "place": "castle",
+   "mood": "red",
+   "actors": [
+    {
+     "id": "dragon",
+     "at": [
+      0,
+      -13
+     ],
+     "action": "roar",
+     "face_to": "camera",
+     "scale": 1.8
+    },
+    {
+     "id": "leo",
+     "at": [
+      0,
+      9
+     ],
+     "action": "idle",
+     "face_to": "away"
+    }
+   ],
+   "camera": {
+    "shot": "wide",
+    "move": "push",
+    "angle": -8,
+    "on": "dragon"
+   },
+   "fx": [
+    {
+     "type": "fire",
+     "at": [
+      -9,
+      -4
+     ],
+     "t": 0,
+     "color": "#ff7a1e",
+     "size": 3
+    },
+    {
+     "type": "fire",
+     "at": [
+      9,
+      -4
+     ],
+     "t": 0,
+     "color": "#ff7a1e",
+     "size": 3
+    }
+   ],
+   "crowd": "bow",
+   "transition": "flash",
+   "sound": {
+    "name": "roar",
+    "t": 0.2,
+    "volume": 0.7
+   },
+   "start": 49.0333,
+   "end": 50.3667,
+   "text": "It was built on her back."
+  },
+  {
+   "place": "castle",
+   "mood": "sunset",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      1.5,
+      5
+     ],
+     "action": "cross",
+     "face_to": "camera",
+     "expression": "determined"
+    },
+    {
+     "id": "dragon",
+     "at": [
+      -5,
+      -20
+     ],
+     "action": "bow",
+     "face_to": 10,
+     "scale": 1.0
+    }
+   ],
+   "camera": {
+    "shot": "full",
+    "move": "push",
+    "angle": 6,
+    "on": "leo"
+   },
+   "fx": [
+    {
+     "type": "aura",
+     "at": "leo",
+     "t": 0,
+     "color": "#5dffa0"
+    }
+   ],
+   "crowd": "bow",
+   "hud": {
+    "title": "Leo",
+    "lines": [
+     {
+      "t": "Beast level: {0>99999}",
+      "c": "green"
+     }
+    ],
+    "color": "green",
+    "t": 0.2
+   },
+   "start": 50.3667,
+   "end": 52.2667,
+   "text": "And she only listens to me."
+  },
+  {
+   "black": true,
+   "start": 52.2667,
+   "end": 54.8667,
+   "end_card": {
+    "lines": [
+     "FOLLOW",
+     "FOR",
+     "PART 2"
+    ],
+    "question": "Which beast would hatch for you?"
+   }
+  }
+ ],
+ "words": [
+  {
+   "w": "In",
+   "s": 0.12,
+   "e": 0.36,
+   "line": 0
+  },
+  {
+   "w": "this",
+   "s": 0.36,
+   "e": 0.52,
+   "line": 0
+  },
+  {
+   "w": "town,",
+   "s": 0.52,
+   "e": 0.84,
+   "line": 0
+  },
+  {
+   "w": "every",
+   "s": 0.84,
+   "e": 1.08,
+   "line": 0
+  },
+  {
+   "w": "kid",
+   "s": 1.08,
+   "e": 1.32,
+   "line": 0
+  },
+  {
+   "w": "gets",
+   "s": 1.32,
+   "e": 1.48,
+   "line": 0
+  },
+  {
+   "w": "a",
+   "s": 1.48,
+   "e": 1.64,
+   "line": 0
+  },
+  {
+   "w": "beast",
+   "s": 1.64,
+   "e": 2.04,
+   "line": 0
+  },
+  {
+   "w": "egg",
+   "s": 2.04,
+   "e": 2.28,
+   "line": 0,
+   "hi": true
+  },
+  {
+   "w": "on",
+   "s": 2.28,
+   "e": 2.36,
+   "line": 0
+  },
+  {
+   "w": "their",
+   "s": 2.36,
+   "e": 2.56,
+   "line": 0
+  },
+  {
+   "w": "tenth",
+   "s": 2.56,
+   "e": 2.76,
+   "line": 0
+  },
+  {
+   "w": "birthday.",
+   "s": 2.76,
+   "e": 3.183,
+   "line": 0
+  },
+  {
+   "w": "The",
+   "s": 3.343,
+   "e": 3.503,
+   "line": 1
+  },
+  {
+   "w": "bigger",
+   "s": 3.503,
+   "e": 3.743,
+   "line": 1
+  },
+  {
+   "w": "the",
+   "s": 3.743,
+   "e": 3.823,
+   "line": 1
+  },
+  {
+   "w": "egg,",
+   "s": 3.823,
+   "e": 4.223,
+   "line": 1
+  },
+  {
+   "w": "the",
+   "s": 4.223,
+   "e": 4.383,
+   "line": 1
+  },
+  {
+   "w": "stronger",
+   "s": 4.383,
+   "e": 4.703,
+   "line": 1
+  },
+  {
+   "w": "the",
+   "s": 4.703,
+   "e": 4.783,
+   "line": 1
+  },
+  {
+   "w": "beast.",
+   "s": 4.783,
+   "e": 5.241,
+   "line": 1
+  },
+  {
+   "w": "Nolan's",
+   "s": 5.401,
+   "e": 5.961,
+   "line": 2
+  },
+  {
+   "w": "egg",
+   "s": 5.961,
+   "e": 6.201,
+   "line": 2
+  },
+  {
+   "w": "was",
+   "s": 6.201,
+   "e": 6.361,
+   "line": 2
+  },
+  {
+   "w": "taller",
+   "s": 6.361,
+   "e": 6.601,
+   "line": 2
+  },
+  {
+   "w": "than",
+   "s": 6.601,
+   "e": 6.761,
+   "line": 2
+  },
+  {
+   "w": "a",
+   "s": 6.761,
+   "e": 6.841,
+   "line": 2
+  },
+  {
+   "w": "door.",
+   "s": 6.841,
+   "e": 7.286,
+   "line": 2
+  },
+  {
+   "w": "A",
+   "s": 7.446,
+   "e": 7.606,
+   "line": 3
+  },
+  {
+   "w": "storm",
+   "s": 7.606,
+   "e": 7.926,
+   "line": 3
+  },
+  {
+   "w": "lion",
+   "s": 7.926,
+   "e": 8.246,
+   "line": 3
+  },
+  {
+   "w": "jumped",
+   "s": 8.246,
+   "e": 8.566,
+   "line": 3
+  },
+  {
+   "w": "out,",
+   "s": 8.566,
+   "e": 8.726,
+   "line": 3
+  },
+  {
+   "w": "and",
+   "s": 8.726,
+   "e": 8.806,
+   "line": 3
+  },
+  {
+   "w": "the",
+   "s": 8.806,
+   "e": 8.886,
+   "line": 3
+  },
+  {
+   "w": "whole",
+   "s": 8.886,
+   "e": 9.126,
+   "line": 3
+  },
+  {
+   "w": "hall",
+   "s": 9.126,
+   "e": 9.446,
+   "line": 3
+  },
+  {
+   "w": "cheered.",
+   "s": 9.446,
+   "e": 9.894,
+   "line": 3
+  },
+  {
+   "w": "Then",
+   "s": 10.054,
+   "e": 10.294,
+   "line": 4
+  },
+  {
+   "w": "it",
+   "s": 10.294,
+   "e": 10.454,
+   "line": 4
+  },
+  {
+   "w": "was",
+   "s": 10.454,
+   "e": 10.614,
+   "line": 4
+  },
+  {
+   "w": "my",
+   "s": 10.614,
+   "e": 10.774,
+   "line": 4
+  },
+  {
+   "w": "turn.",
+   "s": 10.774,
+   "e": 11.241,
+   "line": 4
+  },
+  {
+   "w": "My",
+   "s": 11.401,
+   "e": 11.641,
+   "line": 5
+  },
+  {
+   "w": "egg",
+   "s": 11.641,
+   "e": 11.961,
+   "line": 5
+  },
+  {
+   "w": "was",
+   "s": 11.961,
+   "e": 12.121,
+   "line": 5
+  },
+  {
+   "w": "the",
+   "s": 12.121,
+   "e": 12.201,
+   "line": 5
+  },
+  {
+   "w": "size",
+   "s": 12.201,
+   "e": 12.441,
+   "line": 5
+  },
+  {
+   "w": "of",
+   "s": 12.441,
+   "e": 12.601,
+   "line": 5
+  },
+  {
+   "w": "a",
+   "s": 12.601,
+   "e": 12.681,
+   "line": 5
+  },
+  {
+   "w": "grape.",
+   "s": 12.681,
+   "e": 13.166,
+   "line": 5,
+   "hi": true
+  },
+  {
+   "w": "Everyone",
+   "s": 13.326,
+   "e": 13.806,
+   "line": 6
+  },
+  {
+   "w": "laughed.",
+   "s": 13.806,
+   "e": 14.291,
+   "line": 6
+  },
+  {
+   "w": "Even",
+   "s": 14.451,
+   "e": 14.771,
+   "line": 7
+  },
+  {
+   "w": "the",
+   "s": 14.771,
+   "e": 14.931,
+   "line": 7
+  },
+  {
+   "w": "lion.",
+   "s": 14.931,
+   "e": 15.417,
+   "line": 7
+  },
+  {
+   "w": "\"Maybe",
+   "s": 15.577,
+   "e": 15.897,
+   "line": 8
+  },
+  {
+   "w": "it's",
+   "s": 15.897,
+   "e": 16.137,
+   "line": 8
+  },
+  {
+   "w": "a",
+   "s": 16.137,
+   "e": 16.297,
+   "line": 8
+  },
+  {
+   "w": "chicken!\"",
+   "s": 16.297,
+   "e": 16.934,
+   "line": 8
+  },
+  {
+   "w": "I",
+   "s": 17.094,
+   "e": 17.254,
+   "line": 9
+  },
+  {
+   "w": "took",
+   "s": 17.254,
+   "e": 17.414,
+   "line": 9
+  },
+  {
+   "w": "it",
+   "s": 17.414,
+   "e": 17.574,
+   "line": 9
+  },
+  {
+   "w": "home",
+   "s": 17.574,
+   "e": 17.814,
+   "line": 9
+  },
+  {
+   "w": "and",
+   "s": 17.814,
+   "e": 17.894,
+   "line": 9
+  },
+  {
+   "w": "kept",
+   "s": 17.894,
+   "e": 18.134,
+   "line": 9
+  },
+  {
+   "w": "it",
+   "s": 18.134,
+   "e": 18.294,
+   "line": 9
+  },
+  {
+   "w": "warm",
+   "s": 18.294,
+   "e": 18.774,
+   "line": 9
+  },
+  {
+   "w": "every",
+   "s": 18.774,
+   "e": 19.014,
+   "line": 9
+  },
+  {
+   "w": "single",
+   "s": 19.014,
+   "e": 19.334,
+   "line": 9
+  },
+  {
+   "w": "night.",
+   "s": 19.334,
+   "e": 19.77,
+   "line": 9
+  },
+  {
+   "w": "Three",
+   "s": 19.93,
+   "e": 20.208,
+   "line": 10
+  },
+  {
+   "w": "hundred",
+   "s": 20.208,
+   "e": 20.57,
+   "line": 10
+  },
+  {
+   "w": "nights.",
+   "s": 20.57,
+   "e": 21.11,
+   "line": 10
+  },
+  {
+   "w": "Nothing",
+   "s": 21.27,
+   "e": 21.75,
+   "line": 11
+  },
+  {
+   "w": "happened.",
+   "s": 21.75,
+   "e": 22.244,
+   "line": 11
+  },
+  {
+   "w": "Then,",
+   "s": 22.544,
+   "e": 22.864,
+   "line": 12
+  },
+  {
+   "w": "on",
+   "s": 22.864,
+   "e": 22.944,
+   "line": 12
+  },
+  {
+   "w": "the",
+   "s": 22.944,
+   "e": 23.024,
+   "line": 12
+  },
+  {
+   "w": "day",
+   "s": 23.024,
+   "e": 23.184,
+   "line": 12
+  },
+  {
+   "w": "of",
+   "s": 23.184,
+   "e": 23.264,
+   "line": 12
+  },
+  {
+   "w": "the",
+   "s": 23.264,
+   "e": 23.344,
+   "line": 12
+  },
+  {
+   "w": "tournament,",
+   "s": 23.344,
+   "e": 23.904,
+   "line": 12
+  },
+  {
+   "w": "the",
+   "s": 23.904,
+   "e": 23.984,
+   "line": 12
+  },
+  {
+   "w": "sky",
+   "s": 23.984,
+   "e": 24.304,
+   "line": 12
+  },
+  {
+   "w": "turned",
+   "s": 24.304,
+   "e": 24.544,
+   "line": 12
+  },
+  {
+   "w": "red.",
+   "s": 24.544,
+   "e": 24.945,
+   "line": 12,
+   "hi": true
+  },
+  {
+   "w": "A",
+   "s": 25.105,
+   "e": 25.265,
+   "line": 13
+  },
+  {
+   "w": "stone",
+   "s": 25.265,
+   "e": 25.585,
+   "line": 13
+  },
+  {
+   "w": "giant",
+   "s": 25.585,
+   "e": 25.905,
+   "line": 13
+  },
+  {
+   "w": "dropped",
+   "s": 25.905,
+   "e": 26.225,
+   "line": 13
+  },
+  {
+   "w": "from",
+   "s": 26.225,
+   "e": 26.385,
+   "line": 13
+  },
+  {
+   "w": "a",
+   "s": 26.385,
+   "e": 26.465,
+   "line": 13
+  },
+  {
+   "w": "portal",
+   "s": 26.465,
+   "e": 26.785,
+   "line": 13
+  },
+  {
+   "w": "and",
+   "s": 26.785,
+   "e": 26.945,
+   "line": 13
+  },
+  {
+   "w": "smashed",
+   "s": 26.945,
+   "e": 27.345,
+   "line": 13
+  },
+  {
+   "w": "the",
+   "s": 27.345,
+   "e": 27.425,
+   "line": 13
+  },
+  {
+   "w": "arena.",
+   "s": 27.425,
+   "e": 27.94,
+   "line": 13
+  },
+  {
+   "w": "Nolan's",
+   "s": 28.1,
+   "e": 28.66,
+   "line": 14
+  },
+  {
+   "w": "lion",
+   "s": 28.66,
+   "e": 29.06,
+   "line": 14
+  },
+  {
+   "w": "attacked",
+   "s": 29.06,
+   "e": 29.38,
+   "line": 14
+  },
+  {
+   "w": "first.",
+   "s": 29.38,
+   "e": 29.834,
+   "line": 14
+  },
+  {
+   "w": "It",
+   "s": 29.994,
+   "e": 30.234,
+   "line": 15
+  },
+  {
+   "w": "lasted",
+   "s": 30.234,
+   "e": 30.554,
+   "line": 15
+  },
+  {
+   "w": "two",
+   "s": 30.554,
+   "e": 30.794,
+   "line": 15
+  },
+  {
+   "w": "seconds.",
+   "s": 30.794,
+   "e": 31.375,
+   "line": 15
+  },
+  {
+   "w": "The",
+   "s": 31.535,
+   "e": 31.695,
+   "line": 16
+  },
+  {
+   "w": "giant",
+   "s": 31.695,
+   "e": 32.095,
+   "line": 16
+  },
+  {
+   "w": "raised",
+   "s": 32.095,
+   "e": 32.495,
+   "line": 16
+  },
+  {
+   "w": "its",
+   "s": 32.495,
+   "e": 32.655,
+   "line": 16
+  },
+  {
+   "w": "sword",
+   "s": 32.655,
+   "e": 32.975,
+   "line": 16
+  },
+  {
+   "w": "over",
+   "s": 32.975,
+   "e": 33.135,
+   "line": 16
+  },
+  {
+   "w": "the",
+   "s": 33.135,
+   "e": 33.215,
+   "line": 16
+  },
+  {
+   "w": "crowd.",
+   "s": 33.215,
+   "e": 33.754,
+   "line": 16
+  },
+  {
+   "w": "And",
+   "s": 33.914,
+   "e": 34.074,
+   "line": 17
+  },
+  {
+   "w": "in",
+   "s": 34.074,
+   "e": 34.234,
+   "line": 17
+  },
+  {
+   "w": "my",
+   "s": 34.234,
+   "e": 34.394,
+   "line": 17
+  },
+  {
+   "w": "pocket,",
+   "s": 34.394,
+   "e": 34.794,
+   "line": 17
+  },
+  {
+   "w": "something",
+   "s": 34.794,
+   "e": 35.034,
+   "line": 17
+  },
+  {
+   "w": "cracked.",
+   "s": 35.034,
+   "e": 35.614,
+   "line": 17,
+   "hi": true
+  },
+  {
+   "w": "The",
+   "s": 35.774,
+   "e": 35.934,
+   "line": 18
+  },
+  {
+   "w": "ground",
+   "s": 35.934,
+   "e": 36.334,
+   "line": 18
+  },
+  {
+   "w": "began",
+   "s": 36.334,
+   "e": 36.574,
+   "line": 18
+  },
+  {
+   "w": "to",
+   "s": 36.574,
+   "e": 36.654,
+   "line": 18
+  },
+  {
+   "w": "shake.",
+   "s": 36.654,
+   "e": 37.158,
+   "line": 18
+  },
+  {
+   "w": "The",
+   "s": 37.318,
+   "e": 37.558,
+   "line": 19
+  },
+  {
+   "w": "whole",
+   "s": 37.558,
+   "e": 37.798,
+   "line": 19
+  },
+  {
+   "w": "town",
+   "s": 37.798,
+   "e": 38.118,
+   "line": 19
+  },
+  {
+   "w": "started",
+   "s": 38.118,
+   "e": 38.438,
+   "line": 19
+  },
+  {
+   "w": "to",
+   "s": 38.438,
+   "e": 38.598,
+   "line": 19
+  },
+  {
+   "w": "rise.",
+   "s": 38.598,
+   "e": 39.12,
+   "line": 19
+  },
+  {
+   "w": "Professor",
+   "s": 39.28,
+   "e": 39.855,
+   "line": 20
+  },
+  {
+   "w": "Kael",
+   "s": 39.855,
+   "e": 40.16,
+   "line": 20
+  },
+  {
+   "w": "went",
+   "s": 40.16,
+   "e": 40.32,
+   "line": 20
+  },
+  {
+   "w": "pale.",
+   "s": 40.32,
+   "e": 40.774,
+   "line": 20
+  },
+  {
+   "w": "\"Leo.",
+   "s": 41.014,
+   "e": 41.644,
+   "line": 21
+  },
+  {
+   "w": "That",
+   "s": 41.804,
+   "e": 42.044,
+   "line": 22
+  },
+  {
+   "w": "was",
+   "s": 42.044,
+   "e": 42.284,
+   "line": 22
+  },
+  {
+   "w": "never",
+   "s": 42.284,
+   "e": 42.604,
+   "line": 22
+  },
+  {
+   "w": "an",
+   "s": 42.604,
+   "e": 42.844,
+   "line": 22
+  },
+  {
+   "w": "egg.",
+   "s": 42.844,
+   "e": 43.337,
+   "line": 22
+  },
+  {
+   "w": "It",
+   "s": 43.497,
+   "e": 43.657,
+   "line": 23
+  },
+  {
+   "w": "was",
+   "s": 43.657,
+   "e": 43.817,
+   "line": 23
+  },
+  {
+   "w": "a",
+   "s": 43.817,
+   "e": 43.977,
+   "line": 23
+  },
+  {
+   "w": "key.\"",
+   "s": 43.977,
+   "e": 44.627,
+   "line": 23,
+   "hi": true
+  },
+  {
+   "w": "Two",
+   "s": 44.787,
+   "e": 45.107,
+   "line": 24
+  },
+  {
+   "w": "red",
+   "s": 45.107,
+   "e": 45.347,
+   "line": 24
+  },
+  {
+   "w": "eyes",
+   "s": 45.347,
+   "e": 45.667,
+   "line": 24
+  },
+  {
+   "w": "opened",
+   "s": 45.667,
+   "e": 46.067,
+   "line": 24
+  },
+  {
+   "w": "behind",
+   "s": 46.067,
+   "e": 46.307,
+   "line": 24
+  },
+  {
+   "w": "the",
+   "s": 46.307,
+   "e": 46.387,
+   "line": 24
+  },
+  {
+   "w": "castle.",
+   "s": 46.387,
+   "e": 46.937,
+   "line": 24
+  },
+  {
+   "w": "This",
+   "s": 47.097,
+   "e": 47.337,
+   "line": 25
+  },
+  {
+   "w": "town",
+   "s": 47.337,
+   "e": 47.657,
+   "line": 25
+  },
+  {
+   "w": "was",
+   "s": 47.657,
+   "e": 47.817,
+   "line": 25
+  },
+  {
+   "w": "never",
+   "s": 47.817,
+   "e": 47.977,
+   "line": 25
+  },
+  {
+   "w": "built",
+   "s": 47.977,
+   "e": 48.297,
+   "line": 25
+  },
+  {
+   "w": "on",
+   "s": 48.297,
+   "e": 48.377,
+   "line": 25
+  },
+  {
+   "w": "a",
+   "s": 48.377,
+   "e": 48.537,
+   "line": 25
+  },
+  {
+   "w": "hill.",
+   "s": 48.537,
+   "e": 48.909,
+   "line": 25
+  },
+  {
+   "w": "It",
+   "s": 49.069,
+   "e": 49.229,
+   "line": 26
+  },
+  {
+   "w": "was",
+   "s": 49.229,
+   "e": 49.309,
+   "line": 26
+  },
+  {
+   "w": "built",
+   "s": 49.309,
+   "e": 49.629,
+   "line": 26
+  },
+  {
+   "w": "on",
+   "s": 49.629,
+   "e": 49.789,
+   "line": 26
+  },
+  {
+   "w": "her",
+   "s": 49.789,
+   "e": 49.869,
+   "line": 26
+  },
+  {
+   "w": "back.",
+   "s": 49.869,
+   "e": 50.262,
+   "line": 26,
+   "hi": true
+  },
+  {
+   "w": "And",
+   "s": 50.422,
+   "e": 50.662,
+   "line": 27
+  },
+  {
+   "w": "she",
+   "s": 50.662,
+   "e": 50.822,
+   "line": 27
+  },
+  {
+   "w": "only",
+   "s": 50.822,
+   "e": 51.062,
+   "line": 27
+  },
+  {
+   "w": "listens",
+   "s": 51.062,
+   "e": 51.462,
+   "line": 27
+  },
+  {
+   "w": "to",
+   "s": 51.462,
+   "e": 51.542,
+   "line": 27
+  },
+  {
+   "w": "me.",
+   "s": 51.542,
+   "e": 51.909,
+   "line": 27
+  }
+ ]
+}
