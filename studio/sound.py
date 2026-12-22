@@ -143,6 +143,24 @@ def make(plan, meta, out, beasts):
     elif plan['music'] == 'none': M = np.zeros((n, 2))
     else: M = music(plan)[:n]
     w = int(.16 * SR); act = smooth(np.abs(V), w); duck = 1 - .5 * np.clip(act / .05, 0, 1); duck = smooth(duck, w); fade = np.clip((n - np.arange(n)) / (SR * .7), 0, 1); rms = lambda x: np.sqrt(np.mean(x ** 2)) + 1e-9; vr = rms(V[np.abs(V) > .01]) if (np.abs(V) > .01).any() else .1
-    mg = float(meta.get('music volume', 1)) * vr * .42 / (rms(M) if rms(M) > 1e-6 else 1); mix = np.stack([V + (fx * .5 + bed) * (.72 + .28 * duck) * (vr / .13) + M[:, c] * mg * duck for c in (0, 1)], 1) * fade[:, None]; mix = np.tanh(mix / (np.max(np.abs(mix)) + 1e-9) * 1.25)
-    with wave.open(str(out / 'mix.wav'), 'wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(mix * .85, -1, 1) * 32767).astype('<i2').tobytes())
+    mg = float(meta.get('music volume', 1)) * vr * .42 / (rms(M) if rms(M) > 1e-6 else 1)
+    effects_gain = (.72 + .28 * duck) * (vr / .13)
+    music_stem = M * (mg * duck * fade)[:, None]
+    effects_stem = fx * .5 * effects_gain * fade
+    ambience_stem = bed * effects_gain * fade
+    mix = (V * fade + effects_stem + ambience_stem)[:, None] + music_stem
+    mix = np.tanh(mix / (np.max(np.abs(mix)) + 1e-9) * 1.25) * .85
+
+    def write_stem(name, samples, channels):
+        quantized = (np.clip(samples, -1, 1) * 32767).astype('<i2')
+        with wave.open(str(out / name), 'wb') as stem:
+            stem.setnchannels(channels)
+            stem.setsampwidth(2)
+            stem.setframerate(SR)
+            stem.writeframes(quantized.tobytes())
+
+    write_stem('music.wav', music_stem, 2)
+    write_stem('sfx.wav', effects_stem, 1)
+    write_stem('ambience.wav', ambience_stem, 1)
+    write_stem('mix.wav', mix, 2)
     return len(E)

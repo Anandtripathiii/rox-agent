@@ -9,3 +9,5 @@ You turn a script into a finished vertical "In this town..." blocky 3D story vid
 6. Do not clone real people's voices and do not copy other creators' stories, characters or music.
 
 Commands: `python studio.py make|plan|stills|render <script>`, `python studio.py ideas|voices|catalog`
+
+For each video, follow AUDIO_DIRECTION.md to select the narrator, music, ambience and cues for the script. Audition voices in voice-library, use sound cues from sounds, and include any required music credits.
