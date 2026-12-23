@@ -100,7 +100,13 @@ def music(plan):
             if g[5]: x = tr[bi % 3] + 24; put(L, note('bell', x), t0 + beat * (bi % 2), .1 * g[5]); put(Rr, note('bell', x), t0 + beat * (bi % 2) + .02, .1 * g[5])
         out[:, 0] += L * mask; out[:, 1] += Rr * mask
     return out / (np.max(np.abs(out)) + 1e-9)
-SFX = {'whoosh': whoosh, 'boom': boom, 'explosion': explosion, 'shimmer': shimmer, 'ui': ui, 'pop': pop, 'roar': roar, 'thunder': thunder, 'rumble': rumble, 'fire': fire, 'sword': sword, 'shield': shield, 'riser': riser, 'portal': portal, 'step': step}
+def bell():
+    t = T(2.0)
+    partials = ((156,.42,2.1),(312,.31,3.4),(413,.17,4.8),(797,.10,7))
+    return nz(sum(weight*np.sin(PI2*hz*t)*np.exp(-t*decay)
+                  for hz, weight, decay in partials) * np.clip(t*280,0,1))
+
+SFX = {'bell_toll': bell, 'whoosh': whoosh, 'boom': boom, 'explosion': explosion, 'shimmer': shimmer, 'ui': ui, 'pop': pop, 'roar': roar, 'thunder': thunder, 'rumble': rumble, 'fire': fire, 'sword': sword, 'shield': shield, 'riser': riser, 'portal': portal, 'step': step}
 FXS = {'explosion': ('explosion', .85), 'runes': ('shimmer', .35), 'pillar': ('shimmer', .5), 'aura': ('portal', .3), 'fire': ('fire', .5), 'portal': ('portal', .6), 'lightning': ('thunder', .7), 'shield': ('shield', .5), 'cracks': ('rumble', .6), 'shockwave': ('boom', .6), 'confetti': ('pop', .5), 'sparkle': ('shimmer', .35), 'crystals': ('shield', .4), 'meteors': ('rumble', .6), 'beam': ('portal', .5), 'hearts': ('shimmer', .3), 'coins': ('shimmer', .4), 'chest': ('shimmer', .45), 'alert': ('ui', .5), 'glitch': ('ui', .3), 'smoke': ('whoosh', .3), 'egg': ('shimmer', .22), 'sign': ('pop', .3)}
 def events(plan, beasts):
     E, last = [], {}

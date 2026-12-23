@@ -61,6 +61,7 @@ def resolve(plan, words, cat):
                 return round(max(0, q['s'] - t0 + float(m[2] or 0)), 3)
             return {x: sec(y) for x, y in v.items()} if isinstance(v, dict) else [sec(y) for y in v] if isinstance(v, list) else v
         shots.append({**sec({x: y for x, y in s.items() if x not in ('say', 'why', 'highlight', 'hud', 'box')}), 'start': round(t0, 4), 'end': round(end, 4), 'text': s['say']})
+        for word in ws: word['shot'] = k
         if plan.get('caption', {}).get('mode') == 'phrase':
             mark_caption_phrases(ws)
         for h in s.get('highlight', []):

@@ -7,6 +7,56 @@ let SOFT; const spr = (c, k = 1, op = 1, addB = true) => { SOFT = SOFT || softTe
 function swarm(g, n, m, size, fn, geo) { const o = new THREE.InstancedMesh(geo || box(1, 1, 1, .08), m, n); o.frustumCulled = false; o.castShadow = !m.isMeshBasicMaterial; g.add(o); const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), S = new THREE.Vector3(); return (a, x) => { for (let i = 0; i < n; i++) { const [px, py, pz, s, rx = 0, ry = 0, sy = 1] = fn(i, a, x); M.compose(V.set(px, py, pz), Q.setFromEuler(E.set(rx, ry, 0)), S.set(Math.max(s, 1e-4) * size, Math.max(s, 1e-4) * size * sy, Math.max(s, 1e-4) * size)); o.setMatrixAt(i, M); } o.instanceMatrix.needsUpdate = true; }; }
 const jag = (pts, w, m, g) => { for (let i = 1; i < pts.length; i++) { const a = new THREE.Vector3(...pts[i - 1]), b = new THREE.Vector3(...pts[i]), o = add(g, box(1, 1, 1, 0), m); o.position.copy(a).lerp(b, .5); o.scale.set(w * (1 - i / pts.length * .6), w * (1 - i / pts.length * .6), a.distanceTo(b) * 1.04); o.lookAt(b); } };
 export const FX = {
+  rewind_stones: (g) => {
+    const rocks = Array.from({length:12}, (_,i) =>
+      add(g, new THREE.DodecahedronGeometry(.17+i%4*.075),mat('#7b6e7b')));
+    return t => rocks.forEach((rock,i) => {
+      const k = clamp((t-i*.022)/.82);
+      rock.position.set(Math.sin(i*2.4)*(4-2*k),.22+k*k*(8+i%3),Math.cos(i*2.4)*1.7);
+      rock.rotation.set(t*(-2+i%3), t*2.2+i, -t*3);
+      rock.visible = k < 1;
+    });
+  },
+  old_well: (g) => {
+    const stone = mat('#546278', {rough: .9});
+    add(g,cyl(1.53,1.62,1.32,14),stone,0,.66,0);
+    add(g,tor(1.42,.2,48),mat('#9aaebf'),0,1.32,0,90);
+    add(g,cyl(1.23,1.23,.04,24),'#101528',0,1.33,0);
+    add(g,cyl(.1,.12,3,8),mat('#593b2c'),-1.5,1.5,0);
+    add(g,cyl(.1,.12,3,8),mat('#593b2c'),1.5,1.5,0);
+    add(g,box(3.3,.22,.22),mat('#593b2c'),0,2.98,0);
+    return () => {};
+  },
+  midnight_clock: (g) => {
+    const map = paint(512,192,c => {
+      c.fillStyle='#111932'; c.fillRect(0,0,512,192);
+      c.fillStyle='#ffda84'; c.font='bold 102px sans-serif';
+      c.textAlign='center'; c.fillText('00:01',256,133);
+    });
+    add(g, box(2.5,.99,.38), mat('#9d682f'),0,5.38,0);
+    add(g,new THREE.PlaneGeometry(2.33,.83),new THREE.MeshBasicMaterial({map}),0,5.38,.196);
+    return () => {};
+  },
+  bell: (g, color, spec) => {
+    const y = spec.y ?? 6.5;
+    const b = group(g, 0, y, 0);
+    const bronze = mat('#bd6623', {rough: .32, metal: .48});
+    const profile = [[0,0],[1.7,0],[1.72,.22],[1.25,.5],[.88,1.3],[.85,1.7],[.5,1.92],[0,1.92]];
+    add(b,new THREE.LatheGeometry(profile.map(([r,h])=>new THREE.Vector2(r,h-2)),48),bronze);
+    add(b,sph(.22),mat('#60452d'),0,-2.16,0);
+    const plaque = paint(256,112,c => {
+      c.fillStyle='#101a2b'; c.fillRect(0,0,256,112);
+      c.fillStyle='#ffcf79'; c.font='bold 70px sans-serif'; c.textAlign='center'; c.fillText('XIII',128,80);
+    });
+    add(b,new THREE.PlaneGeometry(1.08,.47),new THREE.MeshBasicMaterial({map:plaque}),0,-1.25,1.04);
+    const pulse = add(g,tor(1.78,.038,48),neon(color,2.0),0,y-1.16,.22);
+    return t => {
+      const time = t - (spec.strike ?? 0), ringing = spec.ring !== false && time >= 0;
+      b.rotation.z = ringing ? .23*Math.cos(time*10)*Math.exp(-time*1.35) : 0;
+      pulse.visible = ringing && time < .85;
+      pulse.scale.setScalar(1+Math.max(0,time)*.92);
+    };
+  },
   runes: (g, c, o) => { const s = (o.size || 9), m = new THREE.MeshBasicMaterial({ map: runeTex(hash(o.seed || 1)), color: new THREE.Color(c).multiplyScalar(1.9), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }); const q = add(g, new THREE.PlaneGeometry(s * 2, s * 2), m, 0, .12, 0, -90); return (a) => { q.rotation.z = a * .22; q.scale.setScalar(back(a / .5) + .001); m.opacity = clamp(a / .3) * (.85 + .15 * Math.sin(a * 5)); }; },
   pillar: (g, c, o) => { const r = o.size || 2.4, L = [1, .72, .4].map((k, i) => { const m = ghost(c, .5 + i * .2, .14); add(g, cyl(r * k, r * k * 1.08, 60, 24, true), m, 0, 30, 0); return m; }), up = swarm(g, 60, neon(c, 1.8), .2, (i, a) => { const q = rng(i * 7 + 1), an = q() * TAU, rr = q() * r, k = (q() + a * (.4 + q() * .5)) % 1; return [Math.sin(an) * rr, k * 18, Math.cos(an) * rr, (1 - k) * 1.2, a * 3, a * 2]; }); return (a, d) => { const k = back(a / .25) * smooth(d, d - .3, a); g.scale.set(k + .001, 1, k + .001); L.forEach((m, i) => { m.opacity = .15 + .05 * Math.sin(a * 13 + i * 2); }); up(a); }; },
   aura: (g, c, o) => { const s = o.size || 1, u = swarm(g, 46, neon(c, 1.7), .19, (i, a) => { const q = rng(i * 11 + 3), an = q() * TAU + a * .8, k = (q() + a * (.7 + q() * .7)) % 1, r = (1.2 + q() * .7 - k * .5) * s; return [Math.sin(an) * r, k * 6.2 * s, Math.cos(an) * r, (1 - k) * (.6 + q()) * s, a * 4, i, 1.9]; }), h = new THREE.Sprite(spr(c, .5, .4)); h.position.y = 2.8 * s; h.scale.set(7 * s, 9 * s, 1); g.add(h); return (a) => { u(a); h.material.opacity = .28 * clamp(a / .3) + .06 * Math.sin(a * 17); }; },

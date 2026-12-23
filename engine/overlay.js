@@ -27,8 +27,8 @@ function drawPhraseCaption(g, words, index, t, st) {
   g.restore();
 }
 
-export function drawCaption(g, words, t, st) {
-  const i = words.findIndex((w, k) => t >= w.s - .03 && t < (k + 1 < words.length ? Math.min(words[k + 1].s - .03, w.e + .35) : w.e + .35)); if (i < 0) return;
+export function drawCaption(g, words, t, st, shot) {
+  const i = words.findIndex((w, k) => (w.shot === undefined || w.shot === shot) && t >= w.s - .03 && t < (k + 1 < words.length ? Math.min(words[k + 1].s - .03, w.e + .35) : w.e + .35)); if (i < 0) return;
   if (st.mode === 'phrase' && words[i].phrase_size) {
     drawPhraseCaption(g, words, i, t, st);
     return;

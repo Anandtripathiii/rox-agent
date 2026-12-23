@@ -1,0 +1,1188 @@
+{
+  "title": "The Thirteenth Bell Part 2",
+  "cast": {
+    "keeper": {
+      "role": "hero",
+      "color": "#087653",
+      "accent": "#125842",
+      "outfit": "plain",
+      "hair": [
+        "short",
+        "#59311e"
+      ],
+      "pants": "#252d48",
+      "badge": 13
+    },
+    "keeper_one": {
+      "role": "hero",
+      "color": "#087653",
+      "accent": "#125842",
+      "outfit": "plain",
+      "hair": [
+        "short",
+        "#59311e"
+      ],
+      "pants": "#252d48",
+      "badge": 1
+    },
+    "brother": {
+      "role": "rival",
+      "color": "#b52330",
+      "outfit": "plain",
+      "hair": [
+        "short",
+        "#ece0be"
+      ],
+      "pants": "#27324d",
+      "badge": 500
+    },
+    "lamplighter": {
+      "role": "professor",
+      "outfit": "plain",
+      "color": "#714d32",
+      "hair": [
+        "short",
+        "#bab4b3"
+      ]
+    },
+    "echo": {
+      "role": "hero",
+      "color": "#1a1631",
+      "accent": "#125842",
+      "outfit": "plain",
+      "hair": [
+        "short",
+        "#59311e"
+      ],
+      "pants": "#252d48",
+      "badge": 13,
+      "skin": "#726782",
+      "iris": "#53d6e9"
+    }
+  },
+  "caption": {
+    "mode": "phrase",
+    "y": 0.74
+  },
+  "music": "auto",
+  "end": {
+    "lines": [
+      "THE LOOP",
+      "IS BROKEN"
+    ],
+    "question": "Would you have done the same?"
+  },
+  "shots": [
+    {
+      "say": "The thirteenth bell rang, and the whole castle started moving backward.",
+      "place": "throne",
+      "mood": "purple",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            -1.9,
+            1
+          ],
+          "action": "shock",
+          "face_to": "camera"
+        },
+        {
+          "id": "brother",
+          "at": [
+            1.9,
+            1
+          ],
+          "action": "scared",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.0,
+          4.9,
+          14
+        ],
+        "pos_to": [
+          0.0,
+          4.9,
+          13
+        ],
+        "look": [
+          0,
+          4.75,
+          -0.5
+        ],
+        "fov": 54
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "bell",
+          "at": [
+            0.6,
+            -2.5
+          ],
+          "y": 7.6,
+          "strike": 0,
+          "ring": true
+        },
+        {
+          "type": "lightning",
+          "at": [
+            1,
+            -4
+          ],
+          "size": 3,
+          "dur": 0.7,
+          "color": "#69ebff"
+        }
+      ],
+      "sound": {
+        "name": "bell_toll",
+        "t": 0,
+        "volume": 0.47
+      }
+    },
+    {
+      "say": "Broken stones flew up into the ceiling.",
+      "place": "throne",
+      "mood": "purple",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            0,
+            1
+          ],
+          "action": "scared",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "low",
+        "move": "orbit",
+        "angle": 8
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "bell",
+          "at": [
+            0.6,
+            -2.5
+          ],
+          "y": 7.6,
+          "strike": 0.4,
+          "ring": true
+        },
+        {
+          "type": "runes",
+          "at": [
+            0,
+            -3.5
+          ],
+          "size": 4,
+          "color": "#8cefff"
+        },
+        {
+          "type": "rewind_stones",
+          "at": [
+            0,
+            -3
+          ],
+          "t": "@stones"
+        }
+      ]
+    },
+    {
+      "say": "My brother's hand slipped out of mine.",
+      "place": "throne",
+      "mood": "purple",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            -1.9,
+            1
+          ],
+          "action": "reach",
+          "face_to": "camera"
+        },
+        {
+          "id": "brother",
+          "at": [
+            1.9,
+            1
+          ],
+          "action": "idle",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "player",
+        "move": "static",
+        "angle": -10,
+        "on": [
+          "keeper",
+          "brother"
+        ]
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "bell",
+          "at": [
+            0.6,
+            -2.5
+          ],
+          "y": 7.6,
+          "strike": 0.4,
+          "ring": true
+        },
+        {
+          "type": "runes",
+          "at": [
+            0,
+            -3.5
+          ],
+          "size": 4,
+          "color": "#8cefff"
+        }
+      ]
+    },
+    {
+      "say": "Then I was back in my bed. It was midnight.",
+      "place": "bedroom",
+      "mood": "night",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            0,
+            1
+          ],
+          "action": "shock",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "medium",
+        "move": "push",
+        "angle": 12
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": []
+    },
+    {
+      "say": "I ran to the square before my brother woke.",
+      "place": "street",
+      "mood": "evening",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            -2,
+            -4
+          ],
+          "action": "run",
+          "face_to": 14,
+          "to": [
+            0,
+            2
+          ]
+        }
+      ],
+      "camera": {
+        "shot": "player",
+        "move": "orbit",
+        "angle": 0
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": []
+    },
+    {
+      "say": "His badge said five hundred again.",
+      "place": "street",
+      "mood": "evening",
+      "actors": [
+        {
+          "id": "brother",
+          "at": [
+            1.9,
+            1
+          ],
+          "action": "idle",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "medium",
+        "move": "static",
+        "angle": 8
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": []
+    },
+    {
+      "say": "Mine said thirteen. I was the only one who remembered.",
+      "place": "street",
+      "mood": "evening",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            0,
+            1
+          ],
+          "action": "think",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "close",
+        "move": "push",
+        "angle": -10
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": []
+    },
+    {
+      "say": "The lamplighter was waiting beside the well.",
+      "place": "crypt",
+      "mood": "dark",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            -1.9,
+            1
+          ],
+          "action": "walk",
+          "face_to": "camera"
+        },
+        {
+          "id": "lamplighter",
+          "at": [
+            1.9,
+            1
+          ],
+          "action": "talk",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "player",
+        "move": "orbit",
+        "angle": 12,
+        "on": [
+          "keeper",
+          "lamplighter"
+        ]
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "old_well",
+          "at": [
+            0,
+            -3
+          ]
+        }
+      ]
+    },
+    {
+      "say": "He told me what the bell was built to do.",
+      "place": "crypt",
+      "mood": "dark",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            -1.9,
+            1
+          ],
+          "action": "talk",
+          "face_to": "camera"
+        },
+        {
+          "id": "lamplighter",
+          "at": [
+            1.9,
+            1
+          ],
+          "action": "talk",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "player",
+        "move": "static",
+        "angle": 0,
+        "on": [
+          "keeper",
+          "lamplighter"
+        ]
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "old_well",
+          "at": [
+            0,
+            -3
+          ]
+        }
+      ]
+    },
+    {
+      "say": "If the castle falls, the thirteenth ring sends the town back to midnight.",
+      "place": "throne",
+      "mood": "purple",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            -1.9,
+            1
+          ],
+          "action": "point",
+          "face_to": "camera"
+        },
+        {
+          "id": "lamplighter",
+          "at": [
+            1.9,
+            1
+          ],
+          "action": "talk",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "low",
+        "move": "push",
+        "angle": 8,
+        "on": [
+          "keeper",
+          "lamplighter"
+        ]
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "bell",
+          "at": [
+            0.6,
+            -2.5
+          ],
+          "y": 7.6,
+          "strike": "@ring",
+          "ring": true
+        }
+      ],
+      "sound": {
+        "name": "bell_toll",
+        "t": "@ring",
+        "volume": 0.47
+      }
+    },
+    {
+      "say": "It gives everyone one more chance to survive the day.",
+      "place": "arena",
+      "mood": "sunset",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            0,
+            1
+          ],
+          "action": "think",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "wide",
+        "move": "orbit",
+        "angle": -10
+      },
+      "transition": "cut",
+      "crowd": "idle",
+      "fx": [
+        {
+          "type": "runes",
+          "at": [
+            0,
+            -3.5
+          ],
+          "size": 4,
+          "color": "#8cefff"
+        }
+      ]
+    },
+    {
+      "say": "But the bell needs one person to remember what went wrong.",
+      "place": "crypt",
+      "mood": "dark",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            -1.9,
+            1
+          ],
+          "action": "think",
+          "face_to": "camera"
+        },
+        {
+          "id": "lamplighter",
+          "at": [
+            1.9,
+            1
+          ],
+          "action": "talk",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "player",
+        "move": "static",
+        "angle": 12,
+        "on": [
+          "keeper",
+          "lamplighter"
+        ]
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "old_well",
+          "at": [
+            0,
+            -3
+          ]
+        }
+      ]
+    },
+    {
+      "say": "I counted its beats, so it chose me.",
+      "place": "crypt",
+      "mood": "dark",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            0,
+            1
+          ],
+          "action": "cast",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "medium",
+        "move": "push",
+        "angle": 0
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "sparkle",
+          "at": "keeper",
+          "t": "@counted",
+          "color": "#7cf6ff"
+        }
+      ]
+    },
+    {
+      "say": "The voice under the throne was mine, from the end of the day it erased.",
+      "place": "throne",
+      "mood": "purple",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            -1.9,
+            1
+          ],
+          "action": "shock",
+          "face_to": "camera"
+        },
+        {
+          "id": "echo",
+          "at": [
+            1.9,
+            -1
+          ],
+          "action": "idle",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "player",
+        "move": "orbit",
+        "angle": 8,
+        "on": [
+          "keeper",
+          "echo"
+        ]
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "bell",
+          "at": [
+            0.6,
+            -2.5
+          ],
+          "y": 7.6,
+          "strike": 0.4,
+          "ring": false
+        }
+      ]
+    },
+    {
+      "say": "This time I ran straight to the tournament.",
+      "place": "arena",
+      "mood": "sunset",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            -2,
+            -4
+          ],
+          "action": "run",
+          "face_to": 14,
+          "to": [
+            0,
+            2
+          ]
+        }
+      ],
+      "camera": {
+        "shot": "player",
+        "move": "static",
+        "angle": -10
+      },
+      "transition": "cut",
+      "crowd": "idle",
+      "fx": []
+    },
+    {
+      "say": "I pulled my brother back before the floor split.",
+      "place": "arena",
+      "mood": "sunset",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            -1.9,
+            1
+          ],
+          "action": "reach",
+          "face_to": "camera"
+        },
+        {
+          "id": "brother",
+          "at": [
+            1.9,
+            1
+          ],
+          "action": "scared",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "wide",
+        "move": "push",
+        "angle": 12,
+        "on": [
+          "keeper",
+          "brother"
+        ]
+      },
+      "transition": "cut",
+      "crowd": "shock",
+      "fx": [
+        {
+          "type": "cracks",
+          "at": [
+            0,
+            -1
+          ],
+          "t": "@split",
+          "color": "#ff824a"
+        }
+      ]
+    },
+    {
+      "say": "Nobody fell. But the bell started counting again.",
+      "place": "arena",
+      "mood": "sunset",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            -1.9,
+            1
+          ],
+          "action": "shock",
+          "face_to": "camera"
+        },
+        {
+          "id": "brother",
+          "at": [
+            1.9,
+            1
+          ],
+          "action": "idle",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "player",
+        "move": "orbit",
+        "angle": 0,
+        "on": [
+          "keeper",
+          "brother"
+        ]
+      },
+      "transition": "cut",
+      "crowd": "scared",
+      "fx": [
+        {
+          "type": "sparkle",
+          "at": "keeper",
+          "t": "@counting",
+          "color": "#7cf6ff"
+        }
+      ],
+      "sound": {
+        "name": "bell_toll",
+        "t": "@bell",
+        "volume": 0.27
+      }
+    },
+    {
+      "say": "The crack had already reached the castle foundations.",
+      "place": "castle",
+      "mood": "evening",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            0,
+            1
+          ],
+          "action": "scared",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "wide",
+        "move": "static",
+        "angle": 8
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "cracks",
+          "at": [
+            0,
+            -1
+          ],
+          "t": "@crack",
+          "color": "#ff824a"
+        }
+      ]
+    },
+    {
+      "say": "It would keep resetting us until somebody stopped it.",
+      "place": "throne",
+      "mood": "purple",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            0,
+            1
+          ],
+          "action": "think",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "low",
+        "move": "push",
+        "angle": -10
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "bell",
+          "at": [
+            0.6,
+            -2.5
+          ],
+          "y": 7.6,
+          "strike": 0.4,
+          "ring": true
+        }
+      ],
+      "sound": {
+        "name": "bell_toll",
+        "t": "@resetting",
+        "volume": 0.47
+      }
+    },
+    {
+      "say": "Under the throne, I found a blue stone wedged against the bell's clapper.",
+      "place": "throne",
+      "mood": "purple",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            0,
+            1
+          ],
+          "action": "point",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "medium",
+        "move": "orbit",
+        "angle": 12
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "bell",
+          "at": [
+            0.6,
+            -2.5
+          ],
+          "y": 7.6,
+          "strike": 0.4,
+          "ring": false
+        },
+        {
+          "type": "crystals",
+          "at": [
+            0.9,
+            -1
+          ],
+          "size": 0.75,
+          "color": "#53dfff"
+        }
+      ]
+    },
+    {
+      "say": "The lamplighter told me breaking it would end the loop.",
+      "place": "crypt",
+      "mood": "dark",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            -1.9,
+            1
+          ],
+          "action": "point",
+          "face_to": "camera"
+        },
+        {
+          "id": "lamplighter",
+          "at": [
+            1.9,
+            1
+          ],
+          "action": "talk",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "player",
+        "move": "static",
+        "angle": 0,
+        "on": [
+          "keeper",
+          "lamplighter"
+        ]
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "old_well",
+          "at": [
+            0,
+            -3
+          ]
+        }
+      ]
+    },
+    {
+      "say": "It would also take every level the bell had given me.",
+      "place": "throne",
+      "mood": "purple",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            0,
+            1
+          ],
+          "action": "sad",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "close",
+        "move": "push",
+        "angle": 8
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "bell",
+          "at": [
+            0.6,
+            -2.5
+          ],
+          "y": 7.6,
+          "strike": 0.4,
+          "ring": false
+        },
+        {
+          "type": "crystals",
+          "at": [
+            0.9,
+            -1
+          ],
+          "size": 0.75,
+          "color": "#53dfff"
+        }
+      ]
+    },
+    {
+      "say": "My brother held the clapper still while I broke the stone.",
+      "place": "throne",
+      "mood": "purple",
+      "actors": [
+        {
+          "id": "keeper",
+          "at": [
+            -1.9,
+            1
+          ],
+          "action": "attack",
+          "face_to": "camera"
+        },
+        {
+          "id": "brother",
+          "at": [
+            1.9,
+            1
+          ],
+          "action": "block",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.12,
+          4.9,
+          12.8
+        ],
+        "look": [
+          0,
+          4.6,
+          -0.4
+        ],
+        "fov": 52
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "bell",
+          "at": [
+            0.6,
+            -2.5
+          ],
+          "y": 7.6,
+          "strike": 0.4,
+          "ring": false
+        },
+        {
+          "type": "crystals",
+          "at": [
+            0.9,
+            -1
+          ],
+          "size": 0.75,
+          "color": "#53dfff",
+          "dur": "@broke"
+        },
+        {
+          "type": "shockwave",
+          "at": [
+            0.9,
+            -1
+          ],
+          "size": 3,
+          "t": "@broke",
+          "color": "#77edff"
+        }
+      ],
+      "sound": {
+        "name": "shield",
+        "t": "@broke",
+        "volume": 0.38
+      }
+    },
+    {
+      "say": "The bell went quiet. And for the first time, the clock passed midnight.",
+      "place": "throne",
+      "mood": "gold",
+      "actors": [
+        {
+          "id": "keeper_one",
+          "at": [
+            -1.9,
+            1
+          ],
+          "action": "idle",
+          "face_to": "camera"
+        },
+        {
+          "id": "brother",
+          "at": [
+            1.9,
+            1
+          ],
+          "action": "idle",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.3,
+          4.6,
+          12.5
+        ],
+        "look": [
+          0,
+          4.7,
+          -1
+        ],
+        "fov": 52
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "bell",
+          "at": [
+            0.6,
+            -2.5
+          ],
+          "y": 7.6,
+          "strike": 0.4,
+          "ring": false
+        },
+        {
+          "type": "midnight_clock",
+          "at": [
+            0,
+            -2.3
+          ],
+          "t": "@clock"
+        }
+      ]
+    },
+    {
+      "say": "My badge said one again.",
+      "place": "arena",
+      "mood": "gold",
+      "actors": [
+        {
+          "id": "keeper_one",
+          "at": [
+            0,
+            1
+          ],
+          "action": "think",
+          "face_to": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "close",
+        "move": "push",
+        "angle": 0
+      },
+      "transition": "cut",
+      "crowd": "idle",
+      "fx": []
+    },
+    {
+      "say": "My brother looked at it, then took my hand where everyone could see.",
+      "place": "arena",
+      "mood": "gold",
+      "actors": [
+        {
+          "id": "keeper_one",
+          "at": [
+            -1.73,
+            1
+          ],
+          "action": "reach",
+          "face_to": 22
+        },
+        {
+          "id": "brother",
+          "at": [
+            1.73,
+            1
+          ],
+          "action": "reach",
+          "face_to": -22
+        }
+      ],
+      "camera": {
+        "shot": "player",
+        "move": "orbit",
+        "angle": 8,
+        "on": [
+          "keeper_one",
+          "brother"
+        ]
+      },
+      "transition": "cut",
+      "crowd": "idle",
+      "fx": []
+    }
+  ]
+}

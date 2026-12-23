@@ -65,7 +65,7 @@ function shoot(Q, t) {
 }
 window.renderAt = (t) => {
   const Q = pose(t); if (Q.black) { g2.fillStyle = '#000'; g2.fillRect(0, 0, W, H); drawEnd(g2, Q.end_card || {}, t - Q.start); return; }
-  shoot(Q, t); S.render(); g2.drawImage(gl, 0, 0); const a = t - Q.start, d = Q.end - Q.start; for (const s of [].concat(Q.sticker || [])) drawSticker(g2, s, a - (s.t || 0), s.dur || Math.min(1.4, d - (s.t || 0))); drawCaption(g2, P.words, t, P.caption);
+  shoot(Q, t); S.render(); g2.drawImage(gl, 0, 0); const a = t - Q.start, d = Q.end - Q.start; for (const s of [].concat(Q.sticker || [])) drawSticker(g2, s, a - (s.t || 0), s.dur || Math.min(1.4, d - (s.t || 0))); drawCaption(g2, P.words, t, P.caption, Q.i);
 };
 window.grab = (q = .95) => out.toDataURL('image/jpeg', q).slice(23);
 // audit: where is each shot's subject on screen, and is anything in front of it?

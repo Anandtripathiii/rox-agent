@@ -4,6 +4,7 @@ import numpy as np
 from .common import ROOT, SR, load, model, norm, run, save
 # name: (Kokoro voice, speed, pitch, extra ffmpeg filter). 'storyteller' is tuned to the measured pitch of the viral references (~170-205 Hz) - it is not a copy of anyone's voice.
 VOICES = {
+    'bell_narrator': ('am_adam', .92, 1, 'asetrate=32400,aresample=48000'),
     'storyteller': ('am_eric', 1.1, 1.17, ''), 'hero': ('am_fenrir', 1.08, 1.3, ''), 'girl': ('af_bella', 1.05, 1.04, ''), 'warm': ('af_heart', 1.05, 1, ''), 'calm': ('am_michael', 1.05, 1, ''), 'british': ('bm_george', 1.12, 1.04, ''),
     'boy': ('am_puck', 1.05, 1.42, ''), 'rival': ('am_liam', 1.08, 1.14, ''), 'wise': ('bm_george', 1.0, .92, ''), 'king': ('bm_lewis', 1.02, .97, ''), 'deep': ('am_onyx', 1.0, .88, ''), 'granny': ('bf_emma', .95, 1.08, ''),
     'dark': ('am_onyx', .94, .76, 'aecho=0.8:0.7:45|80:0.35|0.2'), 'monster': ('am_onyx', .88, .62, 'aecho=0.8:0.8:30|60:0.45|0.3'), 'system': ('af_nicole', 1.12, 1, 'aecho=0.8:0.88:8:0.5,highpass=f=300'),

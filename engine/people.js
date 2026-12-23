@@ -133,6 +133,15 @@ export function makePerson(look) {
     const l = (K['leg' + S] = group(K.tilt, x * .5, 0, 0)); add(l, box(bone ? .4 : .97, 1.62, bone ? .4 : .98, .08), s.pants, 0, -.8, 0); add(l, box(1.02, .46, 1.14, .1), bone ? c : s.shoes || (metal ? cm : mat('#3a2417')), 0, -1.76, .04);
     if (metal) add(l, box(1.08, .4, 1.1, .08), cm, 0, -.75, .02);
   }
+  if (s.badge !== undefined) {
+    const map = paint(256,112,c => {
+      c.fillStyle='#d59b4a'; c.fillRect(0,0,256,112);
+      c.fillStyle='#101827'; c.fillRect(7,7,242,98);
+      c.fillStyle='#fff1c2'; c.font='bold 70px sans-serif'; c.textAlign='center';
+      c.fillText(String(s.badge),128,80,224);
+    });
+    add(K.trunk,new THREE.PlaneGeometry(.72,.32),new THREE.MeshBasicMaterial({map}),0,1.33,.625);
+  }
   K.hand = group(K.armR, 0, -1.55, 0); K.items = {}; if (s.item) K.item = s.item;
   return K;
 }
