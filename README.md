@@ -17,3 +17,5 @@ The final video is saved at `output/<story>/final.mp4`. That folder also contain
 Start with the [production workflow](PRODUCTION_WORKFLOW.md) for script, hook, picture, and sound. Use the [video guide](TOWN_VIDEO_AGENT_GUIDE.md) for commands and troubleshooting. For music, narration, sound effects, and usage rights, read [Audio Direction](AUDIO_DIRECTION.md). [Clip Style](CLIP_STYLE.md) explains the reference-inspired editing workflow and caption options.
 
 See the [Forgotten Lights sample and editing tracks](output/forgotten_lights_directors_cut/README.md).
+
+See [Forgotten Lights, Part 1](output/forgotten_lights_part_1/README.md) for the rewritten episode, voice comparison, and editable source.

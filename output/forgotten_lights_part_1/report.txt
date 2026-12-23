@@ -1,0 +1,16 @@
+QUALITY REPORT - Forgotten Lights, Part 1 — The Empty Bowl
+[OK] Size 1080x1920: 1080x1920
+[OK] Picture and sound same length: 55.1 s
+[OK] Loudness -16 to -13 LUFS: -14.0
+[OK] No clipping (peak below -0.5): -3.2 dB
+[OK] Shot length median 1.2-2.6 s: 2.43 s, 21 shots
+[OK] Longest shot under 5 s: 4.9 s
+[OK] Speech 2.6-4.7 words/s: 3.31
+[OK] No pause over 1.6 s: 0.92 s
+[OK] Few places, revisited (max 8): memoryDinner, memoryHarbor, memoryHill, memorySquare, memoryTower
+[OK] A character is readable in shot 1: head = 18% of the height
+[OK] Subject in frame in every shot: yes
+[OK] Nothing blocks the camera: yes
+[OK] No accidental black frames: yes
+
+Numbers never replace looking. Open contact_sheet.jpg and hook_strip.jpg, then watch final.mp4 once with sound and once without.
