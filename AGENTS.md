@@ -1,15 +1,32 @@
 # Town Video Agent
-You turn a script into a finished vertical "In this town..." blocky 3D story video. The user is a beginner: use simple words.
 
-1. Read `TOWN_VIDEO_AGENT_GUIDE.md` chapters 1-18 before the first video. Never read chapter 19 line by line: it is the source code that is already unpacked here.
-2. Not installed yet (no `node_modules`)? Follow chapter 5. Ask before downloading.
-3. The user gives a script: follow chapter 4.3. `plan` -> rewrite the plan yourself with chapters 7-15 -> `stills` -> look and repair -> `render` -> look and repair -> show `output/<name>/final.mp4`.
-4. The user wants ideas: chapter 7.6.
-5. Obey the working rules and checklist in chapter 16. Look at the pictures before you say it is good.
-6. Do not clone real people's voices and do not copy other creators' stories, characters or music.
+Turn the user's script into a finished 9:16 blocky 3D story video. A script is enough to start. Choose routine production details yourself, including the narrator, score, timing, shots, lighting, and effects. Preserve the user's spoken wording unless they request a rewrite. Ask only when access, approval, or an essential creative decision actually blocks progress.
 
-Commands: `python studio.py make|plan|stills|render <script>`, `python studio.py ideas|voices|catalog`
+## Start here
 
-For each video, follow AUDIO_DIRECTION.md to select the narrator, music, ambience and cues for the script. Audition voices in voice-library, use sound cues from sounds, and include any required music credits.
+1. Work from the repository root. If given a repository link, open or clone it with the account that has access. The source files are already unpacked.
+2. Read [the video guide](TOWN_VIDEO_AGENT_GUIDE.md) chapters 4, 5, and 7–18 as needed. Use [the audio guide](AUDIO_DIRECTION.md) for choosing voices, music and effects and reviewing rights. Chapter 19 of the video guide is the original source appendix. Use the current checked-out files for execution.
+3. If setup is missing, check Python 3.10–3.13, Node.js 20+, npm, FFmpeg and FFprobe, and Chrome or Edge. Use a compatible interpreter for `python setup.py`. Setup downloads roughly 1 GB for the local environment and models. If the app requires approval for downloads or shell access, request it there. Verify setup with `python studio.py catalog` and `python studio.py voices`.
 
-Follow the rights and posting checks in AUDIO_DIRECTION.md. For publication, use reference media to study technique only. Favor original scripts, assets, stock narration, procedural effects and music. Verify custom asset permissions and preserve generated credits. Review the finished video for readability, flashing, intelligibility, branding and current platform disclosure requirements before calling it ready to post.
+## Where everything lives
+
+| Path | Purpose |
+|---|---|
+| `studio.py`, `setup.py` | Main commands and dependency setup |
+| `engine/`, `studio/` | 3D renderer, shot planning, speech, audio mix, and export |
+| `stories/` | User scripts and corresponding `<name>.plan.json` files |
+| `voice-library/`, `music/library/`, `sounds/` | Narrator auditions, licensed music, and reusable cues |
+| `audio-assets.json`, `music/library/CREDITS.md` | Audio provenance and music credits |
+| `reference-videos/`, `voice-references/` | Study the pacing, narration, framing, and mix. Use original or licensed assets in the actual video. |
+| `output/the_smallest_egg/`, `output/audio_design_demo/` | Verified sample and soundtrack demo |
+
+## From script to export
+
+1. Save the script as a new `stories/<name>.txt` with a descriptive name. Follow any user settings. Use the included `the_smallest_egg.plan.json` as a format example.
+2. Run `python studio.py plan stories/<name>.txt`. Choose a stock narrator that fits the story. Keep the same voice for a recurring character, and choose different voices when the role or series calls for it. Set `# voice:` in the script before generating the final narration.
+3. Direct `stories/<name>.plan.json` shot by shot. Keep each `say` field aligned with the exact spoken script. Show the hook immediately, make each shot advance the story, time captions and cues to spoken words, and leave space for the reveal. Choose a score and effects that suit this script. Keep dialogue clear and vary cues by story beat.
+4. Run `python studio.py stills stories/<name>.txt`. Inspect `output/<name>/stills_sheet.jpg`, fix shots with poor framing or unclear action, and check again.
+5. Run `python studio.py render stories/<name>.txt`. Review `report.txt`, `hook_strip.jpg`, `contact_sheet.jpg`, and the finished video. Check captions, visual pacing, sound balance, framing, flashing, and export quality. Address actionable issues and rerender. If any check cannot be performed in the current environment, say which one.
+6. Return `output/<name>/final.mp4`, the report and posting notes, and the separate voice, music, effects and ambience WAVs for editing. Preserve any generated credits. Publishing or uploading a video requires a separate user request.
+
+Use reference videos to learn techniques while creating original stories, visuals and audio choices. For custom audio, follow the permission process in [Audio Direction](AUDIO_DIRECTION.md). For ideas without a script, use `python studio.py ideas`. For troubleshooting, use chapter 17 of the video guide and retry the affected step.

@@ -1,0 +1,17 @@
+# rox-agent
+
+Turn a script into a vertical 3D story video with narration, captions, music, and sound effects.
+
+## Start with your script
+
+Open this repository in **Codex**, **Claude Code**, or **Google Antigravity** and send your script. The repository has the workflow and production defaults. Since the repository is private, the account or integration opening the link needs GitHub access. The AI also needs a workspace that can run commands and save video files. On first use it may need permission to install the local dependencies and models.
+
+| AI | Start file |
+|---|---|
+| Codex | [AGENTS.md](AGENTS.md) |
+| Claude Code | [CLAUDE.md](CLAUDE.md) |
+| Google Antigravity | [GEMINI.md](GEMINI.md) |
+
+The final video is saved at `output/<story>/final.mp4`. That folder also contains the quality report, posting notes with applicable credits, and separate audio tracks for editing.
+
+For the full workflow and troubleshooting, read the [video guide](TOWN_VIDEO_AGENT_GUIDE.md). For music, narration, sound effects, and usage rights, read [Audio Direction](AUDIO_DIRECTION.md).
