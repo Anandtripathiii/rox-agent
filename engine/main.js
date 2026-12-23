@@ -14,8 +14,8 @@ const SHOT = {   // distance, camera height, look height (all x subject height /
 };
 const ROOM = { hall: { r: 27, h: 24 }, crypt: { r: 26.5, h: 22 }, prison: { r: 17, h: 20 }, throne: { x: 11, z: 34, h: 20 }, school: { x: 14.5, z: 28, h: 13.5 }, bedroom: { x: 11.5, z: 19, h: 11.5 }, shop: { x: 14, z: 22, h: 12.5 }, arena: { r: 23, h: 60 } };
 window.load = async (plan) => {
-  await Promise.all(['700 80px Fredoka', '600 80px Fredoka', '700 60px Rajdhani', '600 40px Rajdhani'].map((f) => document.fonts.load(f)));
-  P = plan; S = makeStage(gl); air = makeAir(S.scene); actors = {}; const wn = [];
+  await Promise.all(['800 80px TownCaption', '700 80px Fredoka', '600 80px Fredoka', '700 60px Rajdhani', '600 40px Rajdhani'].map((f) => document.fonts.load(f)));
+  P = plan; S = makeStage(gl, plan.look); air = makeAir(S.scene); actors = {}; const wn = [];
   for (const [id, l] of Object.entries(P.cast)) { const K = CREATURES[l.role] ? makeCreature(l) : makePerson(l); K.id = id; K.root.visible = false; S.scene.add(K.root); actors[id] = K; }
   shots = P.shots.map((s, i) => { const Q = { ...s, i, fxo: [], screen: [] }; getPlace(s.place, S.scene); for (const f of s.fx || []) { if (FX[f.type]) { const o = makeFx(S.scene, f); Q.fxo.push(o); } else Q.screen.push(f); } return Q; });
   for (const Q of shots) if (!Q.black) settle(Q); return { warnings: wn, catalog: window.CATALOG };
@@ -47,13 +47,25 @@ function mood(name, PL, t, Q) {
   S.sun.color.set(m.sun[0]); S.sun.intensity = m.sun[1]; const sp = Math.max(24, s.h * 2.4); S.sun.position.set(m.sun[2][0] + s.x * .5, m.sun[2][1] + 20, m.sun[2][2]).multiplyScalar(1.25); S.sun.target.position.set(s.x * .5, 0, -4); Object.assign(S.sun.shadow.camera, { left: -sp, right: sp, top: sp, bottom: -sp }); S.sun.shadow.camera.updateProjectionMatrix();
   S.hemi.color.set(m.hemi[0]); S.hemi.groundColor.set(m.hemi[1]); S.hemi.intensity = m.hemi[2]; S.rim.color.set(m.rim[0]); S.rim.intensity = m.rim[1] * 1.6; S.rim.position.set(18, 16, -26); S.rim.target.position.set(0, 2, 0); S.scene.fog.color.set(m.fog[0]); S.scene.fog.near = m.fog[1]; S.scene.fog.far = m.fog[2]; S.post.tint.value.set(m.tint); S.post.sat.value = m.sat;
   S.spots.forEach((p, i) => { const l = PL.P.lights?.[i]; p.intensity = l ? l[4] * (1 + .06 * Math.sin(t * 9 + i * 2)) : 0; if (l) { p.color.set(['red', 'purple', 'green'].includes(name) && name !== PL.P.mood ? m.rim[0] : l[0]); p.position.set(l[1], l[2], l[3]); } }); air(Q.air || m.amb, t);
+  if (P.look === 'town_cinematic') {
+    S.post.bloom.value = .3;
+    S.post.con.value = 1.08;
+    S.post.sat.value = Math.min(m.sat, 1.09);
+    S.post.vig.value = .43;
+    if (!['day','gold','snowday'].includes(name || PL.P.mood)) {
+      S.hemi.color.set('#91b9e1');
+      S.rim.color.set('#73c9de');
+      S.sun.color.set('#ffdbc0');
+      S.post.tint.value.set('#fff5ed');
+    }
+  }
 }
 function pose(t) {
   const Q = shots.find((s) => t >= s.start && t < s.end) || shots[shots.length - 1]; if (Q.black) return Q; const PL = getPlace(Q.place, S.scene), a = t - Q.start, d = Q.end - Q.start; for (const b of allBuilt()) b.root.visible = b === PL; if (PL.root.userData.spin) PL.root.userData.spin.rotation.set(.25, t * .3, 0);
   for (const s of shots) for (const f of s.fxo) f.g.visible = false; for (const k in actors) actors[k].root.visible = false; mood(Q.mood, PL, t, Q);
   const st = {}; for (const A of Q.actors || []) { const K = actors[A.id]; if (!K) continue; const s = actorState(Q, A, t), yaw = yawOf(Q, A, s, t); st[A.id] = s; if (a < (A.from || 0) || (A.until && a > A.until)) continue; K.root.visible = true; const o = { t, a: s.a, x: s.x, y: s.y, z: s.z, yaw, face: A.then && a > (A.then_at ?? d * .5) ? A.then_expression || null : A.expression, scale: A.scale || 1, item: A.item === null ? null : A.item ? [].concat(A.item) : undefined }; (K.kind === 'person' ? posePerson : poseCreature)(K, s.act, o); }
   if (PL.crowd) { const c = Q.crowd ?? 'idle'; PL.crowd.root.visible = c !== 'off'; if (c !== 'off') PL.crowd.pose(c, t, Q.crowd_look === undefined ? null : xz(Q.crowd_look)); }
-  for (const f of Q.fxo) { const fa = a - (f.spec.t || 0), fd = f.spec.dur || d; f.g.visible = fa >= 0 && fa <= fd; if (!f.g.visible) continue; const on = st[f.spec.at], p = on ? [on.x, on.y, on.z] : [xz(f.spec.at)[0], 0, xz(f.spec.at)[1]]; f.g.position.set(...p); f.u(fa, fd); }
+  for (const f of Q.fxo) { const fa = a - (f.spec.t || 0), fd = f.spec.dur || d; f.g.visible = fa >= 0 && fa <= fd; if (!f.g.visible) continue; const on = st[f.spec.at], p = on ? [on.x, on.y, on.z] : [xz(f.spec.at)[0], 0, xz(f.spec.at)[1]]; f.g.position.set(...p); f.u(fa, fd, actors[f.spec.held_by]); }
   return Q;
 }
 function shoot(Q, t) {
@@ -69,5 +81,5 @@ window.renderAt = (t) => {
 };
 window.grab = (q = .95) => out.toDataURL('image/jpeg', q).slice(23);
 // audit: where is each shot's subject on screen, and is anything in front of it?
-window.audit = () => shots.filter((q) => !q.black).map((Q) => { const t = lerp(Q.start, Q.end, .6); pose(t); shoot(Q, t); const o = { shot: Q.i, place: Q.place, free: Q.free !== false, people: 0, heads: [] }; for (const A of Q.actors || []) { const K = actors[A.id]; if (!K || !K.root.visible) continue; K.root.updateMatrixWorld(true); const h = K.head ? K.head.getWorldPosition(new THREE.Vector3()) : K.root.position.clone().setY(K.h * .8), s = h.clone().project(S.camera), inn = Math.abs(s.x) < .92 && Math.abs(s.y) < .95 && s.z < 1; if (inn) o.people++; o.heads.push({ id: A.id, x: +(s.x * .5 + .5).toFixed(2), y: +(.5 - s.y * .5).toFixed(2), in: inn, size: +((1.5 * (A.scale || 1)) / (h.distanceTo(S.camera.position) * 2 * Math.tan(S.camera.fov * D / 2))).toFixed(3) }); } return o; });
+window.audit = (positions = [.6]) => shots.filter(q => !q.black).flatMap(Q => positions.map(position => { const t = lerp(Q.start, Q.end, position); pose(t); shoot(Q, t); const o = { shot: Q.i, place: Q.place, free: Q.free !== false, people: 0, heads: [] }; for (const A of Q.actors || []) { const K = actors[A.id]; if (!K || !K.root.visible) continue; K.root.updateMatrixWorld(true); const h = K.head ? K.head.getWorldPosition(new THREE.Vector3()) : K.root.position.clone().setY(K.h * .8), s = h.clone().project(S.camera), inn = Math.abs(s.x) < .92 && Math.abs(s.y) < .95 && s.z < 1; if (inn) o.people++; o.heads.push({ id: A.id, x: +(s.x * .5 + .5).toFixed(2), y: +(.5 - s.y * .5).toFixed(2), in: inn, size: +((1.5 * (A.scale || 1)) / (h.distanceTo(S.camera.position) * 2 * Math.tan(S.camera.fov * D / 2))).toFixed(3) }); } return {...o,time:+t.toFixed(3)}; }));
 window.ready = true;

@@ -1,30 +1,32 @@
 # Production workflow
 
-Use this order for a full video. The user can send either a script or a premise.
+## 1. Script and narration
 
-## 1. Write or review the script
+A script is enough to begin. Preserve the spoken words and any established narrator. If the user gives a premise, draft an original script with a visible hook, a clear rule, rising stakes, and a payoff. Put the strongest readable image in the first frame. If an episode introduced a mystery, show the answer in the next episode through action as well as narration.
 
-Read [Clip Style](CLIP_STYLE.md) and chapters 7.1–7.7 of [the video guide](TOWN_VIDEO_AGENT_GUIDE.md). Use the provided editing reference's question, clue, and payoff structure.
+Run `python studio.py plan stories/<name>.txt` to synthesize the voice and align the words. Direct the resulting plan before previewing. Cuts and effects follow the recorded words. New drafts use `castle_story`, the guide's Kokoro Adam voice at 1.2× playback speed. Set the established preset for returning series, including `bell_narrator` for The Thirteenth Bell.
 
-- If the user gives a premise, write an original script with one clear viewpoint. Draft several opening lines, pick the one that sets up the clearest visible contradiction, and write the payoff before locking the opening.
-- If the user gives a finished script, identify its hook, the question each clue opens, and the payoff. If the user asks for improvements, tighten unclear lines, cut redundant setup, and make the opening question more specific. Preserve the premise, point of view, and ending unless the request calls for a change. Preserve wording the user says is locked.
-- Make the first image understandable on mute. Make the first spoken line work on its own. Use the first three seconds to establish a strange rule, an exception, or a clear consequence. Earn the ending by resolving the story's main question.
-- Save the final script once, then build the shot plan from those exact words. If a hook changed, tell the user what changed when you deliver the video.
+## 2. Direct the frame
 
-Record and align the final narration before staging. Use [the Bell standard](THIRTEENTH_BELL_STANDARD.md) for the first image, cuts, crowd staging, and all four quality passes.
+Read [Claude's video guide](VIDEO_GUIDE.md), especially sections 7, 8, and 12. Read [the worked production standard](THIRTEENTH_BELL_STANDARD.md) for the editorial checks. New drafts use the `town_cinematic` look. A directed plan can specify it explicitly. This look uses cool ambient light, warm practical highlights, restrained bloom, grounded contact shadows, and Montserrat 800 captions at about 70% of the frame.
 
-## 2. Direct the picture
+- Establish the destination before cutting inside. A character who says they are running to the arena should be outside it.
+- Mount props where they belong. Put clocks on towers, candles in hands, and stones in sockets or mechanisms. Show grip, contact, and reaction on the action word.
+- Give crowds faces, hair, and staggered reactions. Check outfits and props across cuts.
+- Use wides for geography, mediums for action, and close-ups for reactions. Keep faces and action clear of captions. Keep ranks in scene props or ordinary captions.
+- Use light shafts and close-up depth of field when the renderer and scene support them. Check for blown highlights and trim overlap before raising exposure.
 
-Review the relevant clips in `reference-videos/` and the framing and caption observations in [Clip Style](CLIP_STYLE.md). Choose two or three techniques that suit this story, such as a clue close-up, a reaction before the reveal, or short phrase captions. Adapt those techniques using original sets, characters, props, and images.
+## 3. Run the four review passes
 
-Run `plan`, direct the shots, then run `stills`. Inspect the hook, transitions, caption placement, and readability at phone size. A typical clue should have a visible object or action and a readable reaction. Fix unclear or blocked shots before rendering.
+Run `python studio.py review stories/<name>.txt`. A script-only `make` stops at this same approval stage. Review saves its evidence in `output/<name>/review/`.
 
-## 3. Design and verify the sound
+1. Read `staging.json`. It samples five points per shot for framing warnings. Check intentional camera-only inserts and actor contact by eye.
+2. Open every `shot-*.jpg` strip. Inspect the opening, quarter points, midpoint, and end for intersecting props, floating elements, broken poses, or blocked action.
+3. Inspect the ×6 neighboring-frame difference panel. Fix unexpected bright patches on still geometry. Camera movement, effects, characters and caption changes can register differences.
+4. Watch the short `motion-*.mp4` tests and step through the 10 fps strips. Inspect any additional fast action that the automatic selection missed.
 
-Use [Audio Direction](AUDIO_DIRECTION.md) and the local study mixes to compare narration pace, bed dynamics, and cue timing. Audition stock voices when choosing the narrator. Keep the same voice for continuing characters. After the shot plan is stable, place the ambience, music, and effects against the spoken words and visual beats. Put a sound on the story's motif and bring it back at the payoff. Keep busy effects and music below important narration. Keep ordinary captions quiet.
+Record issues and fixes, rerun review after edits, then show `frame-sheet.jpg`. Wait for the user's OK. An approved sheet is tied to its resolved plan, narration and renderer, so edits require a fresh review.
 
-Choose original or registered production audio. Render and check the hook and payoff with sound and on mute where playback is available. Verify the final MP4, caption words and timing, report, and separate tracks. Carry the generated credits into the posting notes. State any review that relied on measurements because playback was unavailable.
+## 4. Final local export
 
-## 4. Deliver
-
-Return the final video and where to find the voice, music, sound effects, room tone, and report. Include the caption and sound choices that matter to the user. When the user requests a new cut, preserve the previous export and save the revision separately.
+After approval, run `python studio.py render stories/<name>.txt --approved`. Review the encoded 1080×1920 MP4, the opening and payoff frames, the word timing, and sound levels. Duck the score under the voice and use original or registered audio. Deliver the local MP4 and editing tracks. Commit and push authorized source changes only. Keep video exports, editing audio exports, and review images local.

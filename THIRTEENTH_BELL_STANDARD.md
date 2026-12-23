@@ -1,6 +1,6 @@
 # The Thirteenth Bell production standard
 
-A script by itself authorizes the routine steps from narration to a verified local MP4. Choose the cast, voice, staging, score, effects, and export settings from the script. Keep the user's wording and an established series voice. An explicit review hold applies only when the user asks for one.
+A script by itself authorizes the routine steps through a labelled review sheet. Choose the cast, voice, staging, score, effects, and export settings from the script. Keep the user's wording and an established series voice. The user reviews and approves the frame sheet before the full export.
 
 ## Direct from the words
 
@@ -17,7 +17,7 @@ A script by itself authorizes the routine steps from narration to a verified loc
 3. Compare each mid-shot image with the next 30 fps frame. Check unexpected bright patches on stationary walls, floors, or trim. Separate overlapping surfaces or repair the underlying shadow issue.
 4. Export 2–3 seconds from the busiest beats and inspect at 10 frames per second. Check reaches, collisions, sudden pops, cut continuity, and cue alignment. Fix issues and repeat affected checks.
 
-Finish the full render without an approval round unless one was requested. Verify the encoded file, opening, climax, captions, and audio. Return the MP4 and editing tracks. Report the review actually performed and any weak areas. Keep the private repo's verified commit and push workflow.
+After approval, run the full local render. Verify the encoded file, opening, climax, captions, and audio. Return the MP4 and editing tracks. Report the review actually performed and any weak areas. Keep the private repo's verified commit and push workflow for source. Keep the generated video and review media local.
 
 ## Worked example
 

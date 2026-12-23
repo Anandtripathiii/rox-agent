@@ -157,7 +157,8 @@ def make(plan, meta, out, beasts, effect_files=None):
     elif plan['music'] == 'none': M = np.zeros((n, 2))
     else: M = music(plan)[:n]
     w = int(.16 * SR); act = smooth(np.abs(V), w); duck = 1 - .5 * np.clip(act / .05, 0, 1); duck = smooth(duck, w); fade = np.clip((n - np.arange(n)) / (SR * .7), 0, 1); rms = lambda x: np.sqrt(np.mean(x ** 2)) + 1e-9; vr = rms(V[np.abs(V) > .01]) if (np.abs(V) > .01).any() else .1
-    mg = float(meta.get('music volume', 1)) * vr * .42 / (rms(M) if rms(M) > 1e-6 else 1)
+    music_ratio = 10**(-21/20) if plan.get('look') == 'town_cinematic' else .42
+    mg = float(meta.get('music volume', 1)) * vr * music_ratio / (rms(M) if rms(M) > 1e-6 else 1)
     effects_gain = (.72 + .28 * duck) * (vr / .13)
     music_stem = M * (mg * duck * fade)[:, None]
     effects_stem = fx * .5 * effects_gain * fade

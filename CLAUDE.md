@@ -2,4 +2,4 @@
 
 @AGENTS.md
 
-If the user gives a script, run the full production workflow from this repository root and return the rendered MP4 and editing files. The repository instructions contain the file map, commands, and review requirements.
+If the user gives a script, prepare the labelled frame sheet and wait for approval before the local MP4 and editing files. The repository instructions contain the file map, commands, and review requirements.

@@ -15,6 +15,10 @@ def run(cmd, **k):
 def load(p): return json.loads(Path(p).read_text(encoding='utf-8'))
 def save(p, d): Path(p).parent.mkdir(parents=True, exist_ok=True); Path(p).write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding='utf-8')
 norm = lambda w: re.sub(r"[^a-z0-9]", '', w.lower().replace('’', "'"))
+SPOKEN_MOODS = {
+    "calm", "happy", "proud", "smirk", "sad", "scared", "shock", "brave", "angry",
+}
+
 def read_script(path):
     """-> (settings, [{'text','speaker','para'}]). '# key: value' lines are settings; a [Name] tag gives the next words to that character."""
     meta, segs, para = {}, [], 0
@@ -28,5 +32,8 @@ def read_script(path):
             m = re.match(r'\[([^\]]+)\]\s*(.*)', part); who, txt = (m[1].strip().lower(), m[2]) if m else (None, part)
             if '[/' in txt: txt = txt.replace('[/]', '')
             for s in re.findall(r'.+?(?:[.!?…]+["”’\']*(?=\s|$)|$)', txt.strip()):
-                if norm(s): segs.append({'text': s.strip(), 'speaker': who, 'para': para})
+                if norm(s):
+                    tagged_mood = m[1] if m and m[1] in SPOKEN_MOODS else None
+                    segs.append({'text': s.strip(), 'speaker': None if tagged_mood else who,
+                                 'para': para, 'mood': tagged_mood})
     return meta, segs

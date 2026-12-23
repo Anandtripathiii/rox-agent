@@ -19,7 +19,7 @@ def check(plan, cat):
         for f in s.get('fx') or []: one(f.get('type'), cat['fx'], 'effect')
         one((s.get('camera') or {}).get('shot'), 'wide player full medium close low top drone insert hero'.split(), 'camera shot'); one((s.get('camera') or {}).get('move'), 'push pull orbit glide crane rise crash dive static'.split(), 'camera move'); one(s.get('transition'), 'cut whip zoom flash glitch black'.split(), 'transition'); one(s.get('crowd'), 'idle cheer laugh scared shock angry bow run off'.split(), 'crowd')
     return e
-def mark_caption_phrases(words):
+def mark_caption_phrases(words, maximum=4):
     """Mark phrase starts within a shot without crossing spoken lines or pauses."""
     start = 0
     for end, word in enumerate(words, start=1):
@@ -32,7 +32,7 @@ def mark_caption_phrases(words):
         )
         if boundary:
             length = end - start
-            groups = (length + 3) // 4
+            groups = (length + maximum - 1) // maximum
             width, remainder = divmod(length, groups)
             for group in range(groups):
                 size = width + (group < remainder)
@@ -63,7 +63,12 @@ def resolve(plan, words, cat):
         shots.append({**sec({x: y for x, y in s.items() if x not in ('say', 'why', 'highlight', 'hud', 'box')}), 'start': round(t0, 4), 'end': round(end, 4), 'text': s['say']})
         for word in ws: word['shot'] = k
         if plan.get('caption', {}).get('mode') == 'phrase':
-            mark_caption_phrases(ws)
+            mark_caption_phrases(ws, 3 if plan.get('look') == 'town_cinematic' else 4)
+            if plan.get('look') == 'town_cinematic' and not s.get('highlight'):
+                for j, word in enumerate(ws):
+                    if word['phrase_offset'] == 0:
+                        phrase = ws[j:j+word['phrase_size']]
+                        max(phrase, key=lambda member: len(norm(member['w'])))['hi'] = True
         for h in s.get('highlight', []):
             for x in ws:
                 if norm(x['w']) == norm(h): x['hi'] = True
@@ -71,4 +76,4 @@ def resolve(plan, words, cat):
     if err: sys.exit('plan.json has problems:\n - ' + '\n - '.join(err))
     e = plan.get('end')
     if e: shots.append({'black': True, 'start': round(t0, 4), 'end': round(t0 + (2.6 if e.get('question') else 1.7), 4), 'end_card': e}); t0 = shots[-1]['end']
-    return {'title': plan.get('title', ''), 'fps': FPS, 'duration': round(t0, 4), 'cast': plan['cast'], 'caption': {**BASE, **plan.get('caption', {})}, 'music': plan.get('music', 'auto'), 'shots': shots, 'words': words}
+    return {'title': plan.get('title', ''), 'look': plan.get('look', 'legacy'), 'fps': FPS, 'duration': round(t0, 4), 'cast': plan['cast'], 'caption': {**BASE, **plan.get('caption', {})}, 'music': plan.get('music', 'auto'), 'shots': shots, 'words': words}

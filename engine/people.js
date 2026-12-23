@@ -67,6 +67,13 @@ const ITEMS = {
   sword: (g, c) => { add(g, box(.34, 3.0, .1, .03), c ? neon(c, 1.7) : mat('#dfe6f0', { rough: .25, metal: .6 }), 0, 1.95, 0); add(g, cone(.24, .5, 4), c ? neon(c, 1.7) : mat('#dfe6f0', { rough: .25, metal: .6 }), 0, 3.6, 0, 0, 45).scale.z = .35; add(g, box(1.1, .18, .24, .05), gold(), 0, .42, 0); add(g, cyl(.09, .09, .7, 8), '#5a3420', 0, 0, 0); },
   shield: (g, c) => { add(g, box(2.1, 2.6, .22, .16), mat(c || '#2d6cdf', { rough: .4, metal: .3 }), 0, 0, .3); add(g, box(2.3, .2, .3, .05), gold(), 0, 1.25, .3); add(g, box(2.3, .2, .3, .05), gold(), 0, -1.25, .3); add(g, gem(.45), neon('#7df3ff', 1.3), 0, 0, .46).scale.z = .4; },
   book: (g, c) => { add(g, box(1.0, 1.3, .3, .05), c || '#7a2f8f', 0, 0, .3); add(g, box(.9, 1.2, .2, .02), '#f7eed2', .06, 0, .32); add(g, gem(.18), gold(), 0, 0, .48); },
+  candle: (g) => {
+    add(g,cyl(.235,.235,.12,16),gold(),0,.28,0);
+    add(g,cyl(.122,.151,.53,18),mat('#fff0cf'),0,.57,0);
+    add(g,cyl(.025,.025,.09,8),'#2c2026',0,.87,0);
+    add(g,sph(.1,14,10),neon('#ff9f38',2),0,1.03,0).scale.set(.84,1.85,.72);
+    add(g,sph(.05,10,8),neon('#ffe0a0',2.3),0,.97,.045).scale.y=1.3;
+  },
   torch: (g) => { add(g, cyl(.1, .07, 1.6, 6), '#5a3420', 0, .4, 0); add(g, cone(.26, .7, 5), neon('#ffa028', 2.4), 0, 1.5, 0); },
   phone: (g) => { add(g, box(.5, .95, .08, .04), '#15151c', 0, .1, .3); add(g, box(.43, .84, .02, 0), neon('#9fe0ff', 1.1), 0, .1, .35); },
   egg: (g, c) => { add(g, sph(.42), mat(c || '#c22638', { glow: .35 }), 0, .1, .35).scale.y = 1.3; },
@@ -147,7 +154,7 @@ export function makePerson(look) {
 }
 export function hold(K, item) {   // item: ['sword', '#color'] | null
   for (const k in K.items) K.items[k].visible = false; if (!item) return; const key = item.join();
-  if (!K.items[key]) { const g = group(K.hand); g.rotation.x = item[0] === 'staff' ? 0 : ['sword', 'torch'].includes(item[0]) ? 75 * D : 0; if (['shield', 'book', 'phone', 'egg', 'burger', 'ring'].includes(item[0])) g.rotation.x = 70 * D; (ITEMS[item[0]] || (() => {}))(g, item[1]); K.items[key] = g; } K.items[key].visible = true;
+  if (!K.items[key]) { const g = group(K.hand); g.rotation.x = item[0] === 'staff' ? 0 : ['sword', 'torch', 'candle'].includes(item[0]) ? 75 * D : 0; if (['shield', 'book', 'phone', 'egg', 'burger', 'ring'].includes(item[0])) g.rotation.x = 70 * D; (ITEMS[item[0]] || (() => {}))(g, item[1]); K.items[key] = g; } K.items[key].visible = true;
 }
 // ---------- acting. limbs: [swing forward, out to the side]. Returns a pose for time t (a = seconds since the shot began)
 const P0 = { armL: [0, 3], armR: [0, 3], legL: [0, 0], legR: [0, 0], lean: 0, twist: 0, roll: 0, head: [0, 0, 0], y: 0, pitch: 0, face: null };
@@ -178,6 +185,8 @@ export const ACTIONS = {
   wave: (t, a) => ({ armR: [165, 14 + 18 * Math.sin(t * 11)], armL: [0, 5], head: [0, 0, 4], face: 'happy' }),
   float: (t, a, s) => ({ y: 2.2 * smooth(0, 1, a) + .3 * Math.sin(t * 2.2 + s), armL: [20, 42], armR: [20, 42], legL: [6, 3], legR: [-12, 3], head: [-10, 0, 0], face: 'determined' }),
   power: (t, a) => { const b = Math.sin(t * 40); return { armL: [-12, 34 + b], armR: [-12, 34 - b], lean: -10, head: [-20, 0, 0], legL: [0, 12], legR: [0, 12], y: .05 * b, face: 'yell' }; },
+  brace_clapper: () => ({armR:[91,3],armL:[25,9],lean:2,face:'determined'}),
+  break_stone: (t,a) => ({armR:[54 + 59 * Math.sin(Math.PI*clamp(a/.52)),3],armL:[30,9],lean:6,face:'determined'}),
   hold: (t, a, s) => ({ armR: [74 + 2 * Math.sin(t * 2), -6], armL: [66, -10], head: [12, 0, 0], lean: 2 }),
   sneak: (t, a, s) => ({ ...stride(t * 5 + s, 22), lean: 22, head: [-14, 14 * Math.sin(t * 1.6), 0] }),
 };

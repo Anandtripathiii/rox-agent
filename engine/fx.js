@@ -27,15 +27,72 @@ export const FX = {
     add(g,box(3.3,.22,.22),mat('#593b2c'),0,2.98,0);
     return () => {};
   },
-  midnight_clock: (g) => {
-    const map = paint(512,192,c => {
-      c.fillStyle='#111932'; c.fillRect(0,0,512,192);
-      c.fillStyle='#ffda84'; c.font='bold 102px sans-serif';
-      c.textAlign='center'; c.fillText('00:01',256,133);
+  midnight_clock: (g, color, spec) => {
+    const mount = group(g, 0, spec.y ?? 5.38, 0);
+    const oak = mat('#402838'), brass = mat('#b78749',{metal:.62,rough:.36});
+    add(mount,box(2.7,3.05,.44,.13),oak);
+    add(mount,box(2.92,.19,.55,.03),brass,0,1.43,.02);
+    add(mount,box(2.92,.19,.55,.03),brass,0,-1.43,.02);
+    const dial = paint(512,512,ctx => {
+      ctx.fillStyle='#decba2';
+      ctx.beginPath(); ctx.arc(256,256,240,0,TAU); ctx.fill();
+      ctx.fillStyle='#35252c'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.font='bold 45px Georgia';
+      const numerals=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+      numerals.forEach((text,i) => {
+        const angle=i*TAU/12;
+        ctx.fillText(text,256+181*Math.sin(angle),256-181*Math.cos(angle));
+      });
     });
-    add(g, box(2.5,.99,.38), mat('#9d682f'),0,5.38,0);
-    add(g,new THREE.PlaneGeometry(2.33,.83),new THREE.MeshBasicMaterial({map}),0,5.38,.196);
-    return () => {};
+    add(mount,cyl(1.22,1.22,.14,48),brass,0,0,.27,90);
+    add(mount,new THREE.PlaneGeometry(2.24,2.24),new THREE.MeshBasicMaterial({map:dial,transparent:true}),0,0,.35);
+    const hour = group(mount,0,0,.39), minute = group(mount,0,0,.45);
+    add(hour,box(.094,.53,.045,.018),oak,0,.23,0);
+    add(minute,box(.063,.78,.035,.014),oak,0,.34,0);
+    add(mount,sph(.102,12,8),brass,0,0,.49);
+    for (const x of [-1,1]) add(mount,box(.19,.6,.6,.02),brass,x*1.14,-1.04,0);
+    return () => { minute.rotation.z = .095; hour.rotation.z = .011; };
+  },
+  bell_stone: (g, color, spec) => {
+    const y = spec.y ?? 4.8;
+    const rim = mat('#ac7845',{metal:.62,rough:.4});
+    add(g,box(.82,.68,.27,.05),rim,0,y,-.14);
+    add(g,box(.62,.45,.12,.025),mat('#2d2940'),0,y,.02);
+    const crystal = add(g,gem(.43),neon('#62c7ff',1.65),0,y,.2);
+    crystal.scale.set(.78,1.03,.48);
+    const shards = Array.from({length:15},(_,i)=>{
+      const chip = add(g,gem(.08+(i%4)*.038),neon(i%3?'#69dfff':'#c0f1ff',1.6));
+      chip.scale.set(.64,1.2,.62);
+      return chip;
+    });
+    return t => {
+      const age=t-(spec.break_at ?? Infinity);
+      crystal.visible=age<0;
+      shards.forEach((chip,i)=>{
+        chip.visible=age>=0 && age<.9;
+        if(!chip.visible) return;
+        const angle=i*2.39996, speed=1.2+(i%5)*.67;
+        chip.position.set(Math.cos(angle)*speed*age,y+Math.sin(angle)*speed*age-2.7*age*age,.24+age*(.7+i%3*.32));
+        chip.rotation.set(age*(4+i%4),age*8+i,angle-age*6);
+      });
+    };
+  },
+  clapper_brace: (g, color, spec) => {
+    const shaft = add(g,cyl(.079,.079,1,10),mat('#956542',{metal:.55,rough:.36}));
+    const ball = add(g,sph(.17,16,12),mat('#ad8247',{metal:.58,rough:.34}));
+    const socket = new THREE.Vector3(0,spec.y ?? 5.78,0);
+    const hand = new THREE.Vector3(), axis = new THREE.Vector3(), up = new THREE.Vector3(0,1,0);
+    return (t,d,actor) => {
+      if (!actor?.hand) { shaft.visible = ball.visible = false; return; }
+      actor.hand.getWorldPosition(hand);
+      g.worldToLocal(hand);
+      axis.subVectors(socket,hand);
+      shaft.visible=ball.visible=true;
+      shaft.scale.y=axis.length();
+      shaft.position.copy(socket).lerp(hand,.5);
+      shaft.quaternion.setFromUnitVectors(up,axis.normalize());
+      ball.position.copy(hand).addScaledVector(axis,-.13);
+    };
   },
   bell: (g, color, spec) => {
     const y = spec.y ?? 6.5;
@@ -48,7 +105,7 @@ export const FX = {
       c.fillStyle='#101a2b'; c.fillRect(0,0,256,112);
       c.fillStyle='#ffcf79'; c.font='bold 70px sans-serif'; c.textAlign='center'; c.fillText('XIII',128,80);
     });
-    add(b,new THREE.PlaneGeometry(1.08,.47),new THREE.MeshBasicMaterial({map:plaque}),0,-1.25,1.04);
+    add(b,new THREE.PlaneGeometry(1.08,.47),new THREE.MeshBasicMaterial({map:plaque}),0,-1.25,1.34);
     const pulse = add(g,tor(1.78,.038,48),neon(color,2.0),0,y-1.16,.22);
     return t => {
       const time = t - (spec.strike ?? 0), ringing = spec.ring !== false && time >= 0;

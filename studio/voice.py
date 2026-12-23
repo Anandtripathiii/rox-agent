@@ -4,6 +4,7 @@ import numpy as np
 from .common import ROOT, SR, load, model, norm, run, save
 # name: (Kokoro voice, speed, pitch, extra ffmpeg filter). 'storyteller' is tuned to the measured pitch of the viral references (~170-205 Hz) - it is not a copy of anyone's voice.
 VOICES = {
+    'castle_story': ('am_adam', 1, 1, 'asetrate=28800,aresample=48000'),
     'bell_narrator': ('am_adam', .92, 1, 'asetrate=32400,aresample=48000'),
     'storyteller': ('am_eric', 1.1, 1.17, ''), 'hero': ('am_fenrir', 1.08, 1.3, ''), 'girl': ('af_bella', 1.05, 1.04, ''), 'warm': ('af_heart', 1.05, 1, ''), 'calm': ('am_michael', 1.05, 1, ''), 'british': ('bm_george', 1.12, 1.04, ''),
     'boy': ('am_puck', 1.05, 1.42, ''), 'rival': ('am_liam', 1.08, 1.14, ''), 'wise': ('bm_george', 1.0, .92, ''), 'king': ('bm_lewis', 1.02, .97, ''), 'deep': ('am_onyx', 1.0, .88, ''), 'granny': ('bf_emma', .95, 1.08, ''),
@@ -11,9 +12,14 @@ VOICES = {
 }
 ROLE_VOICE = {'hero': 'hero', 'girl': 'girl', 'friend': 'boy', 'rival': 'rival', 'professor': 'wise', 'king': 'king', 'mayor': 'king', 'guard': 'deep', 'knight': 'deep', 'necromancer': 'dark', 'villain': 'dark', 'witch': 'granny', 'mother': 'warm', 'princess': 'girl', 'grandma': 'granny', 'teacher': 'warm', 'grandpa': 'wise', 'chef': 'british', 'robot': 'system', 'golem': 'monster', 'dragon': 'monster', 'skeleton': 'dark'}
 _k = _r = None
-def tts(text, v):
+MOOD_PACE = {"scared":1.08, "brave":1.04, "happy":1.02, "shock":1,
+             "smirk":.98, "calm":.97, "proud":.96, "sad":.92, "angry":1.04}
+
+def tts(text, v, mood=None):
     global _k
     voice, speed, pitch, fx = VOICES.get(v) or (v, 1.05, 1, '')
+    if v == 'castle_story':
+        speed *= MOOD_PACE.get(mood, 1)
     f = ROOT / 'output' / '.cache' / (hashlib.md5(f'{text}|{voice}|{speed}|{pitch}|{fx}|2'.encode()).hexdigest() + '.f32')
     if f.exists(): return np.fromfile(f, np.float32)
     if _k is None:
@@ -78,9 +84,12 @@ def make(segs, meta, cast, out):
         for i, s in enumerate(segs):
             who = s['speaker']; v = nar
             if who: v = (cast.get(who) or {}).get('voice') or ROLE_VOICE.get((cast.get(who) or {}).get('role'), who if who in VOICES else nar)
-            x = tts(s['text'], v); ws = [w for w in s['text'].split() if norm(w)]
+            x = tts(s['text'], v, s.get('mood')); ws = [w for w in s['text'].split() if norm(w)]
             for w, (a, b) in zip(ws, align(ws, x)): words.append({'w': w, 's': round(t + a, 3), 'e': round(t + b, 3), 'line': i})
-            gap = .16 if i + 1 < len(segs) and segs[i + 1]['para'] == s['para'] else .3; parts += [x, np.zeros(int(gap * SR), np.float32)]; t += len(x) / SR + gap
+            gap = .16 if i + 1 < len(segs) and segs[i + 1]['para'] == s['para'] else .3
+            if v == 'castle_story' and s.get('mood'):
+                gap = {'shock':.75, 'sad':.75, 'proud':.7}.get(s['mood'],.6) / 1.2
+            parts += [x, np.zeros(int(gap * SR), np.float32)]; t += len(x) / SR + gap
         x = np.concatenate(parts)
     x = np.clip(x, -1, 1)
     with wave.open(str(out / 'voice.wav'), 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((x * 32767).astype('<i2').tobytes())

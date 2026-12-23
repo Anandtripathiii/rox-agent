@@ -1,5 +1,6 @@
 // render.mjs - node engine/render.mjs <resolved.json> frames <dir> [workers]   | stills <dir> t1,t2,...   | audit | catalog
 // Frames are cached per shot: change one shot in the plan and only that shot is drawn again.
+import { spawnSync } from 'node:child_process';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url'; import { chromium } from 'playwright-core';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), [, , planFile, mode, dir, arg] = process.argv, MIME = { '.js': 'text/javascript', '.html': 'text/html', '.woff2': 'font/woff2' };
 const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(ROOT) || !/[\\/](engine|node_modules)[\\/]/.test(f) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
@@ -11,9 +12,92 @@ async function open() {
 }
 const plan = mode === 'catalog' ? null : JSON.parse(fs.readFileSync(planFile, 'utf8')); const done = async (l) => { for (const x of l) await x.b.close(); srv.close(); };
 if (mode === 'catalog') { const x = await open(); console.log(JSON.stringify(await x.p.evaluate(() => window.CATALOG), null, 1)); await done([x]); process.exit(0); }
-if (mode === 'audit') { const x = await open(); await x.p.evaluate((p) => window.load(p), plan); console.log(JSON.stringify(await x.p.evaluate(() => window.audit()))); await done([x]); process.exit(0); }
+if (mode === 'audit') { const x = await open(); await x.p.evaluate((p) => window.load(p), plan); console.log(JSON.stringify(await x.p.evaluate((review) => window.audit(review ? [.01,.25,.5,.75,.98] : undefined), dir === "review"))); await done([x]); process.exit(0); }
 fs.mkdirSync(dir, { recursive: true });
 if (mode === 'stills') { const x = await open(); await x.p.evaluate((p) => window.load(p), plan); let i = 0; for (const t of arg.split(',').map(Number)) { const d = await x.p.evaluate((q) => { window.renderAt(q); return window.grab(.92); }, t); fs.writeFileSync(path.join(dir, `still_${String(i++).padStart(3, '0')}.jpg`), Buffer.from(d, 'base64')); } await done([x]); process.exit(0); }
+
+if (mode === 'review') {
+  const x = await open();
+  try {
+    await x.p.evaluate(p => window.load(p), plan);
+    const fps = plan.fps;
+    const save = (name, data) => fs.writeFileSync(path.join(dir, name), Buffer.from(data, 'base64'));
+    const capture = async times => x.p.evaluate(ts => ts.map(t => {
+      window.renderAt(t);
+      return window.grab(.86);
+    }), times);
+    const grid = (images, options) => x.p.evaluate(async ({images, options}) => {
+      const {columns, width, labels, difference=false} = options;
+      const height = Math.round(width * 16 / 9), gutter=8, labelHeight=labels ? 36:0;
+      const rows = Math.ceil(images.length / columns);
+      const sheet = document.createElement('canvas');
+      sheet.width = columns*(width+gutter)+gutter;
+      sheet.height = rows*(height+gutter+labelHeight)+gutter;
+      const ctx=sheet.getContext('2d');
+      ctx.fillStyle='#151c2a'; ctx.fillRect(0,0,sheet.width,sheet.height);
+      const decoded = await Promise.all(images.map(src => {
+        const image = new Image();
+        image.src='data:image/jpeg;base64,'+src;
+        return image.decode().then(()=>image);
+      }));
+      for(const [i,image] of decoded.entries()) {
+        const px=gutter+i%columns*(width+gutter), py=gutter+Math.floor(i/columns)*(height+gutter+labelHeight);
+        ctx.drawImage(image,px,py,width,height);
+        if (difference && i===5) {
+          ctx.globalCompositeOperation='difference';
+          ctx.drawImage(decoded[2],px,py,width,height);
+          ctx.globalCompositeOperation='source-over';
+          const pixels=ctx.getImageData(px,py,width,height);
+          for(let j=0;j<pixels.data.length;j+=4) {
+            for(let k=0;k<3;k++) pixels.data[j+k] *= 6;
+          }
+          ctx.putImageData(pixels,px,py);
+        }
+        if(labels) {
+          ctx.font='bold 13px sans-serif';ctx.fillStyle='#fff';
+          ctx.fillText(labels[i],px,py+height+18,width);
+        }
+      }
+      return sheet.toDataURL('image/jpeg',.91).split(',')[1];
+    }, {images,options});
+    const chosen=[], labels=[];
+    for (const [index,shot] of plan.shots.entries()) {
+      const first = Math.round(shot.start*fps), last = Math.round(shot.end*fps)-1;
+      const frameWithin = p => (first + Math.round((last-first)*p) + .01) / fps;
+      const mid = Math.round((first+last)/2);
+      const frames = await capture([0,.25,.5,.75,1].map(frameWithin).concat((Math.min(last,mid+1)+.01)/fps));
+      const number=String(index+1).padStart(2,'0');
+      save('shot-'+number+'.jpg', await grid(frames,{columns:6,width:176,difference:true,
+        labels:['Start','25%','Middle','75%','End','Next-frame difference ×6']}));
+      chosen.push(index===0?frames[0]:frames[2]);
+      labels.push(number+'  '+shot.start.toFixed(2)+'s  '+(shot.text||'End card').slice(0,38));
+    }
+    save('frame-sheet.jpg',await grid(chosen,{columns:Math.min(6,chosen.length),width:180,labels}));
+    const active = plan.shots.filter(s=>!s.black);
+    const fast = active.filter(s=>s.actors?.some(a=>['run','attack','jump','fall'].includes(a.action)) ||
+      s.fx?.some(f=>['explosion','cracks','lightning','rewind_stones'].includes(f.type) || f.break_at!==undefined));
+    const featured = [...new Set([active[0], ...fast, active.at(-1)])].filter(Boolean);
+    for (const shot of featured) {
+      const index=plan.shots.indexOf(shot);
+      const impact=shot.fx?.find(f=>f.break_at!==undefined || ['cracks','explosion'].includes(f.type));
+      const center=impact?shot.start+(impact.break_at??impact.t??0):(shot.start+shot.end)/2;
+      const start=Math.max(0,Math.min(center-1.25,plan.duration-2.5));
+      const count=Math.min(25,Math.floor((plan.duration-start)*10));
+      const times=Array.from({length:count},(_,i)=>start+i/10);
+      const motion = await capture(Array.from({length:count*3},(_,i)=>start+i/30));
+      const name='motion-'+String(index+1).padStart(2,'0');
+      const video=spawnSync('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate','30',
+        '-i','-','-vf','scale=360:640','-c:v','libx264','-pix_fmt','yuv420p',path.join(dir,name+'.mp4')],
+        {input:Buffer.concat(motion.map(frame=>Buffer.from(frame,'base64'))),stdio:['pipe','ignore','inherit']});
+      if(video.status!==0) throw video.error || new Error('Motion preview encode failed');
+      save('motion-'+String(index+1).padStart(2,'0')+'.jpg',await grid(await capture(times),
+        {columns:8,width:130,labels:times.map(t=>t.toFixed(2)+'s')}));
+    }
+    console.log(plan.shots.length+' shot strips and '+featured.length+' motion strips');
+  } finally { await done([x]); }
+  process.exit(0);
+}
+
 // frames
 const eng = crypto.createHash('md5'); for (const f of fs.readdirSync(path.join(ROOT, 'engine')).sort()) if (f.endsWith('.js')) eng.update(fs.readFileSync(path.join(ROOT, 'engine', f))); const E = eng.digest('hex'), fps = plan.fps, total = Math.round(plan.duration * fps), stampF = path.join(dir, 'shots.json'), old = fs.existsSync(stampF) ? JSON.parse(fs.readFileSync(stampF, 'utf8')) : {}, now = {}, todo = [];
 plan.shots.forEach((s, i) => { const nx = plan.shots[i + 1]?.transition || '', w = plan.words.filter((q) => q.s < s.end && q.e > s.start), k = crypto.createHash('md5').update(E + JSON.stringify([s, nx, w, plan.cast, plan.caption, fps])).digest('hex'), a = Math.round(s.start * fps), b = i === plan.shots.length - 1 ? total : Math.round(s.end * fps); now[k] = [a, b]; for (let f = a; f < b; f++) if (!old[k] || !fs.existsSync(path.join(dir, `f${String(f).padStart(5, '0')}.jpg`))) todo.push(f); });

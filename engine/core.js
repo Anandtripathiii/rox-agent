@@ -82,12 +82,13 @@ export function bake(root) {
 }
 
 // ---------- the renderer: light, shadows, contact shading, bloom, colour grade, transitions
-export function makeStage(canvas) {
+export function makeStage(canvas, look) {
+  const cinematic = look === "town_cinematic";
   const R = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
   R.setSize(W, H, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(55, W / H, .3, 420); scene.fog = new THREE.Fog('#bfe3ff', 60, 260);
   const hemi = new THREE.HemisphereLight('#fff', '#998', 1), sun = new THREE.DirectionalLight('#fff', 2), rim = new THREE.DirectionalLight('#fff', .5);
-  sun.castShadow = true; sun.shadow.mapSize.set(3072, 3072); sun.shadow.bias = -.0005; sun.shadow.normalBias = .06; Object.assign(sun.shadow.camera, { near: 1, far: 190 });
+  sun.castShadow = true; sun.shadow.mapSize.setScalar(cinematic ? 4096 : 3072); sun.shadow.bias = -.0005; sun.shadow.normalBias = .06; Object.assign(sun.shadow.camera, { near: 1, far: 190 });
   scene.add(hemi, sun, sun.target, rim, rim.target);
   const spots = [0, 1, 2].map(() => { const p = new THREE.PointLight('#fff', 0, 40, 1.4); scene.add(p); return p; });
   // sky dome
@@ -113,15 +114,18 @@ export function makeStage(canvas) {
   const aoB = pass('void main(){ float s=0.; for(int x=-2;x<2;x++) for(int y=-2;y<2;y++) s+=texture2D(a,v+(vec2(x,y)+.5)*d).r; gl_FragColor=vec4(vec3(s/16.),1.); }');
   const bright = pass('void main(){ vec3 x=texture2D(a,v).rgb; float m=max(x.r,max(x.g,x.b)); gl_FragColor=vec4(min(x,vec3(5.))*smoothstep(1.05,2.,m),1.); }');
   const blur = pass('void main(){ vec3 s=vec3(0.); float w=0.; for(int i=-6;i<=6;i++){ float g=exp(-float(i*i)/14.); s+=texture2D(a,v+d*float(i)).rgb*g; w+=g; } gl_FragColor=vec4(s/w,1.); }');
-  const fin = pass(`uniform float bloom,sat,con,flash,zoom,glitch,vig,alert,fade,whip; uniform vec3 tint,fcol;
+  const fin = pass(`uniform float bloom,sat,con,flash,zoom,glitch,vig,alert,fade,whip,grade; uniform vec3 tint,fcol;
     vec3 enc(vec3 x){ return mix(x*12.92,1.055*pow(max(x,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,x)); }
     vec3 col(vec2 u){ return texture2D(a,u).rgb*mix(.42,1.,texture2D(e,u).r)+(texture2D(b,u).rgb*.55+texture2D(c,u).rgb*.6)*bloom; }
     void main(){ vec2 u=v; if(glitch>0.){ float r=floor(v.y*34.); float h=fract(sin(r*91.7+glitch*77.)*4375.5); u.x+=(h-.5)*.14*glitch*step(.55,h); }
       vec3 x=vec3(0.); if(abs(whip)>.001||zoom>.001){ for(int i=0;i<18;i++){ float k=float(i)/17.-.5; vec2 w=u+vec2(k*whip,0.); w=mix(w,.5+(w-.5)*(1.-zoom*(k+.5)),step(.0001,zoom)); w=1.-abs(1.-abs(w)); x+=min(col(w),vec3(4.)); } x/=18.; } else x=col(u);
       if(glitch>0.){ x.r=col(u+vec2(.012*glitch,0.)).r; x.b=col(u-vec2(.012*glitch,0.)).b; }
       x*=tint; float l=dot(x,vec3(.2126,.7152,.0722)); x=max(mix(vec3(l),x,sat),0.); x=x*(1.+x*.12)/(1.+x*.42)*1.22; x=enc(clamp(x,0.,1.)); x=clamp((x-.5)*con+.5,0.,1.);
+      float tone=smoothstep(.12,.84,dot(x,vec3(.2126,.7152,.0722)));
+      vec3 split=mix(vec3(.86,1.,1.09),vec3(1.06,.99,.9),tone);
+      x=mix(x,clamp(x*split,0.,1.),grade);
       vec2 g=v-.5; float vv=dot(g*vec2(1.,.8),g); x*=1.-vig*vv*1.5; x=mix(x,vec3(.95,.04,.05),alert*smoothstep(.09,.34,vv)); x=mix(x,fcol,flash); x*=1.-fade; gl_FragColor=vec4(x,1.); }`,
-    { bloom: { value: .8 }, sat: { value: 1.2 }, con: { value: 1.06 }, flash: { value: 0 }, zoom: { value: 0 }, glitch: { value: 0 }, vig: { value: .4 }, alert: { value: 0 }, fade: { value: 0 }, whip: { value: 0 }, tint: { value: new THREE.Color('#fff') }, fcol: { value: new THREE.Color('#fff') } });
+    { grade: { value: cinematic ? .62 : 0 }, bloom: { value: .8 }, sat: { value: 1.2 }, con: { value: 1.06 }, flash: { value: 0 }, zoom: { value: 0 }, glitch: { value: 0 }, vig: { value: .4 }, alert: { value: 0 }, fade: { value: 0 }, whip: { value: 0 }, tint: { value: new THREE.Color('#fff') }, fcol: { value: new THREE.Color('#fff') } });
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), fin); quad.frustumCulled = false; const ps = new THREE.Scene(); ps.add(quad); const pc = new THREE.Camera();
   const run = (m, to, t, x = 0, y = 0) => { quad.material = m; const u = m.uniforms;[u.a.value, u.b.value, u.c.value, u.e.value] = [t[0], t[1] || null, t[2] || null, t[3] || null]; u.d.value.set(x, y); R.setRenderTarget(to); R.render(ps, pc); };
   function render() {

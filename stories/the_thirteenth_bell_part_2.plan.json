@@ -657,31 +657,58 @@
     },
     {
       "say": "This time I ran straight to the tournament.",
-      "place": "arena",
+      "place": "castle",
       "mood": "sunset",
       "actors": [
         {
           "id": "keeper",
           "at": [
-            -2,
-            -4
+            -2.9,
+            -0.5
           ],
           "action": "run",
-          "face_to": 14,
+          "face_to": 168,
           "to": [
-            0,
-            2
+            -0.45,
+            -11.5
           ]
         }
       ],
       "camera": {
-        "shot": "player",
-        "move": "static",
-        "angle": -10
+        "pos": [
+          -3.6,
+          5.2,
+          14.6
+        ],
+        "pos_to": [
+          -2.15,
+          5.45,
+          5
+        ],
+        "look": [
+          0.7,
+          4.3,
+          -10
+        ],
+        "look_to": [
+          0.7,
+          4.45,
+          -19
+        ],
+        "fov": 49
       },
       "transition": "cut",
-      "crowd": "idle",
-      "fx": []
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "sign",
+          "at": [
+            4.2,
+            -13.8
+          ],
+          "text": "TOURNAMENT|ENTRANCE"
+        }
+      ]
     },
     {
       "say": "I pulled my brother back before the floor split.",
@@ -815,36 +842,42 @@
     },
     {
       "say": "It would keep resetting us until somebody stopped it.",
-      "place": "throne",
-      "mood": "purple",
-      "actors": [
-        {
-          "id": "keeper",
-          "at": [
-            0,
-            1
-          ],
-          "action": "think",
-          "face_to": "camera"
-        }
-      ],
+      "place": "castle",
+      "mood": "night",
+      "actors": [],
       "camera": {
-        "shot": "low",
-        "move": "push",
-        "angle": -10
+        "pos": [
+          10.2,
+          21.5,
+          -19.5
+        ],
+        "pos_to": [
+          11.2,
+          21.7,
+          -23.3
+        ],
+        "look": [
+          12.2,
+          22.25,
+          -40.7
+        ],
+        "look_to": [
+          13.05,
+          22.1,
+          -40.3
+        ],
+        "fov": 38
       },
       "transition": "cut",
       "crowd": "off",
       "fx": [
         {
-          "type": "bell",
+          "type": "midnight_clock",
           "at": [
-            0.6,
-            -2.5
+            13.5,
+            -38.55
           ],
-          "y": 7.6,
-          "strike": 0.4,
-          "ring": true
+          "y": 21.6
         }
       ],
       "sound": {
@@ -869,9 +902,17 @@
         }
       ],
       "camera": {
-        "shot": "medium",
-        "move": "orbit",
-        "angle": 12
+        "pos": [
+          0.16,
+          4.95,
+          10.7
+        ],
+        "look": [
+          0,
+          4.5,
+          -0.9
+        ],
+        "fov": 49
       },
       "transition": "cut",
       "crowd": "off",
@@ -887,13 +928,12 @@
           "ring": false
         },
         {
-          "type": "crystals",
+          "type": "bell_stone",
           "at": [
-            0.9,
-            -1
+            0.6,
+            -2.26
           ],
-          "size": 0.75,
-          "color": "#53dfff"
+          "y": 4.7
         }
       ]
     },
@@ -950,17 +990,38 @@
         {
           "id": "keeper",
           "at": [
-            0,
-            1
+            -1.7,
+            0
           ],
           "action": "sad",
           "face_to": "camera"
+        },
+        {
+          "id": "brother",
+          "at": [
+            1.74,
+            0
+          ],
+          "action": "hold",
+          "expression": "scared",
+          "face_to": -28,
+          "item": [
+            "candle"
+          ]
         }
       ],
       "camera": {
-        "shot": "close",
-        "move": "push",
-        "angle": 8
+        "pos": [
+          0.26,
+          5,
+          13.7
+        ],
+        "look": [
+          0.15,
+          4.75,
+          -0.65
+        ],
+        "fov": 53
       },
       "transition": "cut",
       "crowd": "off",
@@ -976,13 +1037,12 @@
           "ring": false
         },
         {
-          "type": "crystals",
+          "type": "bell_stone",
           "at": [
-            0.9,
-            -1
+            0.6,
+            -2.26
           ],
-          "size": 0.75,
-          "color": "#53dfff"
+          "y": 4.7
         }
       ]
     },
@@ -994,32 +1054,36 @@
         {
           "id": "keeper",
           "at": [
-            -1.9,
-            1
+            -1.09,
+            0.25
           ],
-          "action": "attack",
-          "face_to": "camera"
+          "action": "hold",
+          "face_to": 180,
+          "then": "break_stone",
+          "then_at": "@broke",
+          "profile": true
         },
         {
           "id": "brother",
           "at": [
-            1.9,
-            1
+            2.28,
+            0.43
           ],
-          "action": "block",
-          "face_to": "camera"
+          "action": "brace_clapper",
+          "face_to": -138,
+          "profile": true
         }
       ],
       "camera": {
         "pos": [
-          0.12,
-          4.9,
-          12.8
+          0.13,
+          5.15,
+          12.4
         ],
         "look": [
           0,
-          4.6,
-          -0.4
+          4.58,
+          -0.9
         ],
         "fov": 52
       },
@@ -1037,24 +1101,22 @@
           "ring": false
         },
         {
-          "type": "crystals",
+          "type": "bell_stone",
           "at": [
-            0.9,
-            -1
+            0.6,
+            -2.26
           ],
-          "size": 0.75,
-          "color": "#53dfff",
-          "dur": "@broke"
+          "y": 4.7,
+          "break_at": "@broke"
         },
         {
-          "type": "shockwave",
+          "type": "clapper_brace",
           "at": [
-            0.9,
-            -1
+            0.6,
+            -2.5
           ],
-          "size": 3,
-          "t": "@broke",
-          "color": "#77edff"
+          "y": 5.45,
+          "held_by": "brother"
         }
       ],
       "sound": {
@@ -1112,14 +1174,6 @@
           "y": 7.6,
           "strike": 0.4,
           "ring": false
-        },
-        {
-          "type": "midnight_clock",
-          "at": [
-            0,
-            -2.3
-          ],
-          "t": "@clock"
         }
       ]
     },

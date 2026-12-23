@@ -1,1 +1,1 @@
-Read [AGENTS.md](AGENTS.md) and [the Thirteenth Bell production standard](THIRTEENTH_BELL_STANDARD.md). A script alone starts the complete local production workflow.
+Read [AGENTS.md](AGENTS.md) and [the Thirteenth Bell production standard](THIRTEENTH_BELL_STANDARD.md). Start from a script, complete the review passes, and show the labelled frame sheet. Render locally after the user approves it.
