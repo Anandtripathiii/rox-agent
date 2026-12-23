@@ -1,0 +1,16 @@
+QUALITY REPORT - A Town of Forgotten Lights - Director's Cut
+[OK] Size 1080x1920: 1080x1920
+[OK] Picture and sound same length: 46.4 s
+[OK] Loudness -16 to -13 LUFS: -14.0
+[OK] No clipping (peak below -0.5): -3.1 dB
+[OK] Shot length median 1.2-2.6 s: 2.10 s, 19 shots
+[OK] Longest shot under 5 s: 4.5 s
+[OK] Speech 2.6-4.7 words/s: 2.96
+[OK] No pause over 1.6 s: 0.94 s
+[OK] Few places, revisited (max 8): bedroom, memoryHill, memorySquare, memoryTower
+[OK] A character is readable in shot 1: head = 24% of the height
+[OK] Subject in frame in every shot: yes
+[OK] Nothing blocks the camera: yes
+[OK] No accidental black frames: yes
+
+Numbers never replace looking. Open contact_sheet.jpg and hook_strip.jpg, then watch final.mp4 once with sound and once without.

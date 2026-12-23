@@ -15,3 +15,5 @@ Open this repository in **Codex**, **Claude Code**, or **Google Antigravity** an
 The final video is saved at `output/<story>/final.mp4`. That folder also contains the quality report, posting notes with applicable credits, and separate audio tracks for editing.
 
 Start with the [production workflow](PRODUCTION_WORKFLOW.md) for script, hook, picture, and sound. Use the [video guide](TOWN_VIDEO_AGENT_GUIDE.md) for commands and troubleshooting. For music, narration, sound effects, and usage rights, read [Audio Direction](AUDIO_DIRECTION.md). [Clip Style](CLIP_STYLE.md) explains the reference-inspired editing workflow and caption options.
+
+See the [Forgotten Lights sample and editing tracks](output/forgotten_lights_directors_cut/README.md).
