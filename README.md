@@ -19,3 +19,5 @@ Start with the [production workflow](PRODUCTION_WORKFLOW.md) for script, hook, p
 See the [Forgotten Lights sample and editing tracks](output/forgotten_lights_directors_cut/README.md).
 
 See [Forgotten Lights, Part 1](output/forgotten_lights_part_1/README.md) for the rewritten episode, voice comparison, and editable source.
+
+The [Part 1 suspense cut](output/forgotten_lights_part_1_suspense/README.md) includes the revised ending, Part 2 card, and voice comparison.
