@@ -1,6 +1,6 @@
 # Town Video Agent
 
-Turn the user's script into a finished 9:16 blocky 3D story video. A script is enough to start. Choose routine production details yourself, including the narrator, score, timing, shots, lighting, and effects. Preserve the user's spoken wording unless they request a rewrite. Ask only when access, approval, or an essential creative decision actually blocks progress.
+Turn the user's script or premise into a finished 9:16 blocky 3D story video. Follow [Production Workflow](PRODUCTION_WORKFLOW.md) in order: script and hook, picture, sound, then export review. Choose routine production details yourself, including the narrator, score, timing, shots, lighting, and effects. Preserve the user's spoken wording unless they request a rewrite. Ask only when access, approval, or an essential creative decision actually blocks progress.
 
 ## Start here
 
@@ -20,7 +20,7 @@ Turn the user's script into a finished 9:16 blocky 3D story video. A script is e
 | `reference-videos/`, `voice-references/` | Study the pacing, narration, framing, and mix. Use original or licensed assets in the actual video. |
 | `output/the_smallest_egg/`, `output/audio_design_demo/` | Verified sample and soundtrack demo |
 
-## From script to export
+## Commands from script to export
 
 1. Save the script as a new `stories/<name>.txt` with a descriptive name. Follow any user settings. Use the included `the_smallest_egg.plan.json` as a format example. Read [Clip Style](CLIP_STYLE.md) for the reference breakdown and apply its question, clue, and payoff workflow.
 2. Run `python studio.py plan stories/<name>.txt`. Choose a stock narrator that fits the story. Keep the same voice for a recurring character, and choose different voices when the role or series calls for it. Set `# voice:` in the script before generating the final narration.
@@ -30,3 +30,7 @@ Turn the user's script into a finished 9:16 blocky 3D story video. A script is e
 6. Return `output/<name>/final.mp4`, the report and posting notes, and the separate voice, music, effects and ambience WAVs for editing. Preserve any generated credits. Publishing or uploading a video requires a separate user request.
 
 Use reference videos to learn techniques while creating original stories, visuals and audio choices. For custom audio, follow the permission process in [Audio Direction](AUDIO_DIRECTION.md). For ideas without a script, use `python studio.py ideas`. For troubleshooting, use chapter 17 of the video guide and retry the affected step.
+
+## Repository owner’s Git workflow
+
+For authorized changes to this project, verify and commit each coherent change, then push that commit to the existing private `origin` before starting another change. Verify the remote received it. Keep the scope to this repository and the current task. Respect any later request to keep an edit local. Check the destination is the private rox-agent repo before pushing.

@@ -4,7 +4,7 @@ Turn a script into a vertical 3D story video with narration, captions, music, an
 
 ## Start with your script
 
-Open this repository in **Codex**, **Claude Code**, or **Google Antigravity** and send your script. The repository has the workflow and production defaults. Since the repository is private, the account or integration opening the link needs GitHub access. The AI also needs a workspace that can run commands and save video files. On first use it may need permission to install the local dependencies and models.
+Open this repository in **Codex**, **Claude Code**, or **Google Antigravity** and send your script or story idea. The repository has the workflow and production defaults. Since the repository is private, the account or integration opening the link needs GitHub access. The AI also needs a workspace that can run commands and save video files. On first use it may need permission to install the local dependencies and models.
 
 | AI | Start file |
 |---|---|
@@ -14,4 +14,4 @@ Open this repository in **Codex**, **Claude Code**, or **Google Antigravity** an
 
 The final video is saved at `output/<story>/final.mp4`. That folder also contains the quality report, posting notes with applicable credits, and separate audio tracks for editing.
 
-For the full workflow and troubleshooting, read the [video guide](TOWN_VIDEO_AGENT_GUIDE.md). For music, narration, sound effects, and usage rights, read [Audio Direction](AUDIO_DIRECTION.md). [Clip Style](CLIP_STYLE.md) explains the reference-inspired editing workflow and caption options.
+Start with the [production workflow](PRODUCTION_WORKFLOW.md) for script, hook, picture, and sound. Use the [video guide](TOWN_VIDEO_AGENT_GUIDE.md) for commands and troubleshooting. For music, narration, sound effects, and usage rights, read [Audio Direction](AUDIO_DIRECTION.md). [Clip Style](CLIP_STYLE.md) explains the reference-inspired editing workflow and caption options.
