@@ -19,6 +19,28 @@ def check(plan, cat):
         for f in s.get('fx') or []: one(f.get('type'), cat['fx'], 'effect')
         one((s.get('camera') or {}).get('shot'), 'wide player full medium close low top drone insert hero'.split(), 'camera shot'); one((s.get('camera') or {}).get('move'), 'push pull orbit glide crane rise crash dive static'.split(), 'camera move'); one(s.get('transition'), 'cut whip zoom flash glitch black'.split(), 'transition'); one(s.get('crowd'), 'idle cheer laugh scared shock angry bow run off'.split(), 'crowd')
     return e
+def mark_caption_phrases(words):
+    """Mark phrase starts within a shot without crossing spoken lines or pauses."""
+    start = 0
+    for end, word in enumerate(words, start=1):
+        following = words[end] if end < len(words) else None
+        boundary = (
+            following is None
+            or word.get('line') != following.get('line')
+            or following['s'] - word['e'] > .25
+            or re.search(r'[,;:.!?…]["”’]*$', word['w'])
+        )
+        if boundary:
+            length = end - start
+            groups = (length + 3) // 4
+            width, remainder = divmod(length, groups)
+            for group in range(groups):
+                size = width + (group < remainder)
+                for offset, member in enumerate(words[start:start + size]):
+                    member['phrase_size'] = size
+                    member['phrase_offset'] = offset
+                start += size
+
 def resolve(plan, words, cat):
     err = check(plan, cat); i, out = 0, []
     for n, s in enumerate(plan['shots']):
@@ -39,6 +61,8 @@ def resolve(plan, words, cat):
                 return round(max(0, q['s'] - t0 + float(m[2] or 0)), 3)
             return {x: sec(y) for x, y in v.items()} if isinstance(v, dict) else [sec(y) for y in v] if isinstance(v, list) else v
         shots.append({**sec({x: y for x, y in s.items() if x not in ('say', 'why', 'highlight')}), 'start': round(t0, 4), 'end': round(end, 4), 'text': s['say']})
+        if plan.get('caption', {}).get('mode') == 'phrase':
+            mark_caption_phrases(ws)
         for h in s.get('highlight', []):
             for x in ws:
                 if norm(x['w']) == norm(h): x['hi'] = True

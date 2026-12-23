@@ -2,8 +2,38 @@
 import { W, H, TAU, back, clamp, easeOut, lerp, rng, smooth } from './core.js';
 const rr = (g, x, y, w, h, c) => { g.beginPath(); g.moveTo(x + c, y); g.lineTo(x + w - c, y); g.lineTo(x + w, y + c); g.lineTo(x + w, y + h - c); g.lineTo(x + w - c, y + h); g.lineTo(x + c, y + h); g.lineTo(x, y + h - c); g.lineTo(x, y + c); g.closePath(); };
 const clean = (w) => w.replace(/[“”"()\[\]]/g, '').replace(/[.,;:!?…]+$/g, '').replace(/^[-–—]+|[-–—]+$/g, '');
+function drawPhraseCaption(g, words, index, t, st) {
+  const start = index - words[index].phrase_offset;
+  const phrase = words.slice(start, start + words[index].phrase_size);
+  const text = phrase.map(({w}) => st.upper ? w.toUpperCase() : w.toLowerCase());
+  let size = Math.min(st.size, 72);
+  g.save();
+  g.font = `700 ${size}px Fredoka`;
+  size *= Math.min(1, 810 / g.measureText(text.join(' ')).width);
+  g.font = `700 ${size}px Fredoka`;
+  g.textAlign = 'left';
+  g.textBaseline = 'middle';
+  g.lineJoin = 'round';
+  g.lineWidth = size * .20;
+  g.strokeStyle = '#0c0a10';
+  const y = H * st.y;
+  const space = g.measureText(' ').width;
+  let x = (W - g.measureText(text.join(' ')).width) / 2;
+  for (const [i, token] of text.entries()) {
+    g.strokeText(token, x, y);
+    g.fillStyle = phrase[i].hi && t >= phrase[i].s - .03 ? st.highlight : '#ffffff';
+    g.fillText(token, x, y);
+    x += g.measureText(token).width + space;
+  }
+  g.restore();
+}
+
 export function drawCaption(g, words, t, st) {
   const i = words.findIndex((w, k) => t >= w.s - .03 && t < (k + 1 < words.length ? Math.min(words[k + 1].s - .03, w.e + .35) : w.e + .35)); if (i < 0) return;
+  if (st.mode === 'phrase' && words[i].phrase_size) {
+    drawPhraseCaption(g, words, i, t, st);
+    return;
+  }
   const w = words[i], s = clean(w.w); if (!s) return; const a = t - (w.s - .03), k = .72 + .28 * back(clamp(a / .1)), txt = st.upper ? s.toUpperCase() : s.toLowerCase();
   let z = st.size; g.save(); g.font = `700 ${z}px Fredoka`; const m = g.measureText(txt).width; if (m > 900) z *= 900 / m; g.font = `700 ${z}px Fredoka`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.translate(W / 2, st.y * H); g.scale(k, k); g.lineJoin = 'round';
   g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowOffsetY = 7; g.shadowBlur = 8; g.strokeStyle = '#0c0a10'; g.lineWidth = z * .24; g.strokeText(txt, 0, 0); g.shadowColor = 'transparent'; g.fillStyle = w.hi ? st.highlight : '#ffffff'; g.fillText(txt, 0, 0); g.restore();

@@ -14,4 +14,4 @@ Open this repository in **Codex**, **Claude Code**, or **Google Antigravity** an
 
 The final video is saved at `output/<story>/final.mp4`. That folder also contains the quality report, posting notes with applicable credits, and separate audio tracks for editing.
 
-For the full workflow and troubleshooting, read the [video guide](TOWN_VIDEO_AGENT_GUIDE.md). For music, narration, sound effects, and usage rights, read [Audio Direction](AUDIO_DIRECTION.md).
+For the full workflow and troubleshooting, read the [video guide](TOWN_VIDEO_AGENT_GUIDE.md). For music, narration, sound effects, and usage rights, read [Audio Direction](AUDIO_DIRECTION.md). [Clip Style](CLIP_STYLE.md) explains the reference-inspired editing workflow and caption options.

@@ -22,7 +22,7 @@ Turn the user's script into a finished 9:16 blocky 3D story video. A script is e
 
 ## From script to export
 
-1. Save the script as a new `stories/<name>.txt` with a descriptive name. Follow any user settings. Use the included `the_smallest_egg.plan.json` as a format example.
+1. Save the script as a new `stories/<name>.txt` with a descriptive name. Follow any user settings. Use the included `the_smallest_egg.plan.json` as a format example. Read [Clip Style](CLIP_STYLE.md) for the reference breakdown and apply its question, clue, and payoff workflow.
 2. Run `python studio.py plan stories/<name>.txt`. Choose a stock narrator that fits the story. Keep the same voice for a recurring character, and choose different voices when the role or series calls for it. Set `# voice:` in the script before generating the final narration.
 3. Direct `stories/<name>.plan.json` shot by shot. Keep each `say` field aligned with the exact spoken script. Show the hook immediately, make each shot advance the story, time captions and cues to spoken words, and leave space for the reveal. Choose a score and effects that suit this script. Keep dialogue clear and vary cues by story beat.
 4. Run `python studio.py stills stories/<name>.txt`. Inspect `output/<name>/stills_sheet.jpg`, fix shots with poor framing or unclear action, and check again.
