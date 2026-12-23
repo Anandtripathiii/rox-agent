@@ -1,0 +1,2923 @@
+{
+ "title": "Forgotten Lights, Part 1 — The Empty Bowl",
+ "fps": 30,
+ "duration": 55.7667,
+ "cast": {
+  "child": {
+   "role": "hero",
+   "skin": "#e8af86",
+   "hair": [
+    "messy",
+    "#24273a"
+   ],
+   "outfit": "robe",
+   "color": "#435982",
+   "accent": "#c7ab83",
+   "pants": "#34354b",
+   "brooch": "#98836d"
+  },
+  "dad": {
+   "role": "father",
+   "skin": "#d9a17b",
+   "hair": [
+    "short",
+    "#302736"
+   ],
+   "color": "#a64e3b"
+  },
+  "keeper": {
+   "role": "grandpa",
+   "outfit": "robe",
+   "color": "#3a3d52",
+   "accent": "#a38650",
+   "brooch": "#a59168",
+   "hair": [
+    "short",
+    "#b3a8a9"
+   ]
+  },
+  "parent": {
+   "role": "mother",
+   "color": "#52776e"
+  },
+  "kid": {
+   "role": "girl",
+   "color": "#a36d8f"
+  },
+  "mara": {
+   "role": "girl",
+   "voice": "girl"
+  },
+  "stranger": {
+   "role": "villain",
+   "voice": "dark",
+   "face": "glow",
+   "color": "#171529",
+   "skin": "#29233b",
+   "accent": "#555a7f",
+   "pants": "#171529"
+  }
+ },
+ "caption": {
+  "size": 70,
+  "y": 0.67,
+  "highlight": "#ffd37a",
+  "upper": false,
+  "mode": "phrase"
+ },
+ "music": "auto",
+ "shots": [
+  {
+   "place": "memoryDinner",
+   "mood": "evening",
+   "camera": {
+    "pos": [
+     0.3,
+     3.7,
+     8.8
+    ],
+    "look": [
+     0,
+     2.4,
+     -0.2
+    ],
+    "fov": 49,
+    "pos_to": [
+     0.2,
+     3.5,
+     7.9
+    ]
+   },
+   "lantern_key": 2.4,
+   "crowd": "off",
+   "air": "none",
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -1.05,
+      0.1
+     ],
+     "scale": 0.81,
+     "action": "hold",
+     "face_to": 20,
+     "item": [
+      "memoryLantern",
+      "lit"
+     ],
+     "expression": "sad"
+    },
+    {
+     "id": "dad",
+     "at": [
+      1.3,
+      -0.82
+     ],
+     "action": "idle",
+     "face_to": -20,
+     "expression": "smile"
+    }
+   ],
+   "sound": {
+    "name": "transition-air",
+    "t": 0.02,
+    "volume": 0.13
+   },
+   "start": 0.0,
+   "end": 3.2667,
+   "text": "In this town, when your lantern goes out, everyone forgets you."
+  },
+  {
+   "place": "memoryDinner",
+   "mood": "evening",
+   "camera": {
+    "pos": [
+     -1.2,
+     3.5,
+     5.9
+    ],
+    "look": [
+     -1,
+     2.9,
+     0.3
+    ],
+    "fov": 45
+   },
+   "lantern_key": 0,
+   "crowd": "off",
+   "air": "none",
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -1.05,
+      0.1
+     ],
+     "scale": 0.81,
+     "action": "hold",
+     "face_to": 20,
+     "item": [
+      "memoryLantern",
+      "lit"
+     ],
+     "expression": "shock",
+     "item_at": 0.421,
+     "item_after": [
+      "memoryLantern",
+      "dark"
+     ]
+    },
+    {
+     "id": "dad",
+     "at": [
+      1.3,
+      -0.82
+     ],
+     "action": "idle",
+     "face_to": -20,
+     "expression": "neutral"
+    }
+   ],
+   "sound": {
+    "name": "caption-tick",
+    "t": 0.421,
+    "volume": 0.3
+   },
+   "start": 3.2667,
+   "end": 4.4667,
+   "text": "Mine went out at dinner."
+  },
+  {
+   "place": "memoryDinner",
+   "mood": "evening",
+   "camera": {
+    "pos": [
+     2,
+     4,
+     7.5
+    ],
+    "look": [
+     0.35,
+     3,
+     0.0
+    ],
+    "fov": 49,
+    "pos_to": [
+     1.9,
+     3.9,
+     7.2
+    ]
+   },
+   "lantern_key": 0,
+   "crowd": "off",
+   "air": "none",
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -1.05,
+      0.1
+     ],
+     "scale": 0.81,
+     "action": "hold",
+     "face_to": 20,
+     "item": [
+      "memoryLantern",
+      "dark"
+     ],
+     "expression": "sad"
+    },
+    {
+     "id": "dad",
+     "at": [
+      1.3,
+      -0.82
+     ],
+     "action": "talk",
+     "face_to": -20,
+     "expression": "neutral"
+    }
+   ],
+   "start": 4.4667,
+   "end": 6.9,
+   "text": "Dad looked right at me and asked who let me in."
+  },
+  {
+   "place": "memorySquare",
+   "mood": "night",
+   "camera": {
+    "pos": [
+     3.65,
+     5.5,
+     10.5
+    ],
+    "look": [
+     0,
+     2.85,
+     0
+    ],
+    "fov": 51,
+    "pos_to": [
+     2.95,
+     5.7,
+     9.2
+    ],
+    "look_to": [
+     0,
+     3.25,
+     -0.7
+    ]
+   },
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      0,
+      1
+     ],
+     "action": "run",
+     "expression": "determined",
+     "scale": 0.81,
+     "item": [
+      "memoryLantern",
+      "dark"
+     ],
+     "to": [
+      0,
+      -0.95
+     ],
+     "move_to": 0.217,
+     "face_to": 175
+    }
+   ],
+   "crowd": "off",
+   "air": "none",
+   "memory": {
+    "lamps": true
+   },
+   "start": 6.9,
+   "end": 8.2667,
+   "text": "I ran to the lamplighter."
+  },
+  {
+   "place": "memorySquare",
+   "mood": "evening",
+   "camera": {
+    "pos": [
+     1.75,
+     4.2,
+     7.4
+    ],
+    "look": [
+     0.77,
+     3,
+     -0.28
+    ],
+    "fov": 44,
+    "pos_to": [
+     1.6,
+     4.16,
+     7.0
+    ]
+   },
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -1.58,
+      0.4
+     ],
+     "action": "hold",
+     "expression": "neutral",
+     "scale": 0.81,
+     "item": [
+      "memoryLantern",
+      "lit"
+     ],
+     "face_to": 33
+    },
+    {
+     "id": "keeper",
+     "at": [
+      1.35,
+      -0.75
+     ],
+     "action": "hold",
+     "expression": "determined",
+     "face_to": -30,
+     "item": [
+      "book"
+     ]
+    }
+   ],
+   "crowd": "off",
+   "air": "none",
+   "lantern_key": 4.3,
+   "start": 8.2667,
+   "end": 10.2333,
+   "text": "He keeps a list of everyone's names."
+  },
+  {
+   "place": "memorySquare",
+   "mood": "evening",
+   "camera": {
+    "pos": [
+     0.3,
+     4.5,
+     10.8
+    ],
+    "look": [
+     0,
+     3.35,
+     -0.5
+    ],
+    "fov": 50,
+    "pos_to": [
+     -0.6,
+     4.15,
+     9.4
+    ]
+   },
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -1.58,
+      0.4
+     ],
+     "action": "hold",
+     "expression": "neutral",
+     "scale": 0.81,
+     "item": [
+      "memoryLantern",
+      "lit"
+     ],
+     "face_to": 33
+    },
+    {
+     "id": "keeper",
+     "at": [
+      1.35,
+      -0.75
+     ],
+     "action": "point",
+     "expression": "determined",
+     "face_to": -30,
+     "then": "idle",
+     "then_at": 1.326
+    }
+   ],
+   "crowd": "off",
+   "air": "none",
+   "lantern_key": 4.3,
+   "start": 10.2333,
+   "end": 12.1,
+   "text": "He pulled my lantern out of the ashes."
+  },
+  {
+   "place": "memorySquare",
+   "mood": "evening",
+   "camera": {
+    "pos": [
+     0.3,
+     4.5,
+     10.8
+    ],
+    "look": [
+     0,
+     3.35,
+     -0.5
+    ],
+    "fov": 50,
+    "pos_to": [
+     -0.6,
+     4.15,
+     9.4
+    ]
+   },
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -1.58,
+      0.4
+     ],
+     "action": "hold",
+     "expression": "neutral",
+     "scale": 0.81,
+     "item": [
+      "memoryLantern",
+      "lit"
+     ],
+     "face_to": 33
+    },
+    {
+     "id": "keeper",
+     "at": [
+      1.35,
+      -0.75
+     ],
+     "action": "point",
+     "expression": "determined",
+     "face_to": -30,
+     "then": "idle",
+     "then_at": 1.236
+    }
+   ],
+   "crowd": "off",
+   "air": "none",
+   "lantern_key": 4.3,
+   "sound": {
+    "name": "caption-tick",
+    "t": 1.236,
+    "volume": 0.32
+   },
+   "start": 12.1,
+   "end": 14.9333,
+   "text": "It whispered one word. Ari. My name."
+  },
+  {
+   "place": "memoryHarbor",
+   "mood": "storm",
+   "camera": {
+    "pos": [
+     4,
+     11,
+     20
+    ],
+    "look": [
+     0,
+     1.1,
+     -7
+    ],
+    "fov": 45,
+    "pos_to": [
+     2.5,
+     9.5,
+     17
+    ]
+   },
+   "actors": [],
+   "crowd": "off",
+   "air": "none",
+   "hud": {
+    "title": "Before the town",
+    "lines": [
+     "The old harbor"
+    ],
+    "color": "cyan",
+    "t": 1.492
+   },
+   "sound": {
+    "name": "rumble",
+    "t": 1.892,
+    "volume": 0.19
+   },
+   "start": 14.9333,
+   "end": 17.3,
+   "text": "This town was built after the old harbor sank."
+  },
+  {
+   "place": "memorySquare",
+   "mood": "evening",
+   "camera": {
+    "pos": [
+     0.3,
+     4.5,
+     10.8
+    ],
+    "look": [
+     0,
+     3.35,
+     -0.5
+    ],
+    "fov": 50,
+    "pos_to": [
+     -0.6,
+     4.15,
+     9.4
+    ]
+   },
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -1.58,
+      0.4
+     ],
+     "action": "hold",
+     "expression": "neutral",
+     "scale": 0.81,
+     "item": [
+      "memoryLantern",
+      "lit"
+     ],
+     "face_to": 33
+    },
+    {
+     "id": "keeper",
+     "at": [
+      1.35,
+      -0.75
+     ],
+     "action": "point",
+     "expression": "determined",
+     "face_to": -30,
+     "then": "idle",
+     "then_at": 2.285
+    }
+   ],
+   "crowd": "off",
+   "air": "none",
+   "lantern_key": 4.3,
+   "hud": {
+    "title": "The first lanterns",
+    "lines": [
+     "One name per child"
+    ],
+    "color": "gold",
+    "t": 2.285
+   },
+   "start": 17.3,
+   "end": 20.9667,
+   "text": "The survivors wrote every rescued child's name inside a lantern."
+  },
+  {
+   "place": "memorySquare",
+   "mood": "night",
+   "camera": {
+    "pos": [
+     1.6,
+     3.72,
+     5.5
+    ],
+    "look": [
+     0.05,
+     3.19,
+     0.45
+    ],
+    "fov": 42,
+    "pos_to": [
+     1.34,
+     3.73,
+     4.8
+    ]
+   },
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -0.42,
+      0
+     ],
+     "action": "hold",
+     "expression": "shock",
+     "scale": 0.81,
+     "item": [
+      "memoryLantern",
+      "lit"
+     ],
+     "face_to": 13
+    }
+   ],
+   "crowd": "off",
+   "air": "none",
+   "lantern_key": 7.2,
+   "hud": {
+    "title": "Names inside",
+    "lines": [
+     "Ari",
+     "Mara"
+    ],
+    "color": "gold",
+    "t": 0.28
+   },
+   "sound": {
+    "name": "reveal-sparkle",
+    "t": 1.726,
+    "volume": 0.23
+   },
+   "start": 20.9667,
+   "end": 24.0667,
+   "text": "Two names were inside. Ari and Mara. My sister."
+  },
+  {
+   "place": "memoryDinner",
+   "mood": "evening",
+   "camera": {
+    "pos": [
+     0,
+     5,
+     9.0
+    ],
+    "look": [
+     0.15,
+     3.16,
+     0.78
+    ],
+    "fov": 46,
+    "pos_to": [
+     0.1,
+     4.8,
+     8.35
+    ]
+   },
+   "lantern_key": 1.1,
+   "crowd": "off",
+   "air": "none",
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -1.05,
+      0.1
+     ],
+     "scale": 0.81,
+     "action": "hold",
+     "face_to": 20,
+     "item": [
+      "memoryLantern",
+      "dark"
+     ],
+     "expression": "sad"
+    },
+    {
+     "id": "dad",
+     "at": [
+      1.3,
+      -0.82
+     ],
+     "action": "idle",
+     "face_to": -20,
+     "expression": "sad"
+    }
+   ],
+   "memory": {
+    "bowl": true
+   },
+   "sound": {
+    "name": "caption-tick",
+    "t": 0.944,
+    "volume": 0.23
+   },
+   "start": 24.0667,
+   "end": 25.5,
+   "text": "Dad always set her a bowl."
+  },
+  {
+   "place": "memoryDinner",
+   "mood": "evening",
+   "camera": {
+    "pos": [
+     1.37,
+     4.48,
+     6.98
+    ],
+    "look": [
+     0.7,
+     3.22,
+     -0.24
+    ],
+    "fov": 44,
+    "pos_to": [
+     1.31,
+     4.4,
+     6.57
+    ]
+   },
+   "lantern_key": 1.1,
+   "crowd": "off",
+   "air": "none",
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -1.05,
+      0.1
+     ],
+     "scale": 0.81,
+     "action": "hold",
+     "face_to": 20,
+     "item": [
+      "memoryLantern",
+      "dark"
+     ],
+     "expression": "sad"
+    },
+    {
+     "id": "dad",
+     "at": [
+      1.3,
+      -0.82
+     ],
+     "action": "idle",
+     "face_to": -20,
+     "expression": "sad"
+    }
+   ],
+   "memory": {
+    "bowl": true
+   },
+   "start": 25.5,
+   "end": 27.0,
+   "text": "Even after he forgot her."
+  },
+  {
+   "place": "memorySquare",
+   "mood": "evening",
+   "camera": {
+    "pos": [
+     0.3,
+     4.5,
+     10.8
+    ],
+    "look": [
+     0,
+     3.35,
+     -0.5
+    ],
+    "fov": 50,
+    "pos_to": [
+     -0.6,
+     4.15,
+     9.4
+    ]
+   },
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -1.58,
+      0.4
+     ],
+     "action": "hold",
+     "expression": "neutral",
+     "scale": 0.81,
+     "item": [
+      "memoryLantern",
+      "lit"
+     ],
+     "face_to": 33
+    },
+    {
+     "id": "keeper",
+     "at": [
+      1.35,
+      -0.75
+     ],
+     "action": "point",
+     "expression": "determined",
+     "face_to": -30,
+     "then": "idle",
+     "then_at": 1.82
+    }
+   ],
+   "crowd": "off",
+   "air": "none",
+   "lantern_key": 4.3,
+   "start": 27.0,
+   "end": 29.6667,
+   "text": "The lamplighter said I could free just one memory."
+  },
+  {
+   "place": "memorySquare",
+   "mood": "night",
+   "camera": {
+    "pos": [
+     0.45,
+     4.25,
+     10.26
+    ],
+    "look": [
+     0.13,
+     3.41,
+     0.8
+    ],
+    "fov": 44,
+    "pos_to": [
+     0.42,
+     4.2,
+     9.7
+    ]
+   },
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -1.35,
+      1.8
+     ],
+     "action": "hold",
+     "expression": "smile",
+     "scale": 0.81,
+     "item": [
+      "memoryLantern",
+      "open"
+     ],
+     "face_to": 33
+    },
+    {
+     "id": "dad",
+     "at": [
+      1.5,
+      0.05
+     ],
+     "action": "idle",
+     "expression": "neutral",
+     "face_to": 6,
+     "then_expression": "smile"
+    }
+   ],
+   "crowd": "off",
+   "air": "none",
+   "memory": {
+    "lamps": false,
+    "flight": -1
+   },
+   "lantern_key": 2.9,
+   "start": 29.6667,
+   "end": 32.1667,
+   "text": "Dad still looked at me like I was a stranger."
+  },
+  {
+   "place": "memorySquare",
+   "mood": "night",
+   "camera": {
+    "pos": [
+     0.63,
+     4.55,
+     10.27
+    ],
+    "look": [
+     0.18,
+     3.15,
+     1.08
+    ],
+    "fov": 47,
+    "pos_to": [
+     0.05,
+     4.2,
+     9.45
+    ]
+   },
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -1.35,
+      1.8
+     ],
+     "action": "hold",
+     "expression": "shock",
+     "scale": 0.81,
+     "item": [
+      "memoryLantern",
+      "open"
+     ],
+     "face_to": 28
+    },
+    {
+     "id": "dad",
+     "at": [
+      1.5,
+      0.05
+     ],
+     "action": "reach",
+     "expression": "shock",
+     "face_to": -24
+    }
+   ],
+   "crowd": "off",
+   "air": "none",
+   "memory": {
+    "lamps": false,
+    "flight": 1.926
+   },
+   "lantern_key": 2.2,
+   "sound": {
+    "name": "transition-air",
+    "t": 1.926,
+    "volume": 0.19
+   },
+   "start": 32.1667,
+   "end": 35.0333,
+   "text": "So I gave him mine. A tiny light flew into his hand."
+  },
+  {
+   "place": "memorySquare",
+   "mood": "night",
+   "camera": {
+    "pos": [
+     0.45,
+     4.25,
+     10.26
+    ],
+    "look": [
+     0.13,
+     3.41,
+     0.8
+    ],
+    "fov": 44,
+    "pos_to": [
+     0.42,
+     4.2,
+     9.7
+    ]
+   },
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -1.35,
+      1.8
+     ],
+     "action": "hold",
+     "expression": "smile",
+     "scale": 0.81,
+     "item": [
+      "memoryLantern",
+      "open"
+     ],
+     "face_to": 33
+    },
+    {
+     "id": "dad",
+     "at": [
+      1.5,
+      0.05
+     ],
+     "action": "idle",
+     "expression": "shock",
+     "face_to": 83,
+     "turn_at": 0.194,
+     "turn_to": -32,
+     "then": "talk",
+     "then_at": 0.914,
+     "then_expression": "smile"
+    }
+   ],
+   "crowd": "off",
+   "air": "none",
+   "memory": {
+    "lamps": false,
+    "flight": -1
+   },
+   "lantern_key": 2.9,
+   "sound": {
+    "name": "caption-tick",
+    "t": 0.914,
+    "volume": 0.31
+   },
+   "start": 35.0333,
+   "end": 36.7,
+   "text": "He turned and called out, Ari!"
+  },
+  {
+   "place": "memoryTower",
+   "mood": "night",
+   "camera": {
+    "pos": [
+     3.65,
+     5.5,
+     10.5
+    ],
+    "look": [
+     0,
+     2.85,
+     0
+    ],
+    "fov": 51,
+    "pos_to": [
+     2.95,
+     5.7,
+     9.2
+    ],
+    "look_to": [
+     0,
+     3.25,
+     -0.7
+    ]
+   },
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      0,
+      1
+     ],
+     "action": "walk",
+     "expression": "determined",
+     "scale": 0.81,
+     "item": [
+      "memoryLantern",
+      "lit"
+     ],
+     "to": [
+      0,
+      -0.95
+     ],
+     "move_to": 1.725,
+     "face_to": 175
+    },
+    {
+     "id": "dad",
+     "at": [
+      1.2,
+      3.4
+     ],
+     "to": [
+      0.6,
+      -1.6
+     ],
+     "action": "run",
+     "expression": "determined"
+    }
+   ],
+   "crowd": "off",
+   "air": "none",
+   "start": 36.7,
+   "end": 39.0333,
+   "text": "Then he grabbed my hand and ran up the tower."
+  },
+  {
+   "place": "memoryTower",
+   "mood": "night",
+   "air": "none",
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -1.3,
+      -0.4
+     ],
+     "scale": 0.81,
+     "action": "idle",
+     "then": "raise",
+     "then_at": 1.079,
+     "then_expression": "determined",
+     "face_to": 8,
+     "item": null
+    },
+    {
+     "id": "dad",
+     "at": [
+      0.0,
+      -0.95
+     ],
+     "action": "hold",
+     "then": "raise",
+     "then_at": 1.079,
+     "expression": "determined",
+     "item": [
+      "memoryLantern",
+      "lit"
+     ],
+     "face_to": 9
+    }
+   ],
+   "camera": {
+    "pos": [
+     0.95,
+     2.45,
+     7.65
+    ],
+    "look": [
+     0.03,
+     3.8,
+     -0.85
+    ],
+    "fov": 45,
+    "pos_to": [
+     0.7,
+     2.68,
+     7.23
+    ],
+    "look_to": [
+     0.12,
+     4.4,
+     -0.86
+    ]
+   },
+   "lantern_key": 4.2,
+   "start": 39.0333,
+   "end": 42.1333,
+   "text": "He held the lantern high, like he always did for boats."
+  },
+  {
+   "place": "memoryHill",
+   "mood": "night",
+   "camera": {
+    "pos": [
+     0.45,
+     5.9,
+     12
+    ],
+    "look": [
+     0,
+     3.5,
+     -52
+    ],
+    "fov": 52,
+    "pos_to": [
+     0,
+     9.3,
+     9
+    ],
+    "look_to": [
+     0,
+     1.55,
+     -62
+    ]
+   },
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -0.05,
+      1
+     ],
+     "action": "hold",
+     "expression": "shock",
+     "scale": 0.81,
+     "item": [
+      "memoryLantern",
+      "lit"
+     ],
+     "face_to": 180
+    }
+   ],
+   "crowd": "off",
+   "air": "none",
+   "memory": {
+    "answer": 0.78
+   },
+   "sound": {
+    "name": "reveal-sparkle",
+    "t": 1.82,
+    "volume": 0.32
+   },
+   "tail": 1.75,
+   "lantern_key": 3.6,
+   "score_gain": 0.72,
+   "start": 42.1333,
+   "end": 44.5667,
+   "text": "Beyond the hill, thousands of lanterns answered."
+  },
+  {
+   "place": "memoryHill",
+   "mood": "night",
+   "camera": {
+    "pos": [
+     1.22,
+     3.61,
+     5.67
+    ],
+    "look": [
+     -0.02,
+     3.15,
+     0.07
+    ],
+    "fov": 42,
+    "pos_to": [
+     0.93,
+     3.53,
+     5.3
+    ]
+   },
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -0.44,
+      -0.5
+     ],
+     "action": "hold",
+     "expression": "scared",
+     "scale": 0.81,
+     "item": [
+      "memoryLantern",
+      "lit"
+     ],
+     "face_to": 11
+    }
+   ],
+   "crowd": "off",
+   "air": "none",
+   "lantern_key": 7.6,
+   "memory": {
+    "answer": -1.5
+   },
+   "sound": {
+    "name": "caption-tick",
+    "t": 0.878,
+    "volume": 0.2
+   },
+   "score_gain": 0.34,
+   "start": 44.5667,
+   "end": 47.2,
+   "text": "One whispered. Ari, don't turn around."
+  },
+  {
+   "place": "memoryHill",
+   "mood": "night",
+   "camera": {
+    "pos": [
+     0.45,
+     5.9,
+     12
+    ],
+    "look": [
+     0,
+     3.5,
+     -52
+    ],
+    "fov": 52,
+    "pos_to": [
+     0,
+     9.3,
+     9
+    ],
+    "look_to": [
+     0,
+     1.55,
+     -62
+    ]
+   },
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -0.05,
+      1
+     ],
+     "action": "hold",
+     "expression": "shock",
+     "scale": 0.81,
+     "item": [
+      "memoryLantern",
+      "lit"
+     ],
+     "face_to": 180
+    }
+   ],
+   "crowd": "off",
+   "air": "none",
+   "memory": {
+    "answer": -1.5
+   },
+   "tail": 1.75,
+   "lantern_key": 3.6,
+   "score_gain": 0.19,
+   "start": 47.2,
+   "end": 49.0,
+   "text": "The lanterns were still across the hill."
+  },
+  {
+   "place": "memoryHill",
+   "mood": "night",
+   "camera": {
+    "pos": [
+     0.3,
+     3.62,
+     8.0
+    ],
+    "pos_to": [
+     0.42,
+     3.62,
+     7.15
+    ],
+    "look": [
+     0,
+     3.18,
+     -0.58
+    ],
+    "fov": 47
+   },
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -0.82,
+      0.6
+     ],
+     "action": "hold",
+     "expression": "scared",
+     "scale": 0.81,
+     "face_to": 10,
+     "item": [
+      "memoryLantern",
+      "lit"
+     ],
+     "item_at": 0.527,
+     "item_after": [
+      "memoryLantern",
+      "dark"
+     ]
+    },
+    {
+     "id": "stranger",
+     "at": [
+      1.24,
+      -2.2
+     ],
+     "action": "idle",
+     "face_to": 10,
+     "expression": "glow",
+     "from": 0.527
+    }
+   ],
+   "crowd": "off",
+   "air": "none",
+   "lantern_key": 0,
+   "memory": {
+    "answer": -1.5
+   },
+   "sound": {
+    "name": "portal",
+    "t": 0.527,
+    "volume": 0.14
+   },
+   "score_gain": 0.07,
+   "start": 49.0,
+   "end": 51.3,
+   "text": "But something behind me already knew my name."
+  },
+  {
+   "place": "memoryHill",
+   "mood": "night",
+   "camera": {
+    "pos": [
+     0.85,
+     3.78,
+     6.25
+    ],
+    "pos_to": [
+     0.61,
+     3.74,
+     5.8
+    ],
+    "look": [
+     0.17,
+     3.26,
+     -0.4
+    ],
+    "fov": 43
+   },
+   "actors": [
+    {
+     "id": "child",
+     "at": [
+      -0.82,
+      0.6
+     ],
+     "action": "hold",
+     "expression": "scared",
+     "scale": 0.81,
+     "face_to": 10,
+     "item": [
+      "memoryLantern",
+      "dark"
+     ]
+    },
+    {
+     "id": "stranger",
+     "at": [
+      1.24,
+      -2.2
+     ],
+     "action": "idle",
+     "face_to": 10,
+     "expression": "glow"
+    }
+   ],
+   "crowd": "off",
+   "air": "none",
+   "lantern_key": 0,
+   "memory": {
+    "answer": -1.5
+   },
+   "sound": {
+    "name": "reveal-impact",
+    "t": 0.272,
+    "volume": 0.26
+   },
+   "score_gain": 0,
+   "start": 51.3,
+   "end": 52.4333,
+   "text": "Ari."
+  },
+  {
+   "black": true,
+   "start": 52.4333,
+   "end": 55.7667,
+   "end_card": {
+    "lines": [
+     "FOLLOW",
+     "FOR",
+     "PART 2"
+    ],
+    "question": "What was standing behind Ari?"
+   },
+   "end_voice": {
+    "speaker": "Mara",
+    "text": "Follow for part two. What was standing behind Ari?",
+    "start": 52.6433
+   }
+  }
+ ],
+ "words": [
+  {
+   "w": "In",
+   "s": 0.12,
+   "e": 0.28,
+   "line": 0,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "this",
+   "s": 0.28,
+   "e": 0.44,
+   "line": 0,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "town,",
+   "s": 0.44,
+   "e": 0.76,
+   "line": 0,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "when",
+   "s": 0.76,
+   "e": 0.92,
+   "line": 0,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "your",
+   "s": 0.92,
+   "e": 1.08,
+   "line": 0,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "lantern",
+   "s": 1.08,
+   "e": 1.48,
+   "line": 0,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "goes",
+   "s": 1.48,
+   "e": 1.72,
+   "line": 0,
+   "phrase_size": 2,
+   "phrase_offset": 0
+  },
+  {
+   "w": "out,",
+   "s": 1.72,
+   "e": 2.12,
+   "line": 0,
+   "phrase_size": 2,
+   "phrase_offset": 1
+  },
+  {
+   "w": "everyone",
+   "s": 2.12,
+   "e": 2.44,
+   "line": 0,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "forgets",
+   "s": 2.44,
+   "e": 2.84,
+   "line": 0,
+   "phrase_size": 3,
+   "phrase_offset": 1,
+   "hi": true
+  },
+  {
+   "w": "you.",
+   "s": 2.84,
+   "e": 3.159,
+   "line": 0,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "Mine",
+   "s": 3.319,
+   "e": 3.503,
+   "line": 1,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "went",
+   "s": 3.503,
+   "e": 3.688,
+   "line": 1,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "out",
+   "s": 3.688,
+   "e": 3.84,
+   "line": 1,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "at",
+   "s": 3.84,
+   "e": 3.959,
+   "line": 1,
+   "phrase_size": 2,
+   "phrase_offset": 0
+  },
+  {
+   "w": "dinner.",
+   "s": 3.959,
+   "e": 4.348,
+   "line": 1,
+   "phrase_size": 2,
+   "phrase_offset": 1,
+   "hi": true
+  },
+  {
+   "w": "Dad",
+   "s": 4.508,
+   "e": 4.828,
+   "line": 2,
+   "phrase_size": 4,
+   "phrase_offset": 0
+  },
+  {
+   "w": "looked",
+   "s": 4.828,
+   "e": 5.068,
+   "line": 2,
+   "phrase_size": 4,
+   "phrase_offset": 1
+  },
+  {
+   "w": "right",
+   "s": 5.068,
+   "e": 5.228,
+   "line": 2,
+   "phrase_size": 4,
+   "phrase_offset": 2
+  },
+  {
+   "w": "at",
+   "s": 5.228,
+   "e": 5.308,
+   "line": 2,
+   "phrase_size": 4,
+   "phrase_offset": 3
+  },
+  {
+   "w": "me",
+   "s": 5.308,
+   "e": 5.468,
+   "line": 2,
+   "phrase_size": 4,
+   "phrase_offset": 0
+  },
+  {
+   "w": "and",
+   "s": 5.468,
+   "e": 5.628,
+   "line": 2,
+   "phrase_size": 4,
+   "phrase_offset": 1
+  },
+  {
+   "w": "asked",
+   "s": 5.628,
+   "e": 5.911,
+   "line": 2,
+   "phrase_size": 4,
+   "phrase_offset": 2
+  },
+  {
+   "w": "who",
+   "s": 5.911,
+   "e": 6.108,
+   "line": 2,
+   "phrase_size": 4,
+   "phrase_offset": 3
+  },
+  {
+   "w": "let",
+   "s": 6.108,
+   "e": 6.268,
+   "line": 2,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "me",
+   "s": 6.268,
+   "e": 6.348,
+   "line": 2,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "in.",
+   "s": 6.348,
+   "e": 6.657,
+   "line": 2,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "I",
+   "s": 6.957,
+   "e": 7.117,
+   "line": 3,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "ran",
+   "s": 7.117,
+   "e": 7.277,
+   "line": 3,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "to",
+   "s": 7.277,
+   "e": 7.437,
+   "line": 3,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "the",
+   "s": 7.437,
+   "e": 7.517,
+   "line": 3,
+   "phrase_size": 2,
+   "phrase_offset": 0
+  },
+  {
+   "w": "lamplighter.",
+   "s": 7.517,
+   "e": 8.167,
+   "line": 3,
+   "phrase_size": 2,
+   "phrase_offset": 1
+  },
+  {
+   "w": "He",
+   "s": 8.327,
+   "e": 8.487,
+   "line": 4,
+   "phrase_size": 4,
+   "phrase_offset": 0
+  },
+  {
+   "w": "keeps",
+   "s": 8.487,
+   "e": 8.727,
+   "line": 4,
+   "phrase_size": 4,
+   "phrase_offset": 1
+  },
+  {
+   "w": "a",
+   "s": 8.727,
+   "e": 8.807,
+   "line": 4,
+   "phrase_size": 4,
+   "phrase_offset": 2
+  },
+  {
+   "w": "list",
+   "s": 8.807,
+   "e": 9.047,
+   "line": 4,
+   "phrase_size": 4,
+   "phrase_offset": 3
+  },
+  {
+   "w": "of",
+   "s": 9.047,
+   "e": 9.207,
+   "line": 4,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "everyone's",
+   "s": 9.207,
+   "e": 9.687,
+   "line": 4,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "names.",
+   "s": 9.687,
+   "e": 10.119,
+   "line": 4,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "He",
+   "s": 10.279,
+   "e": 10.439,
+   "line": 5,
+   "phrase_size": 4,
+   "phrase_offset": 0
+  },
+  {
+   "w": "pulled",
+   "s": 10.439,
+   "e": 10.679,
+   "line": 5,
+   "phrase_size": 4,
+   "phrase_offset": 1
+  },
+  {
+   "w": "my",
+   "s": 10.679,
+   "e": 10.839,
+   "line": 5,
+   "phrase_size": 4,
+   "phrase_offset": 2
+  },
+  {
+   "w": "lantern",
+   "s": 10.839,
+   "e": 11.239,
+   "line": 5,
+   "phrase_size": 4,
+   "phrase_offset": 3
+  },
+  {
+   "w": "out",
+   "s": 11.239,
+   "e": 11.319,
+   "line": 5,
+   "phrase_size": 4,
+   "phrase_offset": 0
+  },
+  {
+   "w": "of",
+   "s": 11.319,
+   "e": 11.479,
+   "line": 5,
+   "phrase_size": 4,
+   "phrase_offset": 1
+  },
+  {
+   "w": "the",
+   "s": 11.479,
+   "e": 11.559,
+   "line": 5,
+   "phrase_size": 4,
+   "phrase_offset": 2
+  },
+  {
+   "w": "ashes.",
+   "s": 11.559,
+   "e": 11.987,
+   "line": 5,
+   "phrase_size": 4,
+   "phrase_offset": 3
+  },
+  {
+   "w": "It",
+   "s": 12.147,
+   "e": 12.307,
+   "line": 6,
+   "phrase_size": 4,
+   "phrase_offset": 0
+  },
+  {
+   "w": "whispered",
+   "s": 12.307,
+   "e": 12.627,
+   "line": 6,
+   "phrase_size": 4,
+   "phrase_offset": 1
+  },
+  {
+   "w": "one",
+   "s": 12.627,
+   "e": 12.787,
+   "line": 6,
+   "phrase_size": 4,
+   "phrase_offset": 2
+  },
+  {
+   "w": "word.",
+   "s": 12.787,
+   "e": 13.176,
+   "line": 6,
+   "phrase_size": 4,
+   "phrase_offset": 3
+  },
+  {
+   "w": "Ari.",
+   "s": 13.336,
+   "e": 13.901,
+   "line": 7,
+   "phrase_size": 1,
+   "phrase_offset": 0,
+   "hi": true
+  },
+  {
+   "w": "My",
+   "s": 14.061,
+   "e": 14.301,
+   "line": 8,
+   "phrase_size": 2,
+   "phrase_offset": 0
+  },
+  {
+   "w": "name.",
+   "s": 14.301,
+   "e": 14.685,
+   "line": 8,
+   "phrase_size": 2,
+   "phrase_offset": 1
+  },
+  {
+   "w": "This",
+   "s": 14.985,
+   "e": 15.225,
+   "line": 9,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "town",
+   "s": 15.225,
+   "e": 15.465,
+   "line": 9,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "was",
+   "s": 15.465,
+   "e": 15.625,
+   "line": 9,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "built",
+   "s": 15.625,
+   "e": 15.865,
+   "line": 9,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "after",
+   "s": 15.865,
+   "e": 16.025,
+   "line": 9,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "the",
+   "s": 16.025,
+   "e": 16.185,
+   "line": 9,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "old",
+   "s": 16.185,
+   "e": 16.425,
+   "line": 9,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "harbor",
+   "s": 16.425,
+   "e": 16.825,
+   "line": 9,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "sank.",
+   "s": 16.825,
+   "e": 17.185,
+   "line": 9,
+   "phrase_size": 3,
+   "phrase_offset": 2,
+   "hi": true
+  },
+  {
+   "w": "The",
+   "s": 17.345,
+   "e": 17.505,
+   "line": 10,
+   "phrase_size": 4,
+   "phrase_offset": 0
+  },
+  {
+   "w": "survivors",
+   "s": 17.505,
+   "e": 17.985,
+   "line": 10,
+   "phrase_size": 4,
+   "phrase_offset": 1
+  },
+  {
+   "w": "wrote",
+   "s": 17.985,
+   "e": 18.305,
+   "line": 10,
+   "phrase_size": 4,
+   "phrase_offset": 2
+  },
+  {
+   "w": "every",
+   "s": 18.305,
+   "e": 18.545,
+   "line": 10,
+   "phrase_size": 4,
+   "phrase_offset": 3
+  },
+  {
+   "w": "rescued",
+   "s": 18.545,
+   "e": 19.105,
+   "line": 10,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "child's",
+   "s": 19.105,
+   "e": 19.585,
+   "line": 10,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "name",
+   "s": 19.585,
+   "e": 19.825,
+   "line": 10,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "inside",
+   "s": 19.825,
+   "e": 20.225,
+   "line": 10,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "a",
+   "s": 20.225,
+   "e": 20.385,
+   "line": 10,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "lantern.",
+   "s": 20.385,
+   "e": 20.847,
+   "line": 10,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "Two",
+   "s": 21.007,
+   "e": 21.247,
+   "line": 11,
+   "phrase_size": 4,
+   "phrase_offset": 0
+  },
+  {
+   "w": "names",
+   "s": 21.247,
+   "e": 21.487,
+   "line": 11,
+   "phrase_size": 4,
+   "phrase_offset": 1
+  },
+  {
+   "w": "were",
+   "s": 21.487,
+   "e": 21.647,
+   "line": 11,
+   "phrase_size": 4,
+   "phrase_offset": 2
+  },
+  {
+   "w": "inside.",
+   "s": 21.647,
+   "e": 22.133,
+   "line": 11,
+   "phrase_size": 4,
+   "phrase_offset": 3
+  },
+  {
+   "w": "Ari",
+   "s": 22.293,
+   "e": 22.493,
+   "line": 12,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "and",
+   "s": 22.493,
+   "e": 22.693,
+   "line": 12,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "Mara.",
+   "s": 22.693,
+   "e": 23.17,
+   "line": 12,
+   "phrase_size": 3,
+   "phrase_offset": 2,
+   "hi": true
+  },
+  {
+   "w": "My",
+   "s": 23.33,
+   "e": 23.57,
+   "line": 13,
+   "phrase_size": 2,
+   "phrase_offset": 0
+  },
+  {
+   "w": "sister.",
+   "s": 23.57,
+   "e": 23.971,
+   "line": 13,
+   "phrase_size": 2,
+   "phrase_offset": 1
+  },
+  {
+   "w": "Dad",
+   "s": 24.131,
+   "e": 24.451,
+   "line": 14,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "always",
+   "s": 24.451,
+   "e": 24.611,
+   "line": 14,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "set",
+   "s": 24.611,
+   "e": 24.771,
+   "line": 14,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "her",
+   "s": 24.771,
+   "e": 24.931,
+   "line": 14,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "a",
+   "s": 24.931,
+   "e": 25.011,
+   "line": 14,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "bowl.",
+   "s": 25.011,
+   "e": 25.382,
+   "line": 14,
+   "phrase_size": 3,
+   "phrase_offset": 2,
+   "hi": true
+  },
+  {
+   "w": "Even",
+   "s": 25.542,
+   "e": 25.862,
+   "line": 15,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "after",
+   "s": 25.862,
+   "e": 26.022,
+   "line": 15,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "he",
+   "s": 26.022,
+   "e": 26.182,
+   "line": 15,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "forgot",
+   "s": 26.182,
+   "e": 26.502,
+   "line": 15,
+   "phrase_size": 2,
+   "phrase_offset": 0,
+   "hi": true
+  },
+  {
+   "w": "her.",
+   "s": 26.502,
+   "e": 26.76,
+   "line": 15,
+   "phrase_size": 2,
+   "phrase_offset": 1
+  },
+  {
+   "w": "The",
+   "s": 27.06,
+   "e": 27.22,
+   "line": 16,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "lamplighter",
+   "s": 27.22,
+   "e": 27.86,
+   "line": 16,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "said",
+   "s": 27.86,
+   "e": 28.02,
+   "line": 16,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "I",
+   "s": 28.02,
+   "e": 28.1,
+   "line": 16,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "could",
+   "s": 28.1,
+   "e": 28.18,
+   "line": 16,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "free",
+   "s": 28.18,
+   "e": 28.58,
+   "line": 16,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "just",
+   "s": 28.58,
+   "e": 28.82,
+   "line": 16,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "one",
+   "s": 28.82,
+   "e": 28.98,
+   "line": 16,
+   "phrase_size": 3,
+   "phrase_offset": 1,
+   "hi": true
+  },
+  {
+   "w": "memory.",
+   "s": 28.98,
+   "e": 29.55,
+   "line": 16,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "Dad",
+   "s": 29.71,
+   "e": 30.11,
+   "line": 17,
+   "phrase_size": 4,
+   "phrase_offset": 0
+  },
+  {
+   "w": "still",
+   "s": 30.11,
+   "e": 30.27,
+   "line": 17,
+   "phrase_size": 4,
+   "phrase_offset": 1
+  },
+  {
+   "w": "looked",
+   "s": 30.27,
+   "e": 30.43,
+   "line": 17,
+   "phrase_size": 4,
+   "phrase_offset": 2
+  },
+  {
+   "w": "at",
+   "s": 30.43,
+   "e": 30.59,
+   "line": 17,
+   "phrase_size": 4,
+   "phrase_offset": 3
+  },
+  {
+   "w": "me",
+   "s": 30.59,
+   "e": 30.75,
+   "line": 17,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "like",
+   "s": 30.75,
+   "e": 30.91,
+   "line": 17,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "I",
+   "s": 30.91,
+   "e": 31.07,
+   "line": 17,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "was",
+   "s": 31.07,
+   "e": 31.15,
+   "line": 17,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "a",
+   "s": 31.15,
+   "e": 31.31,
+   "line": 17,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "stranger.",
+   "s": 31.31,
+   "e": 31.919,
+   "line": 17,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "So",
+   "s": 32.219,
+   "e": 32.379,
+   "line": 18,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "I",
+   "s": 32.379,
+   "e": 32.459,
+   "line": 18,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "gave",
+   "s": 32.459,
+   "e": 32.619,
+   "line": 18,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "him",
+   "s": 32.619,
+   "e": 32.779,
+   "line": 18,
+   "phrase_size": 2,
+   "phrase_offset": 0
+  },
+  {
+   "w": "mine.",
+   "s": 32.779,
+   "e": 33.213,
+   "line": 18,
+   "phrase_size": 2,
+   "phrase_offset": 1
+  },
+  {
+   "w": "A",
+   "s": 33.373,
+   "e": 33.533,
+   "line": 19,
+   "phrase_size": 4,
+   "phrase_offset": 0
+  },
+  {
+   "w": "tiny",
+   "s": 33.533,
+   "e": 33.773,
+   "line": 19,
+   "phrase_size": 4,
+   "phrase_offset": 1
+  },
+  {
+   "w": "light",
+   "s": 33.773,
+   "e": 34.093,
+   "line": 19,
+   "phrase_size": 4,
+   "phrase_offset": 2
+  },
+  {
+   "w": "flew",
+   "s": 34.093,
+   "e": 34.333,
+   "line": 19,
+   "phrase_size": 4,
+   "phrase_offset": 3
+  },
+  {
+   "w": "into",
+   "s": 34.333,
+   "e": 34.493,
+   "line": 19,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "his",
+   "s": 34.493,
+   "e": 34.573,
+   "line": 19,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "hand.",
+   "s": 34.573,
+   "e": 34.907,
+   "line": 19,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "He",
+   "s": 35.067,
+   "e": 35.227,
+   "line": 20,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "turned",
+   "s": 35.227,
+   "e": 35.467,
+   "line": 20,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "and",
+   "s": 35.467,
+   "e": 35.547,
+   "line": 20,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "called",
+   "s": 35.547,
+   "e": 35.707,
+   "line": 20,
+   "phrase_size": 2,
+   "phrase_offset": 0
+  },
+  {
+   "w": "out,",
+   "s": 35.707,
+   "e": 35.947,
+   "line": 20,
+   "phrase_size": 2,
+   "phrase_offset": 1
+  },
+  {
+   "w": "Ari!",
+   "s": 35.947,
+   "e": 36.445,
+   "line": 20,
+   "phrase_size": 1,
+   "phrase_offset": 0,
+   "hi": true
+  },
+  {
+   "w": "Then",
+   "s": 36.745,
+   "e": 36.985,
+   "line": 21,
+   "phrase_size": 4,
+   "phrase_offset": 0
+  },
+  {
+   "w": "he",
+   "s": 36.985,
+   "e": 37.065,
+   "line": 21,
+   "phrase_size": 4,
+   "phrase_offset": 1
+  },
+  {
+   "w": "grabbed",
+   "s": 37.065,
+   "e": 37.385,
+   "line": 21,
+   "phrase_size": 4,
+   "phrase_offset": 2
+  },
+  {
+   "w": "my",
+   "s": 37.385,
+   "e": 37.545,
+   "line": 21,
+   "phrase_size": 4,
+   "phrase_offset": 3
+  },
+  {
+   "w": "hand",
+   "s": 37.545,
+   "e": 37.785,
+   "line": 21,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "and",
+   "s": 37.785,
+   "e": 37.945,
+   "line": 21,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "ran",
+   "s": 37.945,
+   "e": 38.185,
+   "line": 21,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "up",
+   "s": 38.185,
+   "e": 38.345,
+   "line": 21,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "the",
+   "s": 38.345,
+   "e": 38.425,
+   "line": 21,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "tower.",
+   "s": 38.425,
+   "e": 38.912,
+   "line": 21,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "He",
+   "s": 39.072,
+   "e": 39.232,
+   "line": 22,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "held",
+   "s": 39.232,
+   "e": 39.392,
+   "line": 22,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "the",
+   "s": 39.392,
+   "e": 39.552,
+   "line": 22,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "lantern",
+   "s": 39.552,
+   "e": 40.112,
+   "line": 22,
+   "phrase_size": 2,
+   "phrase_offset": 0
+  },
+  {
+   "w": "high,",
+   "s": 40.112,
+   "e": 40.432,
+   "line": 22,
+   "phrase_size": 2,
+   "phrase_offset": 1
+  },
+  {
+   "w": "like",
+   "s": 40.432,
+   "e": 40.592,
+   "line": 22,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "he",
+   "s": 40.592,
+   "e": 40.832,
+   "line": 22,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "always",
+   "s": 40.832,
+   "e": 41.072,
+   "line": 22,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "did",
+   "s": 41.072,
+   "e": 41.232,
+   "line": 22,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "for",
+   "s": 41.232,
+   "e": 41.472,
+   "line": 22,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "boats.",
+   "s": 41.472,
+   "e": 41.893,
+   "line": 22,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "Beyond",
+   "s": 42.193,
+   "e": 42.513,
+   "line": 23,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "the",
+   "s": 42.513,
+   "e": 42.593,
+   "line": 23,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "hill,",
+   "s": 42.593,
+   "e": 42.913,
+   "line": 23,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "thousands",
+   "s": 42.913,
+   "e": 43.233,
+   "line": 23,
+   "phrase_size": 4,
+   "phrase_offset": 0
+  },
+  {
+   "w": "of",
+   "s": 43.233,
+   "e": 43.393,
+   "line": 23,
+   "phrase_size": 4,
+   "phrase_offset": 1
+  },
+  {
+   "w": "lanterns",
+   "s": 43.393,
+   "e": 43.953,
+   "line": 23,
+   "phrase_size": 4,
+   "phrase_offset": 2
+  },
+  {
+   "w": "answered.",
+   "s": 43.953,
+   "e": 44.44,
+   "line": 23,
+   "phrase_size": 4,
+   "phrase_offset": 3,
+   "hi": true
+  },
+  {
+   "w": "One",
+   "s": 44.6,
+   "e": 44.84,
+   "line": 24,
+   "phrase_size": 2,
+   "phrase_offset": 0
+  },
+  {
+   "w": "whispered.",
+   "s": 44.84,
+   "e": 45.285,
+   "line": 24,
+   "phrase_size": 2,
+   "phrase_offset": 1
+  },
+  {
+   "w": "Ari,",
+   "s": 45.445,
+   "e": 46.085,
+   "line": 25,
+   "phrase_size": 1,
+   "phrase_offset": 0
+  },
+  {
+   "w": "don't",
+   "s": 46.085,
+   "e": 46.325,
+   "line": 25,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "turn",
+   "s": 46.325,
+   "e": 46.565,
+   "line": 25,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "around.",
+   "s": 46.565,
+   "e": 46.954,
+   "line": 25,
+   "phrase_size": 3,
+   "phrase_offset": 2,
+   "hi": true
+  },
+  {
+   "w": "The",
+   "s": 47.254,
+   "e": 47.414,
+   "line": 26,
+   "phrase_size": 4,
+   "phrase_offset": 0
+  },
+  {
+   "w": "lanterns",
+   "s": 47.414,
+   "e": 47.814,
+   "line": 26,
+   "phrase_size": 4,
+   "phrase_offset": 1
+  },
+  {
+   "w": "were",
+   "s": 47.814,
+   "e": 47.974,
+   "line": 26,
+   "phrase_size": 4,
+   "phrase_offset": 2
+  },
+  {
+   "w": "still",
+   "s": 47.974,
+   "e": 48.134,
+   "line": 26,
+   "phrase_size": 4,
+   "phrase_offset": 3
+  },
+  {
+   "w": "across",
+   "s": 48.134,
+   "e": 48.454,
+   "line": 26,
+   "phrase_size": 3,
+   "phrase_offset": 0
+  },
+  {
+   "w": "the",
+   "s": 48.454,
+   "e": 48.534,
+   "line": 26,
+   "phrase_size": 3,
+   "phrase_offset": 1
+  },
+  {
+   "w": "hill.",
+   "s": 48.534,
+   "e": 48.887,
+   "line": 26,
+   "phrase_size": 3,
+   "phrase_offset": 2
+  },
+  {
+   "w": "But",
+   "s": 49.047,
+   "e": 49.287,
+   "line": 27,
+   "phrase_size": 4,
+   "phrase_offset": 0
+  },
+  {
+   "w": "something",
+   "s": 49.287,
+   "e": 49.527,
+   "line": 27,
+   "phrase_size": 4,
+   "phrase_offset": 1
+  },
+  {
+   "w": "behind",
+   "s": 49.527,
+   "e": 49.927,
+   "line": 27,
+   "phrase_size": 4,
+   "phrase_offset": 2,
+   "hi": true
+  },
+  {
+   "w": "me",
+   "s": 49.927,
+   "e": 50.087,
+   "line": 27,
+   "phrase_size": 4,
+   "phrase_offset": 3
+  },
+  {
+   "w": "already",
+   "s": 50.087,
+   "e": 50.487,
+   "line": 27,
+   "phrase_size": 4,
+   "phrase_offset": 0
+  },
+  {
+   "w": "knew",
+   "s": 50.487,
+   "e": 50.727,
+   "line": 27,
+   "phrase_size": 4,
+   "phrase_offset": 1
+  },
+  {
+   "w": "my",
+   "s": 50.727,
+   "e": 50.807,
+   "line": 27,
+   "phrase_size": 4,
+   "phrase_offset": 2
+  },
+  {
+   "w": "name.",
+   "s": 50.807,
+   "e": 51.192,
+   "line": 27,
+   "phrase_size": 4,
+   "phrase_offset": 3
+  },
+  {
+   "w": "Ari.",
+   "s": 51.352,
+   "e": 52.074,
+   "line": 28,
+   "phrase_size": 1,
+   "phrase_offset": 0,
+   "hi": true
+  }
+ ]
+}
