@@ -4,7 +4,7 @@ import { ACTION_NAMES, FACE_NAMES, ITEM_NAMES, ROLES, makePerson, posePerson } f
 import { CREATURES, makeCreature, poseCreature } from './creatures.js';
 import { MOODS, MOOD_NAMES, PLACE_NAMES, allBuilt, getPlace } from './places.js';
 import { FX, FX_NAMES, makeAir, makeFx } from './fx.js';
-import { drawCaption, drawEnd, drawHud, drawSticker } from './overlay.js';
+import { drawCaption, drawEnd, drawSticker } from './overlay.js';
 window.CATALOG = { roles: Object.keys(ROLES), creatures: Object.keys(CREATURES), places: PLACE_NAMES, moods: MOOD_NAMES, actions: ACTION_NAMES, faces: FACE_NAMES, items: ITEM_NAMES, fx: FX_NAMES };
 const out = document.getElementById('out'), g2 = out.getContext('2d', { alpha: false }), gl = document.createElement('canvas'); let S, P, air, actors, shots; const ray = new THREE.Raycaster();
 const SLOT = { center: [0, 0], left: [-3.2, 0], right: [3.2, 0], farleft: [-6.5, -1], farright: [6.5, -1], front: [0, 4.5], back: [0, -7], backleft: [-5, -6], backright: [5, -6], far: [0, -14], sky: [0, -22] };
@@ -65,7 +65,7 @@ function shoot(Q, t) {
 }
 window.renderAt = (t) => {
   const Q = pose(t); if (Q.black) { g2.fillStyle = '#000'; g2.fillRect(0, 0, W, H); drawEnd(g2, Q.end_card || {}, t - Q.start); return; }
-  shoot(Q, t); S.render(); g2.drawImage(gl, 0, 0); const a = t - Q.start, d = Q.end - Q.start; for (const s of [].concat(Q.sticker || [])) drawSticker(g2, s, a - (s.t || 0), s.dur || Math.min(1.4, d - (s.t || 0))); for (const h of [].concat(Q.hud || [])) drawHud(g2, h, a - (h.t || 0), h.dur || d - (h.t || 0)); drawCaption(g2, P.words, t, P.caption);
+  shoot(Q, t); S.render(); g2.drawImage(gl, 0, 0); const a = t - Q.start, d = Q.end - Q.start; for (const s of [].concat(Q.sticker || [])) drawSticker(g2, s, a - (s.t || 0), s.dur || Math.min(1.4, d - (s.t || 0))); drawCaption(g2, P.words, t, P.caption);
 };
 window.grab = (q = .95) => out.toDataURL('image/jpeg', q).slice(23);
 // audit: where is each shot's subject on screen, and is anything in front of it?

@@ -191,24 +191,42 @@ export function makeCrowd(spots, style = 'town', seed = 1) {
   const r = rng(seed), n = spots.length, root = group(null), cols = STY[style] || STY.town, skins = style === 'undead' ? ['#e8e2d2'] : ['#f0bd94', '#e2ad86', '#8a5534', '#c98d62', '#f6d0b0', '#6b3f26'], hairs = ['#3b2618', '#17131a', '#a8471f', '#e9e6e0', '#d9a83a', '#6b3a1f'];
   const white = once('white', () => new THREE.MeshStandardMaterial({ roughness: .75 })), inst = (g, m = white) => { const o = new THREE.InstancedMesh(g, m, n); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; root.add(o); return o; };
   const parts = { torso: inst(box(2, 2, 1, .1)), trim: inst(box(.56, 2.02, 1.04, .03)), head: inst(box(1.5, 1.42, 1.4, .2)), hair: inst(box(1.62, .62, 1.58, .16)), back: inst(box(1.6, .9, .4, .1)), aL: inst(box(.96, 1.2, .98, .1)), aR: inst(box(.96, 1.2, .98, .1)), hL: inst(box(.9, .86, .92, .1)), hR: inst(box(.9, .86, .92, .1)), lL: inst(box(.97, 2, .98, .08)), lR: inst(box(.97, 2, .98, .08)) };
-  const fm = new THREE.MeshStandardMaterial({ map: face('smile'), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), fc = inst(once('facegeo', () => new THREE.PlaneGeometry(1.36, 1.275)), fm); fc.castShadow = false;
+  const expressions = ['smile', 'neutral', 'happy', 'laugh', 'scared', 'shock', 'closed', 'evil', 'yell'];
+  const faces = Object.fromEntries(expressions.map(expression => {
+    const material = new THREE.MeshStandardMaterial({
+      map: face(expression), transparent: true, depthWrite: false,
+      polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2
+    });
+    const batch = inst(once('facegeo', () => new THREE.PlaneGeometry(1.36, 1.275)), material);
+    batch.castShadow = false;
+    return [expression, batch];
+  }));
   const who = spots.map((p) => ({ p, s: r() * 40, k: .92 + r() * .16, st: r() })), C = new THREE.Color(); const pick = (a) => a[Math.floor(r() * a.length)];
   who.forEach((_, i) => { const c = pick(cols), sk = pick(skins), h = style === 'undead' ? sk : pick(hairs); const set = (m, v) => m.setColorAt(i, C.set(v)); set(parts.torso, c); set(parts.aL, c); set(parts.aR, c); set(parts.trim, style === 'academy' ? '#efe6d0' : shadeHex(c, 1.25)); set(parts.head, sk); set(parts.hL, sk); set(parts.hR, sk); set(parts.hair, h); set(parts.back, h); const pc = style === 'undead' ? sk : pick(['#3b4055', '#4f4438', '#2b2f42', '#6b4a30']); set(parts.lL, pc); set(parts.lR, pc); });
   const M = new THREE.Matrix4(), B = new THREE.Matrix4(), T = new THREE.Matrix4(), E = new THREE.Euler(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), S1 = new THREE.Vector3();
   const loc = (x, y, z, rx = 0, rz = 0, py = 0, sc = 1) => { T.makeRotationFromEuler(E.set(rx, 0, rz)); T.setPosition(x, y, z); if (py) T.multiply(M.makeTranslation(0, py, 0)); return T; };
   function pose(state, t, look) {
-    fm.map = face({ cheer: 'happy', laugh: 'laugh', scared: 'scared', shock: 'shock', idle: style === 'undead' ? 'evil' : 'smile', bow: 'closed', angry: 'yell', run: 'scared' }[state] || 'neutral');
+    const counts = Object.fromEntries(expressions.map(expression => [expression, 0]));
+    const base = {cheer:'happy', laugh:'laugh', scared:'scared', shock:'shock', bow:'closed',
+      angry:'yell', run:'scared', idle:style==='undead'?'evil':'smile'}[state] || 'neutral';
     who.forEach((w, i) => {
       const [x, y, z, yaw] = w.p, s = w.s, b = Math.sin(t * (state === 'cheer' ? 9 : state === 'laugh' ? 14 : 2.2) * w.k + s); let up = 0, aL = 3 * b, aR = -3 * b, lean = 0, out = 4, yw = yaw;
       if (state === 'cheer') { up = Math.max(0, b) * .55; aL = 160 + 14 * b; aR = w.st > .4 ? 160 - 14 * b : 20; out = 12; } if (state === 'laugh') { lean = -6 + 7 * b; aL = 34; aR = w.st > .5 ? 95 : 34; }
       if (state === 'scared') { aL = aR = 70 + 3 * Math.sin(t * 28 + s); lean = -10; } if (state === 'shock') { aL = aR = w.st > .5 ? 130 : 30; out = 24; lean = -8; } if (state === 'angry') { aR = 150 + 20 * b; lean = 6; } if (state === 'bow') { lean = 34; aL = aR = 20; } if (state === 'run') { aL = 60 * Math.sin(t * 13 + s); aR = -aL; lean = 12; up = Math.abs(Math.sin(t * 13 + s)) * .3; yw += 180; }
       if (look && state !== 'run') yw = Math.atan2(look[0] - x, look[1] - z) / D;
+      yw += 6 * Math.sin(t * 1.1 + s);
       B.compose(V.set(x, y + up, z), Q.setFromEuler(E.set(0, yw * D, 0)), S1.setScalar(w.k)); const L = lean * D, cl = Math.cos(L), sl = Math.sin(L), put = (m, q) => m.setMatrixAt(i, M.multiplyMatrices(B, q).clone());
       const at = (px, py, pz) => [px, 2 + py * cl - pz * sl, py * sl + pz * cl], tr = (m, px, py, pz, rx = L, rz = 0, down = 0) => { const q = at(px, py, pz); const A = new THREE.Matrix4().makeRotationFromEuler(E.set(rx, 0, rz)); A.setPosition(...q); if (down) A.multiply(new THREE.Matrix4().makeTranslation(0, down, 0)); put(m, A); };
-      tr(parts.torso, 0, 1, 0); tr(parts.trim, 0, 1, 0); tr(parts.head, 0, 2.75, 0); tr(parts.hair, 0, 3.28, -.04); tr(parts.back, 0, 2.95, -.62); tr(fc, 0, 2.73, .712);
+      tr(parts.torso, 0, 1, 0); tr(parts.trim, 0, 1, 0); tr(parts.head, 0, 2.75, 0); tr(parts.hair, 0, 3.28, -.04); tr(parts.back, 0, 2.95, -.62);
+      const blink = (t + s) % 3.2 < .10;
+      const expression = blink ? 'closed' : state === 'shock' && w.st < .42 ? 'scared'
+        : state === 'idle' && w.st < .36 ? 'neutral' : base;
+      const headFront = at(0, 2.73, .712);
+      faces[expression].setMatrixAt(counts[expression]++, M.multiplyMatrices(B, loc(...headFront,L)));
       for (const [k, q, ang] of [['L', -1, aL], ['R', 1, aR]]) { tr(parts['a' + k], q * 1.5, 1.75, 0, L - ang * D, q * out * D, -.3); tr(parts['h' + k], q * 1.5, 1.75, 0, L - ang * D, q * out * D, -1.3); }
       const lg = state === 'run' ? 50 * Math.sin(t * 13 + s) : 0; for (const [k, q] of [['L', -1], ['R', 1]]) { const A = new THREE.Matrix4().makeRotationX(q * lg * D); A.setPosition(q * .5, 2, 0); A.multiply(new THREE.Matrix4().makeTranslation(0, -1, 0)); put(parts['l' + k], A); }
     });
+    for (const expression of expressions) faces[expression].count = counts[expression];
     root.traverse((o) => { if (o.isInstancedMesh) o.instanceMatrix.needsUpdate = true; });
   }
   return { root, pose, n };

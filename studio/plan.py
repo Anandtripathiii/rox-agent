@@ -53,14 +53,14 @@ def resolve(plan, words, cat):
     if err: sys.exit('plan.json has problems:\n - ' + '\n - '.join(err[:14]))
     fr = lambda t: round(t * FPS) / FPS; shots, t0 = [], 0.0
     for k, (s, a, b) in enumerate(out):
-        end = fr(words[b]['s'] - .05) if b < len(words) else fr(words[-1]['e'] + .35); end = max(end, t0 + 4 / FPS); ws = words[a:b]
+        end = fr(words[b]['s']) if b < len(words) else fr(words[-1]['e'] + .35); end = max(end, t0 + 4 / FPS); ws = words[a:b]
         def sec(v):
             if isinstance(v, str) and v.startswith('@'):
                 m = re.match(r'@([^+\-]+)([+\-][\d.]+)?$', v); q = next((x for x in ws if norm(x['w']) == norm(m[1])), None) or next((x for x in ws if norm(m[1]) in norm(x['w'])), None) if m else None
                 if q is None: err.append(f'shot {k + 1}: the word in "{v}" is not spoken in this shot'); return 0
                 return round(max(0, q['s'] - t0 + float(m[2] or 0)), 3)
             return {x: sec(y) for x, y in v.items()} if isinstance(v, dict) else [sec(y) for y in v] if isinstance(v, list) else v
-        shots.append({**sec({x: y for x, y in s.items() if x not in ('say', 'why', 'highlight')}), 'start': round(t0, 4), 'end': round(end, 4), 'text': s['say']})
+        shots.append({**sec({x: y for x, y in s.items() if x not in ('say', 'why', 'highlight', 'hud', 'box')}), 'start': round(t0, 4), 'end': round(end, 4), 'text': s['say']})
         if plan.get('caption', {}).get('mode') == 'phrase':
             mark_caption_phrases(ws)
         for h in s.get('highlight', []):

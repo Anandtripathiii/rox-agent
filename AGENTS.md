@@ -1,6 +1,8 @@
 # Town Video Agent
 
-Turn the user's script or premise into a finished 9:16 blocky 3D story video. Follow [Production Workflow](PRODUCTION_WORKFLOW.md) in order: script and hook, picture, sound, then export review. Choose routine production details yourself, including the narrator, score, timing, shots, lighting, and effects. Preserve the user's spoken wording unless they request a rewrite. Ask only when access, approval, or an essential creative decision actually blocks progress.
+Turn the user's script or premise into a finished 9:16 blocky 3D story video. Follow [Production Workflow](PRODUCTION_WORKFLOW.md) in order: script and hook, narration, picture, sound, then export review. Choose routine production details yourself, including the narrator, score, timing, shots, lighting, and effects. Preserve the user's spoken wording unless they request a rewrite. Ask only when access, approval, or an essential creative decision actually blocks progress.
+
+The [Thirteenth Bell production standard](THIRTEENTH_BELL_STANDARD.md) applies to every script-only build. A script alone is enough to proceed through the full local export. Read the standard before directing the shots.
 
 ## Start here
 

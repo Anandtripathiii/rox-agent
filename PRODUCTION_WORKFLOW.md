@@ -11,6 +11,8 @@ Read [Clip Style](CLIP_STYLE.md) and chapters 7.1–7.7 of [the video guide](TOW
 - Make the first image understandable on mute. Make the first spoken line work on its own. Use the first three seconds to establish a strange rule, an exception, or a clear consequence. Earn the ending by resolving the story's main question.
 - Save the final script once, then build the shot plan from those exact words. If a hook changed, tell the user what changed when you deliver the video.
 
+Record and align the final narration before staging. Use [the Bell standard](THIRTEENTH_BELL_STANDARD.md) for the first image, cuts, crowd staging, and all four quality passes.
+
 ## 2. Direct the picture
 
 Review the relevant clips in `reference-videos/` and the framing and caption observations in [Clip Style](CLIP_STYLE.md). Choose two or three techniques that suit this story, such as a clue close-up, a reaction before the reveal, or short phrase captions. Adapt those techniques using original sets, characters, props, and images.

@@ -1,0 +1,744 @@
+[
+  {
+    "say": "In this town, everyone levels up in their sleep.",
+    "set": "town_square",
+    "mood": "day",
+    "camera": "push_in",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "sad",
+        "action": "walk"
+      }
+    ],
+    "fx": [
+      "dust"
+    ],
+    "transition": "cut",
+    "cue_word": "town"
+  },
+  {
+    "say": "Except me. My badge still said one.",
+    "set": "town_square",
+    "mood": "day",
+    "camera": "close",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "sad",
+        "action": "reach"
+      }
+    ],
+    "fx": [
+      "glow"
+    ],
+    "transition": "cut",
+    "box": {
+      "title": "Badge",
+      "value": "Level 1"
+    }
+  },
+  {
+    "say": "My brother woke up at level five hundred.",
+    "set": "town_square",
+    "mood": "day",
+    "camera": "low_angle",
+    "characters": [
+      {
+        "id": "brother",
+        "face": "smug",
+        "action": "idle"
+      }
+    ],
+    "fx": [
+      "sparkle"
+    ],
+    "transition": "cut",
+    "sfx": "sparkle",
+    "cue_word": "hundred",
+    "box": {
+      "title": "Rank",
+      "value": "Level 500"
+    }
+  },
+  {
+    "say": "He let the whole square laugh before looking at me.",
+    "set": "town_square",
+    "mood": "day",
+    "camera": "orbit",
+    "characters": [
+      {
+        "id": "brother",
+        "face": "happy",
+        "action": "laugh",
+        "at": [
+          -0.62,
+          0
+        ],
+        "yaw": 12
+      },
+      {
+        "id": "hero",
+        "face": "neutral",
+        "action": "idle",
+        "at": [
+          1.32,
+          0.42
+        ],
+        "yaw": -21,
+        "scale": 0.92
+      }
+    ],
+    "fx": [
+      "dust"
+    ],
+    "transition": "cut"
+  },
+  {
+    "say": "Then the castle bell rang thirteen times.",
+    "set": "castle_gate",
+    "mood": "day",
+    "camera": "wide",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "shocked",
+        "action": "recoil"
+      }
+    ],
+    "fx": [
+      "impact"
+    ],
+    "transition": "impact",
+    "sfx": "boom",
+    "cue_word": "thirteen",
+    "box": {
+      "title": "Warning",
+      "value": "Gate closing"
+    }
+  },
+  {
+    "say": "The teachers ran. My brother grabbed my sleeve.",
+    "set": "castle_gate",
+    "mood": "day",
+    "camera": "track",
+    "characters": [
+      {
+        "id": "brother",
+        "face": "shocked",
+        "action": "idle",
+        "at": [
+          -0.62,
+          0
+        ],
+        "yaw": 12
+      },
+      {
+        "id": "hero",
+        "face": "neutral",
+        "action": "idle",
+        "at": [
+          1.32,
+          0.42
+        ],
+        "yaw": -21,
+        "scale": 0.92
+      }
+    ],
+    "fx": [
+      "dust"
+    ],
+    "transition": "cut",
+    "sfx": "whoosh"
+  },
+  {
+    "say": "From under the gate, I heard someone counting.",
+    "set": "castle_gate",
+    "mood": "day",
+    "camera": "close",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "shocked",
+        "action": "recoil"
+      }
+    ],
+    "fx": [
+      "eyes"
+    ],
+    "transition": "cut",
+    "sfx": "heartbeat"
+  },
+  {
+    "say": "Nobody else could hear it over their badges chiming.",
+    "set": "castle_gate",
+    "mood": "day",
+    "camera": "orbit",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "sad",
+        "action": "reach"
+      }
+    ],
+    "fx": [
+      "sparkle"
+    ],
+    "transition": "cut",
+    "cue_word": "chiming"
+  },
+  {
+    "say": "I followed the voice down to the old well.",
+    "set": "cave",
+    "mood": "night",
+    "camera": "high_angle",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "shocked",
+        "action": "recoil",
+        "at": [
+          -0.62,
+          0
+        ],
+        "yaw": 12
+      },
+      {
+        "id": "mentor",
+        "face": "neutral",
+        "action": "idle",
+        "at": [
+          1.32,
+          0.42
+        ],
+        "yaw": -21,
+        "scale": 0.92
+      }
+    ],
+    "fx": [
+      "dust"
+    ],
+    "transition": "cut",
+    "sfx": "whoosh",
+    "cue_word": "well"
+  },
+  {
+    "say": "The lamplighter was waiting with a cracked blue stone.",
+    "set": "cave",
+    "mood": "night",
+    "camera": "push_in",
+    "characters": [
+      {
+        "id": "mentor",
+        "face": "smug",
+        "action": "point"
+      }
+    ],
+    "fx": [
+      "glow"
+    ],
+    "transition": "cut",
+    "sfx": "sparkle",
+    "cue_word": "stone"
+  },
+  {
+    "say": "He said a level was only a number.",
+    "set": "cave",
+    "mood": "night",
+    "camera": "close",
+    "characters": [
+      {
+        "id": "mentor",
+        "face": "angry",
+        "action": "point",
+        "at": [
+          -0.62,
+          0
+        ],
+        "yaw": 12
+      },
+      {
+        "id": "hero",
+        "face": "neutral",
+        "action": "idle",
+        "at": [
+          1.32,
+          0.42
+        ],
+        "yaw": -21,
+        "scale": 0.92
+      }
+    ],
+    "fx": [
+      "runes"
+    ],
+    "transition": "cut"
+  },
+  {
+    "say": "Then he asked me to repeat what I heard.",
+    "set": "cave",
+    "mood": "night",
+    "camera": "orbit",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "shocked",
+        "action": "recoil"
+      }
+    ],
+    "fx": [
+      "eyes"
+    ],
+    "transition": "cut",
+    "sfx": "heartbeat",
+    "cue_word": "repeat"
+  },
+  {
+    "say": "I counted the beats. The stone lit up.",
+    "set": "magic_hall",
+    "mood": "power",
+    "camera": "close",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "shocked",
+        "action": "train",
+        "prop": "light",
+        "at": [
+          -0.62,
+          0
+        ],
+        "yaw": 12
+      },
+      {
+        "id": "brother",
+        "face": "neutral",
+        "action": "idle",
+        "at": [
+          1.32,
+          0.42
+        ],
+        "yaw": -21,
+        "scale": 0.92
+      }
+    ],
+    "fx": [
+      "glow"
+    ],
+    "transition": "cut",
+    "sfx": "sparkle",
+    "cue_word": "lit"
+  },
+  {
+    "say": "The first spark died when I tried to make it bigger.",
+    "set": "magic_hall",
+    "mood": "power",
+    "camera": "high_angle",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "sad",
+        "action": "train"
+      }
+    ],
+    "fx": [
+      "dust"
+    ],
+    "transition": "cut",
+    "sfx": "hit",
+    "cue_word": "died"
+  },
+  {
+    "say": "It stayed lit when I listened instead.",
+    "set": "magic_hall",
+    "mood": "power",
+    "camera": "push_in",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "shocked",
+        "action": "train",
+        "prop": "light"
+      }
+    ],
+    "fx": [
+      "glow"
+    ],
+    "transition": "cut",
+    "sfx": "sparkle",
+    "cue_word": "lit"
+  },
+  {
+    "say": "On day one, I could keep one spark alive.",
+    "set": "magic_hall",
+    "mood": "power",
+    "camera": "track",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "neutral",
+        "action": "train",
+        "prop": "light"
+      }
+    ],
+    "fx": [
+      "sparkle"
+    ],
+    "transition": "cut",
+    "sfx": "sparkle",
+    "cue_word": "spark",
+    "box": {
+      "title": "Training",
+      "value": "Day 1"
+    }
+  },
+  {
+    "say": "On day thirty, the sparks moved when I counted.",
+    "set": "magic_hall",
+    "mood": "power",
+    "camera": "orbit",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "happy",
+        "action": "train",
+        "prop": "light"
+      }
+    ],
+    "fx": [
+      "runes",
+      "time_skip"
+    ],
+    "transition": "time_skip",
+    "sfx": "whoosh",
+    "cue_word": "moved",
+    "box": {
+      "title": "Training",
+      "value": "Day 30"
+    }
+  },
+  {
+    "say": "On day ninety, they held up a stone roof.",
+    "set": "magic_hall",
+    "mood": "power",
+    "camera": "low_angle",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "angry",
+        "action": "train",
+        "prop": "light"
+      }
+    ],
+    "fx": [
+      "shield"
+    ],
+    "transition": "cut",
+    "sfx": "riser",
+    "cue_word": "roof",
+    "box": {
+      "title": "Training",
+      "value": "Day 90"
+    }
+  },
+  {
+    "say": "My brother still thought the badge was the test.",
+    "set": "castle_gate",
+    "mood": "danger",
+    "camera": "high_angle",
+    "characters": [
+      {
+        "id": "brother",
+        "face": "smug",
+        "action": "idle",
+        "at": [
+          -0.62,
+          0
+        ],
+        "yaw": 12
+      },
+      {
+        "id": "hero",
+        "face": "shocked",
+        "action": "idle",
+        "at": [
+          1.32,
+          0.42
+        ],
+        "yaw": -21,
+        "scale": 0.92
+      }
+    ],
+    "fx": [
+      "dust"
+    ],
+    "transition": "cut"
+  },
+  {
+    "say": "At the tournament, the ground split under him.",
+    "set": "arena",
+    "mood": "fire",
+    "camera": "wide",
+    "characters": [
+      {
+        "id": "brother",
+        "face": "shocked",
+        "action": "idle"
+      }
+    ],
+    "fx": [
+      "impact",
+      "cracks",
+      "rocks"
+    ],
+    "transition": "impact",
+    "sfx": "boom",
+    "cue_word": "split",
+    "box": {
+      "title": "Warning",
+      "value": "Ground unstable"
+    },
+    "look": [
+      0.0,
+      -0.21,
+      1.2
+    ]
+  },
+  {
+    "say": "His five hundred levels could not pull him out.",
+    "set": "arena",
+    "mood": "fire",
+    "camera": "high_angle",
+    "characters": [
+      {
+        "id": "brother",
+        "face": "sad",
+        "action": "recoil"
+      }
+    ],
+    "fx": [
+      "rocks"
+    ],
+    "transition": "cut",
+    "sfx": "hit",
+    "cue_word": "pull"
+  },
+  {
+    "say": "I heard the counting again. Same thirteen beats.",
+    "set": "arena",
+    "mood": "fire",
+    "camera": "close",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "shocked",
+        "action": "guard"
+      }
+    ],
+    "fx": [
+      "eyes"
+    ],
+    "transition": "cut",
+    "sfx": "heartbeat",
+    "cue_word": "counting"
+  },
+  {
+    "say": "I counted with it, and the floor stopped falling.",
+    "set": "arena",
+    "mood": "fire",
+    "camera": "track",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "angry",
+        "action": "guard"
+      }
+    ],
+    "fx": [
+      "shield"
+    ],
+    "transition": "cut",
+    "sfx": "riser",
+    "cue_word": "stopped"
+  },
+  {
+    "say": "My brother finally grabbed my hand. This time he held on.",
+    "set": "arena",
+    "mood": "fire",
+    "camera": "orbit",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "happy",
+        "action": "guard",
+        "at": [
+          -0.62,
+          0
+        ],
+        "yaw": 12
+      },
+      {
+        "id": "brother",
+        "face": "shocked",
+        "action": "idle",
+        "at": [
+          1.32,
+          0.42
+        ],
+        "yaw": -21,
+        "scale": 0.92
+      }
+    ],
+    "fx": [
+      "sparkle"
+    ],
+    "transition": "cut",
+    "sfx": "sparkle",
+    "cue_word": "grabbed"
+  },
+  {
+    "say": "Then all the badges in the crowd went dark.",
+    "set": "arena",
+    "mood": "fire",
+    "camera": "wide",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "shocked",
+        "action": "guard"
+      }
+    ],
+    "fx": [
+      "impact"
+    ],
+    "transition": "impact",
+    "sfx": "hit",
+    "cue_word": "dark",
+    "box": {
+      "title": "Warning",
+      "value": "Badges offline"
+    }
+  },
+  {
+    "say": "Except mine. It changed from one to thirteen.",
+    "set": "arena",
+    "mood": "fire",
+    "camera": "close",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "shocked",
+        "action": "guard"
+      }
+    ],
+    "fx": [
+      "aura"
+    ],
+    "transition": "cut",
+    "sfx": "sparkle",
+    "cue_word": "thirteen",
+    "box": {
+      "title": "Badge",
+      "value": "Level 13"
+    }
+  },
+  {
+    "say": "A door opened beneath the empty throne.",
+    "set": "throne_room",
+    "mood": "danger",
+    "camera": "high_angle",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "shocked",
+        "action": "recoil"
+      }
+    ],
+    "fx": [
+      "rocks",
+      "trapdoor"
+    ],
+    "transition": "cut",
+    "sfx": "boom",
+    "cue_word": "opened",
+    "look": [
+      0,
+      1,
+      1.16
+    ]
+  },
+  {
+    "say": "The voice came from inside. It sounded exactly like me.",
+    "set": "throne_room",
+    "mood": "danger",
+    "camera": "low_angle",
+    "characters": [
+      {
+        "id": "sentinel",
+        "face": "smug",
+        "action": "guard"
+      }
+    ],
+    "fx": [
+      "eyes"
+    ],
+    "transition": "cut",
+    "sfx": "heartbeat",
+    "cue_word": "voice"
+  },
+  {
+    "say": "It said I had counted twelve. Now it was my turn.",
+    "set": "throne_room",
+    "mood": "danger",
+    "camera": "close",
+    "characters": [
+      {
+        "id": "hero",
+        "face": "shocked",
+        "action": "recoil",
+        "at": [
+          -0.62,
+          0
+        ],
+        "yaw": 12
+      },
+      {
+        "id": "brother",
+        "face": "shocked",
+        "action": "idle",
+        "at": [
+          1.32,
+          0.42
+        ],
+        "yaw": -21,
+        "scale": 0.92
+      }
+    ],
+    "fx": [
+      "glow"
+    ],
+    "transition": "cut",
+    "sfx": "riser",
+    "cue_word": "counted"
+  },
+  {
+    "say": "Behind me, the thirteenth bell started to ring.",
+    "set": "throne_room",
+    "mood": "danger",
+    "camera": "push_in",
+    "characters": [
+      {
+        "id": "sentinel",
+        "face": "angry",
+        "action": "guard"
+      }
+    ],
+    "fx": [
+      "lightning",
+      "eyes"
+    ],
+    "transition": "cut",
+    "sfx": "boom",
+    "cue_word": "bell"
+  }
+]

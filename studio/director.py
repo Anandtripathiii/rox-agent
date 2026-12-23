@@ -50,14 +50,6 @@ def merged(segs):
         if out and out[-1]['speaker'] == s['speaker'] and len(out[-1]['text'].split()) < 2: out[-1] = {**s, 'text': out[-1]['text'] + ' ' + s['text']}
         else: out.append(dict(s))
     return out
-def number_hud(t, raw):
-    m = re.search(r'\blevel ([\w,\- ]+?)(?=[.,!?]|$| and| than| to )', t)
-    if m and len(m[1]) < 26: return {'title': 'Level', 'lines': [m[1]], 'color': 'green'}
-    m = re.search(r'\b((?:\w+teen|ten|twenty|thirty|\d+)(?:th|st|nd|rd|eenth)?) (birthday)', t)
-    if m: return {'title': 'Special day', 'lines': [f'{m[1]} birthday'], 'color': 'cyan'}
-    m = re.search(r'\b((?:[a-z]+|[\d,]+)(?: hundred| thousand| million)?) (years|days|hours|months|minutes|seconds|weeks)\b (later|ago|passed)?', t)
-    if m and m[1] not in ('of', 'the', 'few', 'many', 'some', 'every', 'for'): return {'title': 'Time', 'lines': [f'{m[1]} {m[2]} {m[3] or ""}'.strip()], 'color': 'gold'}
-    if re.search(r'\bwarning\b|forbidden', t): return {'title': 'Warning', 'lines': [raw.strip(' .!')[:26]], 'color': 'red'}
 def make(segs, meta, name):
     segs = merged(segs)
     cast, alias = cast_from(segs, meta); hero = alias.get('hero', 'hero'); shots, place, mood, prev, look = [], None, None, [], 0; force = meta.get('place'); allt = ' '.join(s['text'] for s in segs).lower()
@@ -113,13 +105,11 @@ def make(segs, meta, name):
                 k, w, col = f; mm = re.search(r'\b(' + w + r')\b', t); key = norm(mm[0].split()[0]); at = big[0] if big else (A[0]['id'] if A and k in ('aura', 'pillar', 'runes', 'shield', 'hearts', 'smoke') else 'far' if k in ('portal', 'lightning') else 'back' if k in ('explosion', 'fire', 'crystals') else [3.4, 1] if k in ('egg', 'chest') else 'center')
                 sh['fx'].append({'type': k, 'color': col, 'at': at, 't': f'@{key}' if k in ('explosion', 'cracks', 'confetti', 'coins', 'pillar') else 0, **({'size': 5} if k == 'runes' else {})})
             if big and not sh['fx']: sh['fx'].append({'type': 'cracks', 'color': '#ff4a1e', 'at': big[0], 't': 0})
-            hud = number_hud(t, ' '.join(c)); 
-            if hud: sh['hud'] = hud
             if place not in ('bedroom', 'world', 'volcano'):
                 cr = find(t, CROWD); sh['crowd'] = cr or ('scared' if big else ('idle' if place in ('castle', 'hall', 'arena', 'school', 'throne', 'street', 'shop', 'temple') else 'off'))
-            if re.search(r'\?', raw) and ci == 0 and not hud: sh['sticker'] = {'text': '???', 'dur': 1.0}
-            if act == 'shock' and not hud and not big: sh['sticker'] = {'text': '!', 'color': 'red', 'dur': .8}; sh['fx'].append({'type': 'shake', 'power': .5, 't': 0})
+            if re.search(r'\?', raw) and ci == 0: sh['sticker'] = {'text': '???', 'dur': 1.0}
+            if act == 'shock' and not big: sh['sticker'] = {'text': '!', 'color': 'red', 'dur': .8}; sh['fx'].append({'type': 'shake', 'power': .5, 't': 0})
             if idx: sh['transition'] = ('whip' if since == 1 and idx % 2 else 'zoom' if since == 1 else 'flash' if f and f[0] in ('explosion', 'pillar', 'lightning') else 'cut')
             shots.append(sh); start = False
     end = [x.strip() for x in meta.get('end', 'FOLLOW | FOR | PART 2').split('|')]
-    return {'title': meta.get('title') or name.replace('_', ' ').title(), 'cast': cast, 'music': meta.get('music', 'auto'), 'end': {'lines': end, 'question': meta.get('question', '')}, 'shots': shots}
+    return {'title': meta.get('title') or name.replace('_', ' ').title(), 'cast': cast, 'music': meta.get('music', 'auto'), 'caption': {'mode': 'phrase', 'y': .74}, 'end': {'lines': end, 'question': meta.get('question', '')}, 'shots': shots}

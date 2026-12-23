@@ -1,6 +1,5 @@
 // overlay.js - everything flat: captions, game panels, stickers, end card.
 import { W, H, TAU, back, clamp, easeOut, lerp, rng, smooth } from './core.js';
-const rr = (g, x, y, w, h, c) => { g.beginPath(); g.moveTo(x + c, y); g.lineTo(x + w - c, y); g.lineTo(x + w, y + c); g.lineTo(x + w, y + h - c); g.lineTo(x + w - c, y + h); g.lineTo(x + c, y + h); g.lineTo(x, y + h - c); g.lineTo(x, y + c); g.closePath(); };
 const clean = (w) => w.replace(/[“”"()\[\]]/g, '').replace(/[.,;:!?…]+$/g, '').replace(/^[-–—]+|[-–—]+$/g, '');
 function drawPhraseCaption(g, words, index, t, st) {
   const start = index - words[index].phrase_offset;
@@ -39,13 +38,6 @@ export function drawCaption(g, words, t, st) {
   g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowOffsetY = 7; g.shadowBlur = 8; g.strokeStyle = '#0c0a10'; g.lineWidth = z * .24; g.strokeText(txt, 0, 0); g.shadowColor = 'transparent'; g.fillStyle = w.hi ? st.highlight : '#ffffff'; g.fillText(txt, 0, 0); g.restore();
 }
 const COL = { cyan: '#54e4ff', red: '#ff4a5c', green: '#5dffa0', gold: '#ffc93b', purple: '#b56bff', white: '#ffffff', orange: '#ff9a3b', pink: '#ff7ac8' };
-export function drawHud(g, h, a, d) {
-  if (a < 0 || a > d) return; const c = COL[h.color] || h.color || COL.cyan, L = h.lines || [], k = back(clamp(a / .22)) * smooth(d, d - .14, a), fs = 60; g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
-  const val = (s) => String(s).replace(/\{(-?[\d,.]+)>(-?[\d,.]+)\}/g, (_, x, y) => { const n = (q) => +q.replace(/,/g, ''); return Math.round(lerp(n(x), n(y), easeOut(clamp((a - .15) / Math.min(1.1, d * .6))))).toLocaleString('en-US'); });
-  const T = (h.title || '').toUpperCase(), Q = L.map((x) => (typeof x === 'string' ? { t: x } : x)); g.font = `700 ${fs}px Rajdhani`; let w = Math.max(...Q.map((q) => g.measureText(val(q.t).toUpperCase()).width), 0); g.font = '600 42px Rajdhani'; w = Math.max(w, g.measureText(T).width) + 96; const sc = Math.min(1, 940 / w), hh = (T ? 74 : 20) + Q.length * 70 + 18;
-  g.translate(W / 2, 285); g.scale(sc * (.5 + .5 * k), sc * Math.max(.001, k)); g.globalAlpha = clamp(k); g.shadowColor = c; g.shadowBlur = 26; rr(g, -w / 2, -hh / 2, w, hh, 18); g.fillStyle = 'rgba(12,14,28,.88)'; g.fill(); g.lineWidth = 4; g.strokeStyle = c; g.stroke(); g.shadowBlur = 0; g.lineWidth = 9; for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { g.beginPath(); g.moveTo(x * (w / 2 + 6) - x * 46, y * (hh / 2 + 6)); g.lineTo(x * (w / 2 + 6) - x * 18, y * (hh / 2 + 6)); g.lineTo(x * (w / 2 + 6), y * (hh / 2 + 6) - y * 18); g.lineTo(x * (w / 2 + 6), y * (hh / 2 + 6) - y * 46); g.stroke(); }
-  let y = -hh / 2 + 42; if (T) { g.font = '600 42px Rajdhani'; g.fillStyle = c; g.fillText(T, 0, y); g.globalAlpha *= .6; g.fillRect(-w / 2 + 36, y + 27, w - 72, 2); g.globalAlpha = clamp(k); y += 66; } g.font = `700 ${fs}px Rajdhani`; for (const q of Q) { g.fillStyle = COL[q.c] || q.c || '#fff'; g.fillText(val(q.t).toUpperCase(), 0, y + 4); y += 70; } g.restore();
-}
 export function drawSticker(g, s, a, d) {   // !, ???, ZZZ, lines, or any short text
   if (a < 0 || a > d) return; const k = back(clamp(a / .16)) * smooth(d, d - .1, a), x = (s.x ?? .5) * W, y = (s.y ?? .2) * H; g.save();
   if (s.text === 'lines') { const r = rng(Math.floor(a * 14)); g.translate(W / 2, H * .42); g.fillStyle = 'rgba(255,255,255,.85)'; for (let i = 0; i < 44; i++) { const an = i / 44 * TAU + r() * .1, q = 560 + r() * 260, w = .006 + r() * .012; g.beginPath(); g.moveTo(Math.cos(an) * q, Math.sin(an) * q * 1.35); g.lineTo(Math.cos(an - w) * 1500, Math.sin(an - w) * 1900); g.lineTo(Math.cos(an + w) * 1500, Math.sin(an + w) * 1900); g.fill(); } g.restore(); return; }

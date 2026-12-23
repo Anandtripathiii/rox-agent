@@ -1,0 +1,182 @@
+[
+  {
+    "say": "In this town, everyone levels up in their sleep.",
+    "start": 0,
+    "end": 2.16,
+    "cue": 0.2
+  },
+  {
+    "say": "Except me. My badge still said one.",
+    "start": 2.16,
+    "end": 3.98,
+    "cue": 2.86
+  },
+  {
+    "say": "My brother woke up at level five hundred.",
+    "start": 3.98,
+    "end": 5.66,
+    "cue": 5.02
+  },
+  {
+    "say": "He let the whole square laugh before looking at me.",
+    "start": 5.66,
+    "end": 7.58,
+    "cue": 6.06
+  },
+  {
+    "say": "Then the castle bell rang thirteen times.",
+    "start": 7.58,
+    "end": 9.26,
+    "cue": 8.02
+  },
+  {
+    "say": "The teachers ran. My brother grabbed my sleeve.",
+    "start": 9.26,
+    "end": 11.4,
+    "cue": 10.42
+  },
+  {
+    "say": "From under the gate, I heard someone counting.",
+    "start": 11.4,
+    "end": 13.46,
+    "cue": 11.86
+  },
+  {
+    "say": "Nobody else could hear it over their badges chiming.",
+    "start": 13.46,
+    "end": 15.48,
+    "cue": 14.78
+  },
+  {
+    "say": "I followed the voice down to the old well.",
+    "start": 15.48,
+    "end": 17.14,
+    "cue": 16.74
+  },
+  {
+    "say": "The lamplighter was waiting with a cracked blue stone.",
+    "start": 17.14,
+    "end": 19.28,
+    "cue": 18.72
+  },
+  {
+    "say": "He said a level was only a number.",
+    "start": 19.28,
+    "end": 20.78,
+    "cue": 19.56
+  },
+  {
+    "say": "Then he asked me to repeat what I heard.",
+    "start": 20.78,
+    "end": 22.18,
+    "cue": 21.28
+  },
+  {
+    "say": "I counted the beats. The stone lit up.",
+    "start": 22.18,
+    "end": 24.04,
+    "cue": 23.46
+  },
+  {
+    "say": "The first spark died when I tried to make it bigger.",
+    "start": 24.04,
+    "end": 26.08,
+    "cue": 24.5
+  },
+  {
+    "say": "It stayed lit when I listened instead.",
+    "start": 26.08,
+    "end": 27.66,
+    "cue": 26.84
+  },
+  {
+    "say": "On day one, I could keep one spark alive.",
+    "start": 27.66,
+    "end": 29.32,
+    "cue": 28.88
+  },
+  {
+    "say": "On day thirty, the sparks moved when I counted.",
+    "start": 29.32,
+    "end": 31.96,
+    "cue": 30.74
+  },
+  {
+    "say": "On day ninety, they held up a stone roof.",
+    "start": 31.96,
+    "end": 33.92,
+    "cue": 33.36
+  },
+  {
+    "say": "My brother still thought the badge was the test.",
+    "start": 33.92,
+    "end": 35.58,
+    "cue": 34.28
+  },
+  {
+    "say": "At the tournament, the ground split under him.",
+    "start": 35.58,
+    "end": 37.42,
+    "cue": 36.5
+  },
+  {
+    "say": "His five hundred levels could not pull him out.",
+    "start": 37.42,
+    "end": 39.26,
+    "cue": 38.58
+  },
+  {
+    "say": "I heard the counting again. Same thirteen beats.",
+    "start": 39.26,
+    "end": 41.52,
+    "cue": 39.6
+  },
+  {
+    "say": "I counted with it, and the floor stopped falling.",
+    "start": 41.52,
+    "end": 43.6,
+    "cue": 42.64
+  },
+  {
+    "say": "My brother finally grabbed my hand. This time he held on.",
+    "start": 43.6,
+    "end": 46.14,
+    "cue": 44.08
+  },
+  {
+    "say": "Then all the badges in the crowd went dark.",
+    "start": 46.14,
+    "end": 47.9,
+    "cue": 47.36
+  },
+  {
+    "say": "Except mine. It changed from one to thirteen.",
+    "start": 47.9,
+    "end": 50.02,
+    "cue": 49.46
+  },
+  {
+    "say": "A door opened beneath the empty throne.",
+    "start": 50.02,
+    "end": 51.78,
+    "cue": 50.22
+  },
+  {
+    "say": "The voice came from inside. It sounded exactly like me.",
+    "start": 51.78,
+    "end": 54.34,
+    "cue": 51.86
+  },
+  {
+    "say": "It said I had counted twelve. Now it was my turn.",
+    "start": 54.34,
+    "end": 56.64,
+    "cue": 54.8
+  },
+  {
+    "say": "Behind me, the thirteenth bell started to ring.",
+    "start": 56.64,
+    "end": 58.765958,
+    "cue": 58.4
+  }
+]

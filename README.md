@@ -23,3 +23,6 @@ See [Forgotten Lights, Part 1](output/forgotten_lights_part_1/README.md) for the
 The [Part 1 suspense cut](output/forgotten_lights_part_1_suspense/README.md) includes the revised ending, Part 2 card, and voice comparison.
 
 The [spoken-ending cut](output/forgotten_lights_part_1_spoken_end/README.md) adds Mara's voiced Part 2 prompt and question.
+
+## Production standard
+ the agent only the script to start a full local production. See [the Thirteenth Bell production standard](THIRTEENTH_BELL_STANDARD.md) and [the finished example](output/the_thirteenth_bell/final.mp4).
