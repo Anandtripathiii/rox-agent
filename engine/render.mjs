@@ -75,13 +75,13 @@ if (mode === 'review') {
     }
     save('frame-sheet.jpg',await grid(chosen,{columns:Math.min(6,chosen.length),width:180,labels}));
     const active = plan.shots.filter(s=>!s.black);
-    const fast = active.filter(s=>s.actors?.some(a=>['run','attack','jump','fall'].includes(a.action)) ||
+    const fast = active.filter(s=>s.review_motion || s.actors?.some(a=>['run','attack','jump','fall'].includes(a.action)) ||
       s.fx?.some(f=>['explosion','cracks','lightning','rewind_stones'].includes(f.type) || f.break_at!==undefined));
     const featured = [...new Set([active[0], ...fast, active.at(-1)])].filter(Boolean);
     for (const shot of featured) {
       const index=plan.shots.indexOf(shot);
       const impact=shot.fx?.find(f=>f.break_at!==undefined || ['cracks','explosion'].includes(f.type));
-      const center=impact?shot.start+(impact.break_at??impact.t??0):(shot.start+shot.end)/2;
+      const center=shot.review_motion ? shot.start : impact?shot.start+(impact.break_at??impact.t??0):(shot.start+shot.end)/2;
       const start=Math.max(0,Math.min(center-1.25,plan.duration-2.5));
       const count=Math.min(25,Math.floor((plan.duration-start)*10));
       const times=Array.from({length:count},(_,i)=>start+i/10);

@@ -51,7 +51,11 @@ export const FX = {
     add(minute,box(.063,.78,.035,.014),oak,0,.34,0);
     add(mount,sph(.102,12,8),brass,0,0,.49);
     for (const x of [-1,1]) add(mount,box(.19,.6,.6,.02),brass,x*1.14,-1.04,0);
-    return () => { minute.rotation.z = .095; hour.rotation.z = .011; };
+    return t => {
+      const advance = spec.passes_midnight ? smooth(0,.27,t) : 0;
+      minute.rotation.z = lerp(.065,-.105,advance);
+      hour.rotation.z = minute.rotation.z / 12;
+    };
   },
   bell_stone: (g, color, spec) => {
     const y = spec.y ?? 4.8;

@@ -862,39 +862,20 @@
       "actors": [],
       "camera": {
         "pos": [
-          10.2,
-          21.5,
-          -19.5
-        ],
-        "pos_to": [
-          11.2,
-          21.7,
-          -23.3
+          4,
+          10,
+          -16
         ],
         "look": [
-          12.2,
-          22.25,
-          -40.7
+          0,
+          15,
+          -43
         ],
-        "look_to": [
-          13.05,
-          22.1,
-          -40.3
-        ],
-        "fov": 38
+        "fov": 52
       },
       "transition": "cut",
       "crowd": "off",
-      "fx": [
-        {
-          "type": "midnight_clock",
-          "at": [
-            13.5,
-            -38.55
-          ],
-          "y": 21.6
-        }
-      ],
+      "fx": [],
       "sound": {
         "name": "bell_toll",
         "t": "@resetting",
@@ -1144,7 +1125,7 @@
       }
     },
     {
-      "say": "The bell went quiet. And for the first time, the clock passed midnight.",
+      "say": "The bell went quiet. And for the first time, the clock passed",
       "place": "throne",
       "mood": "gold",
       "actors": [
@@ -1194,6 +1175,49 @@
           "ring": false
         }
       ]
+    },
+    {
+      "say": "midnight.",
+      "place": "castle",
+      "mood": "night",
+      "actors": [],
+      "camera": {
+        "pos": [
+          10.2,
+          21.5,
+          -19.5
+        ],
+        "pos_to": [
+          11.2,
+          21.7,
+          -23.3
+        ],
+        "look": [
+          12.2,
+          22.25,
+          -40.7
+        ],
+        "look_to": [
+          13.05,
+          22.1,
+          -40.3
+        ],
+        "fov": 38
+      },
+      "transition": "cut",
+      "crowd": "off",
+      "fx": [
+        {
+          "type": "midnight_clock",
+          "at": [
+            13.5,
+            -38.55
+          ],
+          "y": 21.6,
+          "passes_midnight": true
+        }
+      ],
+      "review_motion": true
     },
     {
       "say": "My badge said one again.",
