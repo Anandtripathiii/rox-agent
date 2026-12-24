@@ -25,6 +25,16 @@ def prepare(out, sig, node, plan):
     issues = sorted({row["shot"] + 1 for row in audit
                      if not row["free"] or (row["heads"] and not any(h["in"] for h in row["heads"]))})
     save(target / "staging.json", {"flagged_shots": issues, "shots": audit})
+    starts = {}
+    for word in plan["words"]:
+        starts.setdefault(word["shot"], word)
+    save(target / "timing.json", [
+        {"shot": i + 1, "frame": shot["start_frame"], "picture_start": shot["start"],
+         "first_word": starts[i]["w"], "word_start": starts[i]["s"],
+         "cut_minus_word_ms": round(1000 * (shot["start"] - starts[i]["s"]), 1),
+         "sfx": shot.get("sound"), "effects": shot.get("fx", [])}
+        for i, shot in enumerate(plan["shots"]) if i in starts
+    ])
     node(out / "resolved.json", "review", target)
     save(marker, {"signature": sig, "shots": len(plan["shots"]), "flagged_shots": issues})
     return target, issues

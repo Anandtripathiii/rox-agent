@@ -22,7 +22,7 @@ function drawPhraseCaption(g, words, index, t, st) {
   let x = (W - g.measureText(text.join(' ')).width) / 2;
   for (const [i, token] of text.entries()) {
     g.strokeText(token, x, y);
-    g.fillStyle = phrase[i].hi && t >= phrase[i].s - .03 ? st.highlight : '#ffffff';
+    g.fillStyle = phrase[i].hi && t >= phrase[i].s ? st.highlight : '#ffffff';
     g.fillText(token, x, y);
     x += g.measureText(token).width + space;
   }
@@ -30,7 +30,7 @@ function drawPhraseCaption(g, words, index, t, st) {
 }
 
 export function drawCaption(g, words, t, st, shot) {
-  const i = words.findIndex((w, k) => (w.shot === undefined || w.shot === shot) && t >= w.s - .03 && t < (k + 1 < words.length ? Math.min(words[k + 1].s - .03, w.e + .35) : w.e + .35)); if (i < 0) return;
+  const i = words.findIndex((w, k) => (w.shot === undefined || w.shot === shot) && t >= w.s && t < (k + 1 < words.length ? Math.min(words[k + 1].s, w.e + .35) : w.e + .35)); if (i < 0) return;
   if (st.mode === 'phrase' && words[i].phrase_size) {
     drawPhraseCaption(g, words, i, t, st);
     return;

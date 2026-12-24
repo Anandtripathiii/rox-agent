@@ -671,7 +671,8 @@
           "to": [
             -0.45,
             -11.5
-          ]
+          ],
+          "move_from": "@ran"
         }
       ],
       "camera": {
@@ -721,8 +722,16 @@
             -1.9,
             1
           ],
-          "action": "reach",
-          "face_to": "camera"
+          "action": "idle",
+          "face_to": "camera",
+          "then": "reach",
+          "then_at": "@pulled",
+          "to": [
+            -3.15,
+            1.6
+          ],
+          "move_from": "@pulled",
+          "move_to": "@before"
         },
         {
           "id": "brother",
@@ -731,7 +740,13 @@
             1
           ],
           "action": "scared",
-          "face_to": "camera"
+          "face_to": "camera",
+          "to": [
+            0.65,
+            1.95
+          ],
+          "move_from": "@pulled",
+          "move_to": "@before"
         }
       ],
       "camera": {
@@ -1069,9 +1084,11 @@
             2.28,
             0.43
           ],
-          "action": "brace_clapper",
+          "action": "idle",
           "face_to": -138,
-          "profile": true
+          "profile": true,
+          "then": "brace_clapper",
+          "then_at": "@held"
         }
       ],
       "camera": {
@@ -1116,7 +1133,8 @@
             -2.5
           ],
           "y": 5.45,
-          "held_by": "brother"
+          "held_by": "brother",
+          "t": "@held"
         }
       ],
       "sound": {

@@ -62,7 +62,8 @@ if (mode === 'review') {
     }, {images,options});
     const chosen=[], labels=[];
     for (const [index,shot] of plan.shots.entries()) {
-      const first = Math.round(shot.start*fps), last = Math.round(shot.end*fps)-1;
+      const first = shot.start_frame ?? Math.round(shot.start*fps);
+      const last = (shot.end_frame ?? Math.round(shot.end*fps))-1;
       const frameWithin = p => (first + Math.round((last-first)*p) + .01) / fps;
       const mid = Math.round((first+last)/2);
       const frames = await capture([0,.25,.5,.75,1].map(frameWithin).concat((Math.min(last,mid+1)+.01)/fps));
@@ -87,7 +88,9 @@ if (mode === 'review') {
       const motion = await capture(Array.from({length:count*3},(_,i)=>start+i/30));
       const name='motion-'+String(index+1).padStart(2,'0');
       const video=spawnSync('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate','30',
-        '-i','-','-vf','scale=360:640','-c:v','libx264','-pix_fmt','yuv420p',path.join(dir,name+'.mp4')],
+        '-i','-','-ss',String(start),'-i',path.join(path.dirname(planFile),'voice.wav'),
+        '-map','0:v:0','-map','1:a:0','-af','apad','-shortest',
+        '-vf','scale=360:640','-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac',path.join(dir,name+'.mp4')],
         {input:Buffer.concat(motion.map(frame=>Buffer.from(frame,'base64'))),stdio:['pipe','ignore','inherit']});
       if(video.status!==0) throw video.error || new Error('Motion preview encode failed');
       save('motion-'+String(index+1).padStart(2,'0')+'.jpg',await grid(await capture(times),
@@ -102,6 +105,6 @@ if (mode === 'review') {
 const eng = crypto.createHash('md5'); for (const f of fs.readdirSync(path.join(ROOT, 'engine')).sort()) if (f.endsWith('.js')) eng.update(fs.readFileSync(path.join(ROOT, 'engine', f))); const E = eng.digest('hex'), fps = plan.fps, total = Math.round(plan.duration * fps), stampF = path.join(dir, 'shots.json'), old = fs.existsSync(stampF) ? JSON.parse(fs.readFileSync(stampF, 'utf8')) : {}, now = {}, todo = [];
 plan.shots.forEach((s, i) => { const nx = plan.shots[i + 1]?.transition || '', w = plan.words.filter((q) => q.s < s.end && q.e > s.start), k = crypto.createHash('md5').update(E + JSON.stringify([s, nx, w, plan.cast, plan.caption, fps])).digest('hex'), a = Math.round(s.start * fps), b = i === plan.shots.length - 1 ? total : Math.round(s.end * fps); now[k] = [a, b]; for (let f = a; f < b; f++) if (!old[k] || !fs.existsSync(path.join(dir, `f${String(f).padStart(5, '0')}.jpg`))) todo.push(f); });
 fs.writeFileSync(stampF, '{}'); console.log(`${total} frames, ${todo.length} to draw`); const n = Math.max(1, Math.min(+arg || 2, Math.ceil(todo.length / 40) || 1)), t0 = Date.now(); let c = 0, last = 0, bad = false;
-if (todo.length) { const size = Math.ceil(todo.length / n), W = await Promise.all([...Array(n)].map(async (_, k) => { const x = await open(); await x.p.evaluate((p) => window.load(p), plan); for (const f of todo.slice(k * size, (k + 1) * size)) { const d = await x.p.evaluate((t) => { window.renderAt(t); return window.grab(.95); }, (f + .001) / fps); if (d.length < 8000 && !plan.shots.find((s) => s.black && f / fps >= s.start - .05)) bad = true; fs.writeFileSync(path.join(dir, `f${String(f).padStart(5, '0')}.jpg`), Buffer.from(d, 'base64')); c++; if (Date.now() - last > 10000) { last = Date.now(); console.log(`  ${c}/${todo.length}  ${(c / ((Date.now() - t0) / 1000)).toFixed(1)} frames/s`); } } return x; })); await done(W); } else srv.close();
+if (todo.length) { const size = Math.ceil(todo.length / n), W = await Promise.all([...Array(n)].map(async (_, k) => { const x = await open(); await x.p.evaluate((p) => window.load(p), plan); for (const f of todo.slice(k * size, (k + 1) * size)) { const d = await x.p.evaluate((t) => { window.renderAt(t); return window.grab(.95); }, f / fps); if (d.length < 8000 && !plan.shots.find((s) => s.black && f / fps >= s.start - .05)) bad = true; fs.writeFileSync(path.join(dir, `f${String(f).padStart(5, '0')}.jpg`), Buffer.from(d, 'base64')); c++; if (Date.now() - last > 10000) { last = Date.now(); console.log(`  ${c}/${todo.length}  ${(c / ((Date.now() - t0) / 1000)).toFixed(1)} frames/s`); } } return x; })); await done(W); } else srv.close();
 if (bad) { console.error('Some frames came out empty: the graphics card may have reset. Run the same command again.'); process.exit(2); }
 fs.writeFileSync(stampF, JSON.stringify(now)); console.log(`drew ${c} frames in ${((Date.now() - t0) / 1000).toFixed(0)} s`); process.exit(0);
